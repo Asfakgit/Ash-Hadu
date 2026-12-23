@@ -363,4 +363,96 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get currentMonth => 'This month';
+
+  @override
+  String get alerts => 'Alerts';
+
+  @override
+  String get adhanAlerts => 'Adhan alerts';
+
+  @override
+  String get iqamahReminders => 'Iqamah reminders';
+
+  @override
+  String get reminderBefore => 'Before iqamah';
+
+  @override
+  String get khutbahReminderNote =>
+      'On Fridays the reminder comes before the khutbah, if you have set its time.';
+
+  @override
+  String get modeAdhan => 'Adhan sound';
+
+  @override
+  String get modeTone => 'Short tone';
+
+  @override
+  String get modeVibrate => 'Vibrate';
+
+  @override
+  String get modeSilent => 'Silent';
+
+  @override
+  String get modeOff => 'Off';
+
+  @override
+  String get adhanSoundNote =>
+      'Until an adhan recording is added, \"Adhan sound\" plays the phone\'s usual notification sound.';
+
+  @override
+  String get changeSounds => 'Change sounds in phone settings';
+
+  @override
+  String get alertsMissing => 'Alerts late or missing?';
+
+  @override
+  String get alertsMissingHelp =>
+      'Some phones hold back alerts to save battery. In the phone\'s settings, set this app\'s battery use to \"Unrestricted\".';
+
+  @override
+  String get notificationsOff =>
+      'Notifications are not allowed, so no alerts can be shown.';
+
+  @override
+  String get allowNotifications => 'Allow notifications';
+
+  @override
+  String get exactTimeOff =>
+      'Exact alarms are not allowed, so alerts may come late.';
+
+  @override
+  String get allowExactTime => 'Allow exact time';
+
+  @override
+  String get alertsAreOff => 'Prayer alerts are off';
+
+  @override
+  String get alertsMayBeLate => 'Alerts may come late';
+
+  @override
+  String get tapToTurnOn => 'Tap here to fix this';
+
+  @override
+  String get hide => 'Hide';
+
+  @override
+  String adhanAlert(String prayer, String time) {
+    return '$prayer adhan: $time';
+  }
+
+  @override
+  String iqamahAlert(String prayer, String time) {
+    return '$prayer iqamah: $time';
+  }
+
+  @override
+  String khutbahAlert(String time) {
+    return 'Khutbah: $time';
+  }
+
+  @override
+  String get renewAlert => 'Open the app to keep getting alerts';
+
+  @override
+  String get renewAlertBody => 'You have not opened the app for a while.';
 }

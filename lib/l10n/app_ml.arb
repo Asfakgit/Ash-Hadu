@@ -197,5 +197,59 @@
   "dateColumn": "തീയതി",
   "previousMonth": "മുൻ മാസം",
   "nextMonth": "അടുത്ത മാസം",
-  "currentMonth": "ഈ മാസം"
+  "currentMonth": "ഈ മാസം",
+  "alerts": "അറിയിപ്പുകൾ",
+  "adhanAlerts": "ബാങ്ക് അറിയിപ്പ്",
+  "iqamahReminders": "ഇഖാമത്ത് ഓർമ്മപ്പെടുത്തൽ",
+  "reminderBefore": "ഇഖാമത്തിന് മുമ്പ്",
+  "khutbahReminderNote": "വെള്ളിയാഴ്ച, ഖുതുബ സമയം നൽകിയിട്ടുണ്ടെങ്കിൽ ഓർമ്മപ്പെടുത്തൽ ഖുതുബയ്ക്ക് മുമ്പായിരിക്കും.",
+  "modeAdhan": "ബാങ്ക് ശബ്ദം",
+  "modeTone": "ചെറിയ ശബ്ദം",
+  "modeVibrate": "വൈബ്രേഷൻ",
+  "modeSilent": "നിശ്ശബ്ദം",
+  "modeOff": "വേണ്ട",
+  "adhanSoundNote": "ബാങ്കിന്റെ റെക്കോർഡിങ് ചേർക്കുന്നതുവരെ \"ബാങ്ക് ശബ്ദം\" ഫോണിന്റെ സാധാരണ അറിയിപ്പ് ശബ്ദമായിരിക്കും.",
+  "changeSounds": "ഫോണിൽ ശബ്ദം മാറ്റുക",
+  "alertsMissing": "അറിയിപ്പ് വൈകുന്നുണ്ടോ?",
+  "alertsMissingHelp": "ചില ഫോണുകൾ ബാറ്ററി ലാഭിക്കാൻ അറിയിപ്പുകൾ തടയും. ഫോൺ ക്രമീകരണത്തിൽ ഈ ആപ്പിന്റെ ബാറ്ററി ഉപയോഗം \"Unrestricted\" ആക്കുക.",
+  "notificationsOff": "അറിയിപ്പിന് അനുമതിയില്ല. അനുമതി നൽകാതെ ബാങ്ക് അറിയിപ്പ് വരില്ല.",
+  "allowNotifications": "അറിയിപ്പ് അനുവദിക്കുക",
+  "exactTimeOff": "കൃത്യസമയത്തെ അലാറത്തിന് അനുമതിയില്ല. അറിയിപ്പുകൾ വൈകിയേക്കാം.",
+  "allowExactTime": "കൃത്യസമയം അനുവദിക്കുക",
+  "alertsAreOff": "ബാങ്ക് അറിയിപ്പ് ഓഫാണ്",
+  "alertsMayBeLate": "അറിയിപ്പുകൾ വൈകിയേക്കാം",
+  "tapToTurnOn": "ശരിയാക്കാൻ ഇവിടെ തൊടുക",
+  "hide": "മറയ്ക്കുക",
+  "adhanAlert": "{prayer} ബാങ്ക്: {time}",
+  "@adhanAlert": {
+    "placeholders": {
+      "prayer": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "iqamahAlert": "{prayer} ഇഖാമത്ത്: {time}",
+  "@iqamahAlert": {
+    "placeholders": {
+      "prayer": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "khutbahAlert": "ഖുതുബ: {time}",
+  "@khutbahAlert": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "renewAlert": "അറിയിപ്പുകൾ തുടരാൻ ആപ്പ് തുറക്കുക",
+  "renewAlertBody": "കുറച്ചുകാലമായി ആപ്പ് തുറന്നിട്ടില്ല."
 }

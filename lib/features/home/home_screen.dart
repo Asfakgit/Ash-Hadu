@@ -14,6 +14,7 @@ import '../../domain/masjid.dart';
 import '../../domain/place.dart';
 import '../../domain/prayer_calculator.dart';
 import '../../l10n/app_localizations.dart';
+import '../alerts/alerts_screen.dart';
 import '../masjid/masjid_providers.dart';
 import '../prayer/day_widgets.dart';
 import '../prayer/prayer_providers.dart';
@@ -40,6 +41,7 @@ class HomeScreen extends ConsumerWidget {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
+          const AlertsOffCard(),
           _Dates(
             today: today,
             hijri: hijriDate(today, adjustment: settings.hijriAdjustment),

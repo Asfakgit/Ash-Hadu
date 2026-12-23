@@ -155,6 +155,11 @@ class SettingsScreen extends ConsumerWidget {
                   onTap: () => context.go('/settings/masjids'),
                 ),
                 ListTile(
+                  title: Text(l10n.alerts),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => context.go('/settings/alerts'),
+                ),
+                ListTile(
                   title: Text(l10n.prayerSettings),
                   trailing: const Icon(Icons.chevron_right),
                   onTap: () => context.go('/settings/prayer'),

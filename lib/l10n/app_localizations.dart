@@ -742,6 +742,168 @@ abstract class AppLocalizations {
   /// In ml, this message translates to:
   /// **'ഈ മാസം'**
   String get currentMonth;
+
+  /// No description provided for @alerts.
+  ///
+  /// In ml, this message translates to:
+  /// **'അറിയിപ്പുകൾ'**
+  String get alerts;
+
+  /// No description provided for @adhanAlerts.
+  ///
+  /// In ml, this message translates to:
+  /// **'ബാങ്ക് അറിയിപ്പ്'**
+  String get adhanAlerts;
+
+  /// No description provided for @iqamahReminders.
+  ///
+  /// In ml, this message translates to:
+  /// **'ഇഖാമത്ത് ഓർമ്മപ്പെടുത്തൽ'**
+  String get iqamahReminders;
+
+  /// No description provided for @reminderBefore.
+  ///
+  /// In ml, this message translates to:
+  /// **'ഇഖാമത്തിന് മുമ്പ്'**
+  String get reminderBefore;
+
+  /// No description provided for @khutbahReminderNote.
+  ///
+  /// In ml, this message translates to:
+  /// **'വെള്ളിയാഴ്ച, ഖുതുബ സമയം നൽകിയിട്ടുണ്ടെങ്കിൽ ഓർമ്മപ്പെടുത്തൽ ഖുതുബയ്ക്ക് മുമ്പായിരിക്കും.'**
+  String get khutbahReminderNote;
+
+  /// No description provided for @modeAdhan.
+  ///
+  /// In ml, this message translates to:
+  /// **'ബാങ്ക് ശബ്ദം'**
+  String get modeAdhan;
+
+  /// No description provided for @modeTone.
+  ///
+  /// In ml, this message translates to:
+  /// **'ചെറിയ ശബ്ദം'**
+  String get modeTone;
+
+  /// No description provided for @modeVibrate.
+  ///
+  /// In ml, this message translates to:
+  /// **'വൈബ്രേഷൻ'**
+  String get modeVibrate;
+
+  /// No description provided for @modeSilent.
+  ///
+  /// In ml, this message translates to:
+  /// **'നിശ്ശബ്ദം'**
+  String get modeSilent;
+
+  /// No description provided for @modeOff.
+  ///
+  /// In ml, this message translates to:
+  /// **'വേണ്ട'**
+  String get modeOff;
+
+  /// No description provided for @adhanSoundNote.
+  ///
+  /// In ml, this message translates to:
+  /// **'ബാങ്കിന്റെ റെക്കോർഡിങ് ചേർക്കുന്നതുവരെ \"ബാങ്ക് ശബ്ദം\" ഫോണിന്റെ സാധാരണ അറിയിപ്പ് ശബ്ദമായിരിക്കും.'**
+  String get adhanSoundNote;
+
+  /// No description provided for @changeSounds.
+  ///
+  /// In ml, this message translates to:
+  /// **'ഫോണിൽ ശബ്ദം മാറ്റുക'**
+  String get changeSounds;
+
+  /// No description provided for @alertsMissing.
+  ///
+  /// In ml, this message translates to:
+  /// **'അറിയിപ്പ് വൈകുന്നുണ്ടോ?'**
+  String get alertsMissing;
+
+  /// No description provided for @alertsMissingHelp.
+  ///
+  /// In ml, this message translates to:
+  /// **'ചില ഫോണുകൾ ബാറ്ററി ലാഭിക്കാൻ അറിയിപ്പുകൾ തടയും. ഫോൺ ക്രമീകരണത്തിൽ ഈ ആപ്പിന്റെ ബാറ്ററി ഉപയോഗം \"Unrestricted\" ആക്കുക.'**
+  String get alertsMissingHelp;
+
+  /// No description provided for @notificationsOff.
+  ///
+  /// In ml, this message translates to:
+  /// **'അറിയിപ്പിന് അനുമതിയില്ല. അനുമതി നൽകാതെ ബാങ്ക് അറിയിപ്പ് വരില്ല.'**
+  String get notificationsOff;
+
+  /// No description provided for @allowNotifications.
+  ///
+  /// In ml, this message translates to:
+  /// **'അറിയിപ്പ് അനുവദിക്കുക'**
+  String get allowNotifications;
+
+  /// No description provided for @exactTimeOff.
+  ///
+  /// In ml, this message translates to:
+  /// **'കൃത്യസമയത്തെ അലാറത്തിന് അനുമതിയില്ല. അറിയിപ്പുകൾ വൈകിയേക്കാം.'**
+  String get exactTimeOff;
+
+  /// No description provided for @allowExactTime.
+  ///
+  /// In ml, this message translates to:
+  /// **'കൃത്യസമയം അനുവദിക്കുക'**
+  String get allowExactTime;
+
+  /// No description provided for @alertsAreOff.
+  ///
+  /// In ml, this message translates to:
+  /// **'ബാങ്ക് അറിയിപ്പ് ഓഫാണ്'**
+  String get alertsAreOff;
+
+  /// No description provided for @alertsMayBeLate.
+  ///
+  /// In ml, this message translates to:
+  /// **'അറിയിപ്പുകൾ വൈകിയേക്കാം'**
+  String get alertsMayBeLate;
+
+  /// No description provided for @tapToTurnOn.
+  ///
+  /// In ml, this message translates to:
+  /// **'ശരിയാക്കാൻ ഇവിടെ തൊടുക'**
+  String get tapToTurnOn;
+
+  /// No description provided for @hide.
+  ///
+  /// In ml, this message translates to:
+  /// **'മറയ്ക്കുക'**
+  String get hide;
+
+  /// No description provided for @adhanAlert.
+  ///
+  /// In ml, this message translates to:
+  /// **'{prayer} ബാങ്ക്: {time}'**
+  String adhanAlert(String prayer, String time);
+
+  /// No description provided for @iqamahAlert.
+  ///
+  /// In ml, this message translates to:
+  /// **'{prayer} ഇഖാമത്ത്: {time}'**
+  String iqamahAlert(String prayer, String time);
+
+  /// No description provided for @khutbahAlert.
+  ///
+  /// In ml, this message translates to:
+  /// **'ഖുതുബ: {time}'**
+  String khutbahAlert(String time);
+
+  /// No description provided for @renewAlert.
+  ///
+  /// In ml, this message translates to:
+  /// **'അറിയിപ്പുകൾ തുടരാൻ ആപ്പ് തുറക്കുക'**
+  String get renewAlert;
+
+  /// No description provided for @renewAlertBody.
+  ///
+  /// In ml, this message translates to:
+  /// **'കുറച്ചുകാലമായി ആപ്പ് തുറന്നിട്ടില്ല.'**
+  String get renewAlertBody;
 }
 
 class _AppLocalizationsDelegate

@@ -363,4 +363,96 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get currentMonth => 'ഈ മാസം';
+
+  @override
+  String get alerts => 'അറിയിപ്പുകൾ';
+
+  @override
+  String get adhanAlerts => 'ബാങ്ക് അറിയിപ്പ്';
+
+  @override
+  String get iqamahReminders => 'ഇഖാമത്ത് ഓർമ്മപ്പെടുത്തൽ';
+
+  @override
+  String get reminderBefore => 'ഇഖാമത്തിന് മുമ്പ്';
+
+  @override
+  String get khutbahReminderNote =>
+      'വെള്ളിയാഴ്ച, ഖുതുബ സമയം നൽകിയിട്ടുണ്ടെങ്കിൽ ഓർമ്മപ്പെടുത്തൽ ഖുതുബയ്ക്ക് മുമ്പായിരിക്കും.';
+
+  @override
+  String get modeAdhan => 'ബാങ്ക് ശബ്ദം';
+
+  @override
+  String get modeTone => 'ചെറിയ ശബ്ദം';
+
+  @override
+  String get modeVibrate => 'വൈബ്രേഷൻ';
+
+  @override
+  String get modeSilent => 'നിശ്ശബ്ദം';
+
+  @override
+  String get modeOff => 'വേണ്ട';
+
+  @override
+  String get adhanSoundNote =>
+      'ബാങ്കിന്റെ റെക്കോർഡിങ് ചേർക്കുന്നതുവരെ \"ബാങ്ക് ശബ്ദം\" ഫോണിന്റെ സാധാരണ അറിയിപ്പ് ശബ്ദമായിരിക്കും.';
+
+  @override
+  String get changeSounds => 'ഫോണിൽ ശബ്ദം മാറ്റുക';
+
+  @override
+  String get alertsMissing => 'അറിയിപ്പ് വൈകുന്നുണ്ടോ?';
+
+  @override
+  String get alertsMissingHelp =>
+      'ചില ഫോണുകൾ ബാറ്ററി ലാഭിക്കാൻ അറിയിപ്പുകൾ തടയും. ഫോൺ ക്രമീകരണത്തിൽ ഈ ആപ്പിന്റെ ബാറ്ററി ഉപയോഗം \"Unrestricted\" ആക്കുക.';
+
+  @override
+  String get notificationsOff =>
+      'അറിയിപ്പിന് അനുമതിയില്ല. അനുമതി നൽകാതെ ബാങ്ക് അറിയിപ്പ് വരില്ല.';
+
+  @override
+  String get allowNotifications => 'അറിയിപ്പ് അനുവദിക്കുക';
+
+  @override
+  String get exactTimeOff =>
+      'കൃത്യസമയത്തെ അലാറത്തിന് അനുമതിയില്ല. അറിയിപ്പുകൾ വൈകിയേക്കാം.';
+
+  @override
+  String get allowExactTime => 'കൃത്യസമയം അനുവദിക്കുക';
+
+  @override
+  String get alertsAreOff => 'ബാങ്ക് അറിയിപ്പ് ഓഫാണ്';
+
+  @override
+  String get alertsMayBeLate => 'അറിയിപ്പുകൾ വൈകിയേക്കാം';
+
+  @override
+  String get tapToTurnOn => 'ശരിയാക്കാൻ ഇവിടെ തൊടുക';
+
+  @override
+  String get hide => 'മറയ്ക്കുക';
+
+  @override
+  String adhanAlert(String prayer, String time) {
+    return '$prayer ബാങ്ക്: $time';
+  }
+
+  @override
+  String iqamahAlert(String prayer, String time) {
+    return '$prayer ഇഖാമത്ത്: $time';
+  }
+
+  @override
+  String khutbahAlert(String time) {
+    return 'ഖുതുബ: $time';
+  }
+
+  @override
+  String get renewAlert => 'അറിയിപ്പുകൾ തുടരാൻ ആപ്പ് തുറക്കുക';
+
+  @override
+  String get renewAlertBody => 'കുറച്ചുകാലമായി ആപ്പ് തുറന്നിട്ടില്ല.';
 }

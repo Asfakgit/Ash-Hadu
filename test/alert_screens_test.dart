@@ -1,0 +1,214 @@
+import 'dart:convert';
+
+import 'package:ashhadu/app.dart';
+import 'package:ashhadu/core/app_settings.dart';
+import 'package:ashhadu/domain/alerts.dart';
+import 'package:ashhadu/features/prayer/prayer_providers.dart';
+import 'package:ashhadu/services/alert_service.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+const kozhikode =
+    '{"lat":11.2451,"lng":75.7755,"ml":"കോഴിക്കോട്","en":"Kozhikode",'
+    '"gps":false,"offset":330}';
+final masjid = jsonEncode({
+  'items': [
+    {'id': '1', 'name': 'Town Masjid', 'khutbah': 760, 'jumuah': 780},
+  ],
+  'selected': '1',
+});
+
+class FakeAlerts implements AlertService {
+  AlertPermissions allowed = (notifications: true, exactTime: true);
+  final plans = <List<AlertMessage>>[];
+  final calls = <String>[];
+
+  @override
+  int? get limit => null;
+  @override
+  Future<AlertPermissions> permissions() async => allowed;
+  @override
+  Future<void> requestNotifications() async {
+    calls.add('notifications');
+    allowed = (notifications: true, exactTime: allowed.exactTime);
+  }
+
+  @override
+  Future<void> requestExactTime() async {
+    calls.add('exact');
+    allowed = (notifications: allowed.notifications, exactTime: true);
+  }
+
+  @override
+  Future<void> openNotificationSettings() async => calls.add('sounds');
+  @override
+  Future<void> openAppSettings() async => calls.add('app');
+  @override
+  Future<void> schedule(
+    List<AlertMessage> messages,
+    Map<AlertMode, String> channelNames,
+  ) async => plans.add(messages);
+}
+
+void main() {
+  late FakeAlerts alerts;
+  setUp(() => alerts = FakeAlerts());
+
+  Future<SharedPreferences> open(
+    WidgetTester tester, {
+    Map<String, Object> saved = const {},
+    double width = 360,
+  }) async {
+    tester.view.physicalSize = Size(width, 5000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    SharedPreferences.setMockInitialValues({
+      'locale': 'en',
+      'place': kozhikode,
+      ...saved,
+    });
+    final prefs = await SharedPreferences.getInstance();
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          sharedPreferencesProvider.overrideWithValue(prefs),
+          alertServiceProvider.overrideWithValue(alerts),
+          // Wednesday 1:00 pm in India: Asr is next, at 3:43 pm.
+          clockProvider.overrideWithValue(
+            () => DateTime.utc(2026, 12, 23, 7, 30),
+          ),
+        ],
+        child: const AshhaduApp(),
+      ),
+    );
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    return prefs;
+  }
+
+  Future<void> settle(WidgetTester tester) async {
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    await tester.pump(const Duration(seconds: 1));
+  }
+
+  Future<void> openAlerts(WidgetTester tester) async {
+    await tester.tap(find.text('Settings'));
+    await settle(tester);
+    await tester.tap(find.text('Alerts'));
+    await settle(tester);
+  }
+
+  testWidgets('plans alerts at start, with text in the app language', (
+    tester,
+  ) async {
+    await open(tester);
+    final first = alerts.plans.single.first;
+    expect(first.title, 'Asr adhan: 3:43 PM');
+    expect(first.body, 'Kozhikode');
+    final friday = alerts.plans.single.firstWhere((m) => m.alert.friday);
+    expect(friday.title, startsWith("Jumu'ah adhan: "));
+  });
+
+  testWidgets('no place, no alerts', (tester) async {
+    await open(tester, saved: {'place': ''});
+    expect(alerts.plans.last, isEmpty);
+  });
+
+  testWidgets('changing a prayer saves it and plans again', (tester) async {
+    final prefs = await open(tester);
+    await openAlerts(tester);
+    alerts.plans.clear();
+    await tester.tap(find.text('Asr').last);
+    await settle(tester);
+    await tester.tap(find.text('Off').last);
+    await settle(tester);
+    expect(alerts.plans.last.first.title, startsWith('Maghrib'));
+    expect(prefs.getString('alerts'), contains('"asr":"off"'));
+  });
+
+  testWidgets('a change made just before leaving is not lost', (tester) async {
+    await open(tester);
+    await openAlerts(tester);
+    alerts.plans.clear();
+    await tester.tap(find.text('Asr').last);
+    await settle(tester);
+    alerts.plans.clear();
+    await tester.tap(find.text('Vibrate').last);
+    await tester.pump();
+    await tester.pump();
+    expect(alerts.plans, isEmpty);
+    tester.binding
+      ..handleAppLifecycleStateChanged(AppLifecycleState.inactive)
+      ..handleAppLifecycleStateChanged(AppLifecycleState.hidden);
+    await tester.pump();
+    expect(alerts.plans.single.first.alert.mode, AlertMode.vibrate);
+    tester.binding
+      ..handleAppLifecycleStateChanged(AppLifecycleState.inactive)
+      ..handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await settle(tester);
+  });
+
+  testWidgets('iqamah reminder names the masjid', (tester) async {
+    await open(
+      tester,
+      saved: {
+        'masjids': masjid,
+        'alerts': '{"iqamah":{"asr":"tone"},"reminderMinutes":10}',
+      },
+    );
+    final reminder = alerts.plans.single.firstWhere(
+      (m) => m.alert.kind == AlertKind.iqamah,
+    );
+    expect(reminder.title, 'Asr iqamah: 3:58 PM');
+    expect(reminder.body, 'Town Masjid');
+  });
+
+  testWidgets('home card leads to the permissions, then disappears', (
+    tester,
+  ) async {
+    alerts.allowed = (notifications: false, exactTime: false);
+    await open(tester);
+    await tester.tap(find.text('Prayer alerts are off'));
+    await settle(tester);
+    await tester.tap(find.text('Allow notifications'));
+    await settle(tester);
+    expect(find.text('Allow notifications'), findsNothing);
+    await tester.tap(find.text('Allow exact time'));
+    await settle(tester);
+    expect(alerts.calls, ['notifications', 'exact']);
+    expect(find.text('Allow exact time'), findsNothing);
+    await tester.pageBack();
+    await settle(tester);
+    expect(find.text('Prayer alerts are off'), findsNothing);
+    expect(find.text('Alerts may come late'), findsNothing);
+  });
+
+  testWidgets('the home card can be closed for good', (tester) async {
+    alerts.allowed = (notifications: false, exactTime: true);
+    final prefs = await open(tester);
+    await tester.tap(find.byTooltip('Hide'));
+    await settle(tester);
+    expect(find.text('Prayer alerts are off'), findsNothing);
+    expect(prefs.getBool('alertCardHidden'), isTrue);
+  });
+
+  for (final locale in ['ml', 'en']) {
+    testWidgets('fits a small phone with the largest text ($locale)', (
+      tester,
+    ) async {
+      alerts.allowed = (notifications: false, exactTime: false);
+      await open(
+        tester,
+        width: 320,
+        saved: {'locale': locale, 'textScale': 1.6, 'masjids': masjid},
+      );
+      await tester.tap(find.byIcon(Icons.notifications_off_outlined).first);
+      await settle(tester);
+      expect(find.byIcon(Icons.volume_up_outlined), findsNWidgets(5));
+      expect(tester.takeException(), isNull);
+    });
+  }
+}

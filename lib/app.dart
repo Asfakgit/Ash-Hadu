@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'core/app_settings.dart';
 import 'core/router.dart';
 import 'core/theme.dart';
+import 'features/alerts/alert_sync.dart';
 import 'l10n/app_localizations.dart';
 
 class AshhaduApp extends ConsumerWidget {
@@ -31,7 +32,7 @@ class AshhaduApp extends ConsumerWidget {
           data: media.copyWith(
             textScaler: _CombinedScaler(media.textScaler, settings.textScale),
           ),
-          child: child!,
+          child: AlertSync(child: child!),
         );
       },
     );

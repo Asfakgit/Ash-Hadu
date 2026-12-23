@@ -1,6 +1,7 @@
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../domain/alerts.dart';
 import '../domain/hijri_date.dart';
 import '../domain/place.dart';
 import '../domain/prayer_calculator.dart';
@@ -23,6 +24,24 @@ extension DayTimeLabel on DayTime {
     DayTime.asr => l10n.asr,
     DayTime.maghrib => l10n.maghrib,
     DayTime.isha => l10n.isha,
+  };
+}
+
+extension AlertModeLabel on AlertMode {
+  String label(AppLocalizations l10n) => switch (this) {
+    AlertMode.adhan => l10n.modeAdhan,
+    AlertMode.tone => l10n.modeTone,
+    AlertMode.vibrate => l10n.modeVibrate,
+    AlertMode.silent => l10n.modeSilent,
+    AlertMode.off => l10n.modeOff,
+  };
+
+  IconData get icon => switch (this) {
+    AlertMode.adhan => Icons.volume_up_outlined,
+    AlertMode.tone => Icons.notifications_outlined,
+    AlertMode.vibrate => Icons.vibration,
+    AlertMode.silent => Icons.notifications_paused_outlined,
+    AlertMode.off => Icons.notifications_off_outlined,
   };
 }
 

@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../features/alerts/alerts_screen.dart';
 import '../features/dhikr/dhikr_screen.dart';
 import '../features/friday/friday_screen.dart';
 import '../features/home/home_screen.dart';
@@ -23,6 +24,7 @@ final routerProvider = Provider<GoRouter>((ref) {
           _branch('/home', const HomeScreen(), const {
             'place': PlaceScreen(),
             'masjids': MasjidsScreen(),
+            'alerts': AlertsScreen(),
           }),
           _branch('/prayer', const PrayerScreen(), const {
             'place': PlaceScreen(),
@@ -36,6 +38,7 @@ final routerProvider = Provider<GoRouter>((ref) {
             'place': PlaceScreen(),
             'masjids': MasjidsScreen(),
             'prayer': PrayerSettingsScreen(),
+            'alerts': AlertsScreen(),
           }),
         ],
       ),
