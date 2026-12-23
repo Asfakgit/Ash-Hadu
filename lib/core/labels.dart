@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../domain/alerts.dart';
 import '../domain/dhikr.dart';
+import '../domain/friday.dart';
 import '../domain/hijri_date.dart';
 import '../domain/place.dart';
 import '../domain/prayer_calculator.dart';
@@ -61,6 +62,17 @@ extension DhikrCategoryLabel on DhikrCategory {
     DhikrCategory.afterPrayer => Icons.mosque_outlined,
     DhikrCategory.beforeSleep => Icons.bedtime_outlined,
     DhikrCategory.daily => Icons.menu_book_outlined,
+  };
+}
+
+extension FridayTaskLabel on FridayTask {
+  String label(AppLocalizations l10n) => switch (this) {
+    FridayTask.ghusl => l10n.taskGhusl,
+    FridayTask.cleanClothes => l10n.taskClothes,
+    FridayTask.goEarly => l10n.taskEarly,
+    FridayTask.kahf => l10n.taskKahf,
+    FridayTask.salawat => l10n.taskSalawat,
+    FridayTask.dua => l10n.taskDua,
   };
 }
 

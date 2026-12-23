@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/labels.dart';
+import '../../core/router.dart';
 import '../../domain/alerts.dart';
 import '../../domain/place.dart';
 import '../../l10n/app_localizations.dart';
@@ -32,12 +33,23 @@ class _AlertSyncState extends ConsumerState<AlertSync> {
   void initState() {
     super.initState();
     _lifecycle = AppLifecycleListener(
-      onResume: _soon,
+      onResume: () {
+        _soon();
+        _openFriday();
+      },
       // Do not lose a change made just before leaving.
       onHide: () {
         if (_timer?.isActive ?? false) _now();
       },
     );
+    _openFriday();
+  }
+
+  Future<void> _openFriday() async {
+    final service = ref.read(alertServiceProvider);
+    if (await (service?.takeOpenFriday() ?? Future.value(false)) && mounted) {
+      ref.read(routerProvider).go('/friday');
+    }
   }
 
   @override
@@ -94,6 +106,7 @@ class _AlertSyncState extends ConsumerState<AlertSync> {
           body: switch (alert.kind) {
             AlertKind.adhan => place.label(l10n),
             AlertKind.iqamah || AlertKind.khutbah => masjid?.name ?? '',
+            AlertKind.friday => l10n.fridayAlertBody,
             AlertKind.renew => l10n.renewAlertBody,
           },
         ),
@@ -107,6 +120,7 @@ class _AlertSyncState extends ConsumerState<AlertSync> {
       AlertKind.adhan => l10n.adhanAlert(prayer, time),
       AlertKind.iqamah => l10n.iqamahAlert(prayer, time),
       AlertKind.khutbah => l10n.khutbahAlert(time),
+      AlertKind.friday => l10n.todayIsFriday,
       AlertKind.renew => l10n.renewAlert,
     };
   }

@@ -28,9 +28,6 @@ class AppLocalizationsMl extends AppLocalizations {
   String get tabSettings => 'ക്രമീകരണം';
 
   @override
-  String get notBuiltYet => 'ഈ ഭാഗം ഉടൻ വരും';
-
-  @override
   String get language => 'ഭാഷ';
 
   @override
@@ -527,4 +524,43 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get dhikrSoon => 'പരിശോധിച്ചുറപ്പിച്ച ദിക്റുകൾ ഉടൻ ചേർക്കും.';
+
+  @override
+  String get fridayChecklist => 'വെള്ളിയാഴ്ചയിലെ കാര്യങ്ങൾ';
+
+  @override
+  String get taskGhusl => 'കുളിക്കുക (ഗുസ്ൽ)';
+
+  @override
+  String get taskClothes => 'വൃത്തിയുള്ള വസ്ത്രം ധരിക്കുക';
+
+  @override
+  String get taskEarly => 'മസ്ജിദിലേക്ക് നേരത്തെ പോകുക';
+
+  @override
+  String get taskKahf => 'സൂറത്തുൽ കഹ്ഫ് ഓതുക';
+
+  @override
+  String get taskSalawat => 'സ്വലാത്ത് ചൊല്ലുക';
+
+  @override
+  String get taskDua => 'ഉത്തരം ലഭിക്കുന്ന സമയത്ത് ദുആ ചെയ്യുക';
+
+  @override
+  String get fridayReminder => 'വെള്ളിയാഴ്ച രാവിലെ ഓർമ്മപ്പെടുത്തൽ';
+
+  @override
+  String get fridayAlertBody => 'ഇന്നത്തെ കാര്യങ്ങൾ കാണാൻ തൊടുക.';
+
+  @override
+  String get hadithsSoon => 'പരിശോധിച്ചുറപ്പിച്ച ഹദീസുകൾ ഉടൻ ചേർക്കും.';
+
+  @override
+  String get shareImage => 'ചിത്രമായി പങ്കിടുക';
+
+  @override
+  String get share => 'പങ്കിടുക';
+
+  @override
+  String get shareFailed => 'പങ്കിടാൻ കഴിഞ്ഞില്ല.';
 }

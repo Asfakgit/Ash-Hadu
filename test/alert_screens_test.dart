@@ -43,6 +43,14 @@ class FakeAlerts implements AlertService {
 
   @override
   Future<void> openNotificationSettings() async => calls.add('sounds');
+  bool openFriday = false;
+  @override
+  Future<bool> takeOpenFriday() async {
+    final open = openFriday;
+    openFriday = false;
+    return open;
+  }
+
   @override
   Future<void> openAppSettings() async => calls.add('app');
   @override
@@ -108,8 +116,46 @@ void main() {
     final first = alerts.plans.single.first;
     expect(first.title, 'Asr adhan: 3:43 PM');
     expect(first.body, 'Kozhikode');
-    final friday = alerts.plans.single.firstWhere((m) => m.alert.friday);
+    final friday = alerts.plans.single.firstWhere(
+      (m) => m.alert.friday && m.alert.kind == AlertKind.adhan,
+    );
     expect(friday.title, startsWith("Jumu'ah adhan: "));
+  });
+
+  testWidgets('tapping the Friday reminder opens the Friday page once', (
+    tester,
+  ) async {
+    alerts.openFriday = true;
+    await open(tester);
+    await settle(tester);
+    expect(find.text('Friday checklist'), findsOneWidget);
+    await tester.tap(find.text('Home'));
+    await settle(tester);
+    tester.binding
+      ..handleAppLifecycleStateChanged(AppLifecycleState.inactive)
+      ..handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await settle(tester);
+    expect(find.text('Friday checklist'), findsNothing);
+  });
+
+  testWidgets('the Friday reminder can be turned off', (tester) async {
+    final prefs = await open(tester);
+    expect(
+      alerts.plans.last.where((m) => m.alert.kind == AlertKind.friday).first,
+      isA<AlertMessage>()
+          .having((m) => m.title, 'title', 'Today is Friday')
+          .having((m) => m.alert.at, 'at', DateTime.utc(2026, 12, 25, 1, 30)),
+    );
+    await openAlerts(tester);
+    await tester.tap(find.text('Friday morning reminder').last);
+    await settle(tester);
+    await tester.tap(find.text('Off').last);
+    await settle(tester);
+    expect(prefs.getString('alerts'), contains('"friday":"off"'));
+    expect(
+      alerts.plans.last.any((m) => m.alert.kind == AlertKind.friday),
+      isFalse,
+    );
   });
 
   testWidgets('no place, no alerts', (tester) async {

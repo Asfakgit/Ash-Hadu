@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:ashhadu/app.dart';
 import 'package:ashhadu/core/app_settings.dart';
 import 'package:ashhadu/domain/dhikr.dart';
+import 'package:ashhadu/domain/sourced_text.dart';
 import 'package:ashhadu/features/dhikr/dhikr_providers.dart';
 import 'package:ashhadu/features/prayer/prayer_providers.dart';
 import 'package:ashhadu/services/vibration.dart';
@@ -91,8 +92,8 @@ void main() {
     test('a reference may lack a number and grading', () {
       Dhikr one(Map<String, Object?> c) =>
           parseDhikr([entry(c)], includeUnverified: false).single;
-      expect(one({}).reference, 'Book 12 (Grade)');
-      expect(one({'number': '', 'grading': ''}).reference, 'Book');
+      expect(one({}).text.reference, 'Book 12 (Grade)');
+      expect(one({'number': '', 'grading': ''}).text.reference, 'Book');
     });
   });
 

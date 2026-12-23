@@ -131,12 +131,6 @@ abstract class AppLocalizations {
   /// **'ക്രമീകരണം'**
   String get tabSettings;
 
-  /// No description provided for @notBuiltYet.
-  ///
-  /// In ml, this message translates to:
-  /// **'ഈ ഭാഗം ഉടൻ വരും'**
-  String get notBuiltYet;
-
   /// No description provided for @language.
   ///
   /// In ml, this message translates to:
@@ -1036,6 +1030,84 @@ abstract class AppLocalizations {
   /// In ml, this message translates to:
   /// **'പരിശോധിച്ചുറപ്പിച്ച ദിക്റുകൾ ഉടൻ ചേർക്കും.'**
   String get dhikrSoon;
+
+  /// No description provided for @fridayChecklist.
+  ///
+  /// In ml, this message translates to:
+  /// **'വെള്ളിയാഴ്ചയിലെ കാര്യങ്ങൾ'**
+  String get fridayChecklist;
+
+  /// No description provided for @taskGhusl.
+  ///
+  /// In ml, this message translates to:
+  /// **'കുളിക്കുക (ഗുസ്ൽ)'**
+  String get taskGhusl;
+
+  /// No description provided for @taskClothes.
+  ///
+  /// In ml, this message translates to:
+  /// **'വൃത്തിയുള്ള വസ്ത്രം ധരിക്കുക'**
+  String get taskClothes;
+
+  /// No description provided for @taskEarly.
+  ///
+  /// In ml, this message translates to:
+  /// **'മസ്ജിദിലേക്ക് നേരത്തെ പോകുക'**
+  String get taskEarly;
+
+  /// No description provided for @taskKahf.
+  ///
+  /// In ml, this message translates to:
+  /// **'സൂറത്തുൽ കഹ്ഫ് ഓതുക'**
+  String get taskKahf;
+
+  /// No description provided for @taskSalawat.
+  ///
+  /// In ml, this message translates to:
+  /// **'സ്വലാത്ത് ചൊല്ലുക'**
+  String get taskSalawat;
+
+  /// No description provided for @taskDua.
+  ///
+  /// In ml, this message translates to:
+  /// **'ഉത്തരം ലഭിക്കുന്ന സമയത്ത് ദുആ ചെയ്യുക'**
+  String get taskDua;
+
+  /// No description provided for @fridayReminder.
+  ///
+  /// In ml, this message translates to:
+  /// **'വെള്ളിയാഴ്ച രാവിലെ ഓർമ്മപ്പെടുത്തൽ'**
+  String get fridayReminder;
+
+  /// No description provided for @fridayAlertBody.
+  ///
+  /// In ml, this message translates to:
+  /// **'ഇന്നത്തെ കാര്യങ്ങൾ കാണാൻ തൊടുക.'**
+  String get fridayAlertBody;
+
+  /// No description provided for @hadithsSoon.
+  ///
+  /// In ml, this message translates to:
+  /// **'പരിശോധിച്ചുറപ്പിച്ച ഹദീസുകൾ ഉടൻ ചേർക്കും.'**
+  String get hadithsSoon;
+
+  /// No description provided for @shareImage.
+  ///
+  /// In ml, this message translates to:
+  /// **'ചിത്രമായി പങ്കിടുക'**
+  String get shareImage;
+
+  /// No description provided for @share.
+  ///
+  /// In ml, this message translates to:
+  /// **'പങ്കിടുക'**
+  String get share;
+
+  /// No description provided for @shareFailed.
+  ///
+  /// In ml, this message translates to:
+  /// **'പങ്കിടാൻ കഴിഞ്ഞില്ല.'**
+  String get shareFailed;
 }
 
 class _AppLocalizationsDelegate

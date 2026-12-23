@@ -29,6 +29,9 @@ object AlertScheduler {
     private const val TAG = "AlertScheduler"
     private const val LAST_CHECK = "lastCheck"
 
+    /** As in alert_service.dart. */
+    private const val FRIDAY_ID = 4
+
     /** More than one, so that a single lost alarm does not stop the rest. */
     private const val ALARMS = 8
 
@@ -73,7 +76,10 @@ object AlertScheduler {
 
     @SuppressLint("MissingPermission") // Without permission Android ignores it.
     private fun show(context: Context, alert: Alert) {
-        val open = context.packageManager.getLaunchIntentForPackage(context.packageName)
+        // Its own action, so that Android passes it on to an app already open.
+        val open = Intent(context, MainActivity::class.java)
+            .setAction(if (alert.id == FRIDAY_ID) MainActivity.OPEN_FRIDAY else MainActivity.OPEN)
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
         val builder = NotificationCompat.Builder(context, alert.channel)
             .setSmallIcon(R.drawable.ic_notification)
             .setColor(0xFF14523D.toInt())
@@ -84,11 +90,9 @@ object AlertScheduler {
             .setAutoCancel(true)
             .setCategory(NotificationCompat.CATEGORY_REMINDER)
             .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
-        if (open != null) {
-            builder.setContentIntent(
+            .setContentIntent(
                 PendingIntent.getActivity(context, 0, open, PendingIntent.FLAG_IMMUTABLE),
             )
-        }
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) applyOldStyle(context, builder, alert)
         NotificationManagerCompat.from(context).notify(alert.id, builder.build())
     }

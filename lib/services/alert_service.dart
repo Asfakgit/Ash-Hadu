@@ -33,6 +33,9 @@ abstract interface class AlertService {
   /// The phone's page for this app, which leads to its battery setting.
   Future<void> openAppSettings();
 
+  /// Whether the Friday reminder was just tapped; true only once per tap.
+  Future<bool> takeOpenFriday();
+
   /// Replaces all waiting alerts. [channelNames] are shown in the phone's
   /// notification settings.
   Future<void> schedule(
@@ -82,6 +85,10 @@ class AndroidAlertService implements AlertService {
   Future<void> openAppSettings() => Geolocator.openAppSettings();
 
   @override
+  Future<bool> takeOpenFriday() async =>
+      await _channel.invokeMethod<bool>('takeOpenFriday') ?? false;
+
+  @override
   Future<void> schedule(
     List<AlertMessage> messages,
     Map<AlertMode, String> channelNames,
@@ -116,6 +123,7 @@ class AndroidAlertService implements AlertService {
               AlertKind.adhan => 1,
               AlertKind.iqamah || AlertKind.khutbah => 2,
               AlertKind.renew => 3,
+              AlertKind.friday => 4,
             },
             'channel': alert.mode.name,
             'title': title,
@@ -173,6 +181,10 @@ class IosAlertService implements AlertService {
 
   @override
   Future<void> openAppSettings() => Geolocator.openAppSettings();
+
+  // iOS opens the home screen, which links to the Friday page on Fridays.
+  @override
+  Future<bool> takeOpenFriday() async => false;
 
   @override
   Future<void> schedule(

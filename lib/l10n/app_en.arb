@@ -6,7 +6,6 @@
   "tabDhikr": "Dhikr",
   "tabFriday": "Friday",
   "tabSettings": "Settings",
-  "notBuiltYet": "This section is coming soon",
   "language": "Language",
   "theme": "Theme",
   "themeSystem": "Phone",
@@ -156,5 +155,18 @@
   "done": "Done",
   "source": "Source: {source}",
   "unverified": "Unverified content. Hidden in release versions.",
-  "dhikrSoon": "Verified dhikr will be added soon."
+  "dhikrSoon": "Verified dhikr will be added soon.",
+  "fridayChecklist": "Friday checklist",
+  "taskGhusl": "Ghusl",
+  "taskClothes": "Wear clean clothes",
+  "taskEarly": "Go early to the masjid",
+  "taskKahf": "Recite Surah Al-Kahf",
+  "taskSalawat": "Say salawat",
+  "taskDua": "Make dua in the hour of acceptance",
+  "fridayReminder": "Friday morning reminder",
+  "fridayAlertBody": "Tap to see today's checklist.",
+  "hadithsSoon": "Verified hadiths will be added soon.",
+  "shareImage": "Share as image",
+  "share": "Share",
+  "shareFailed": "Could not share."
 }

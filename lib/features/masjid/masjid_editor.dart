@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/app_page.dart';
 import '../../core/labels.dart';
+import '../../core/time_picker.dart';
 import '../../core/settings_widgets.dart';
 import '../../domain/masjid.dart';
 import '../../domain/place.dart';
@@ -101,28 +102,6 @@ class _MasjidEditorState extends ConsumerState<MasjidEditor> {
     }
   }
 
-  Future<int?> _pickTime(int initial) async {
-    final l10n = AppLocalizations.of(context);
-    final picked = await showTimePicker(
-      context: context,
-      initialTime: TimeOfDay(hour: initial ~/ 60, minute: initial % 60),
-      helpText: l10n.chooseTime,
-      cancelText: l10n.cancel,
-      confirmText: l10n.ok,
-      hourLabelText: l10n.hour,
-      minuteLabelText: l10n.minute,
-      errorInvalidText: l10n.invalidTime,
-      // Flutter's Malayalam picker always uses 24 hours. The English one
-      // follows the phone's setting, and its texts are replaced above.
-      builder: (context, child) => Localizations.override(
-        context: context,
-        locale: const Locale('en'),
-        child: child,
-      ),
-    );
-    return picked == null ? null : picked.hour * 60 + picked.minute;
-  }
-
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -172,7 +151,7 @@ class _MasjidEditorState extends ConsumerState<MasjidEditor> {
                 rule: _rules[prayer]!,
                 today: today,
                 place: place,
-                pickTime: _pickTime,
+                pickTime: (initial) => pickMinuteOfDay(context, initial),
                 onChanged: (rule) => setState(() => _rules[prayer] = rule),
               ),
             SettingsSection(
@@ -182,7 +161,10 @@ class _MasjidEditorState extends ConsumerState<MasjidEditor> {
                   label: l10n.khutbah,
                   minute: _khutbah,
                   onPick: () async {
-                    final time = await _pickTime(_khutbah ?? 12 * 60 + 30);
+                    final time = await pickMinuteOfDay(
+                      context,
+                      _khutbah ?? 12 * 60 + 30,
+                    );
                     if (time != null && mounted) {
                       setState(() => _khutbah = time);
                     }
@@ -193,7 +175,10 @@ class _MasjidEditorState extends ConsumerState<MasjidEditor> {
                   label: l10n.jumuahPrayer,
                   minute: _jumuah,
                   onPick: () async {
-                    final time = await _pickTime(_jumuah ?? 13 * 60);
+                    final time = await pickMinuteOfDay(
+                      context,
+                      _jumuah ?? 13 * 60,
+                    );
                     if (time != null && mounted) {
                       setState(() => _jumuah = time);
                     }

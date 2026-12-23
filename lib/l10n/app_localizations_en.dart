@@ -28,9 +28,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tabSettings => 'Settings';
 
   @override
-  String get notBuiltYet => 'This section is coming soon';
-
-  @override
   String get language => 'Language';
 
   @override
@@ -527,4 +524,43 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dhikrSoon => 'Verified dhikr will be added soon.';
+
+  @override
+  String get fridayChecklist => 'Friday checklist';
+
+  @override
+  String get taskGhusl => 'Ghusl';
+
+  @override
+  String get taskClothes => 'Wear clean clothes';
+
+  @override
+  String get taskEarly => 'Go early to the masjid';
+
+  @override
+  String get taskKahf => 'Recite Surah Al-Kahf';
+
+  @override
+  String get taskSalawat => 'Say salawat';
+
+  @override
+  String get taskDua => 'Make dua in the hour of acceptance';
+
+  @override
+  String get fridayReminder => 'Friday morning reminder';
+
+  @override
+  String get fridayAlertBody => 'Tap to see today\'s checklist.';
+
+  @override
+  String get hadithsSoon => 'Verified hadiths will be added soon.';
+
+  @override
+  String get shareImage => 'Share as image';
+
+  @override
+  String get share => 'Share';
+
+  @override
+  String get shareFailed => 'Could not share.';
 }

@@ -26,6 +26,11 @@ class AlertSettingsNotifier extends Notifier<AlertSettings> {
   void setIqamah(DayTime prayer, AlertMode mode) =>
       _save(state.copyWith(iqamah: {...state.iqamah, prayer: mode}));
 
+  void setFriday(AlertMode mode) => _save(state.copyWith(friday: mode));
+
+  void setFridayMinute(int minute) =>
+      _save(state.copyWith(fridayMinute: minute));
+
   void changeReminder(int minutes) => _save(
     state.copyWith(
       reminderMinutes: (state.reminderMinutes + minutes).clamp(

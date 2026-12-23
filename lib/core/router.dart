@@ -41,7 +41,9 @@ final routerProvider = Provider<GoRouter>((ref) {
             for (final category in DhikrCategory.values)
               category.name: DhikrListScreen(category: category),
           }),
-          _branch('/friday', const FridayScreen()),
+          _branch('/friday', const FridayScreen(), const {
+            'alerts': AlertsScreen(),
+          }),
           _branch('/settings', const SettingsScreen(), const {
             'place': PlaceScreen(),
             'masjids': MasjidsScreen(),

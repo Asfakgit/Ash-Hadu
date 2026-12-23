@@ -5,12 +5,21 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/app_page.dart';
 import '../../core/labels.dart';
 import '../../core/settings_widgets.dart';
+import '../../core/time_picker.dart';
 import '../../domain/alerts.dart';
 import '../../domain/prayer_calculator.dart';
 import '../../l10n/app_localizations.dart';
 import '../../services/alert_service.dart';
 import '../masjid/masjid_providers.dart';
 import 'alert_providers.dart';
+
+/// The adhan would be the wrong sound for a reminder.
+const _reminderModes = [
+  AlertMode.tone,
+  AlertMode.vibrate,
+  AlertMode.silent,
+  AlertMode.off,
+];
 
 class AlertsScreen extends ConsumerWidget {
   const AlertsScreen({super.key});
@@ -75,13 +84,7 @@ class AlertsScreen extends ConsumerWidget {
                     for (final prayer in prayers)
                       _ModeTile(
                         name: prayer.label(l10n),
-                        // The adhan would be the wrong sound for an iqamah.
-                        modes: const [
-                          AlertMode.tone,
-                          AlertMode.vibrate,
-                          AlertMode.silent,
-                          AlertMode.off,
-                        ],
+                        modes: _reminderModes,
                         value: settings.iqamahMode(prayer),
                         onChanged: (mode) => notifier.setIqamah(prayer, mode),
                       ),
@@ -95,6 +98,31 @@ class AlertsScreen extends ConsumerWidget {
                       child: Text(l10n.addMasjid),
                     ),
                   ],
+          ),
+          SettingsSection(
+            title: l10n.fridayReminder,
+            children: [
+              _ModeTile(
+                name: l10n.fridayReminder,
+                modes: _reminderModes,
+                value: settings.friday,
+                onChanged: notifier.setFriday,
+              ),
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                enabled: settings.friday != AlertMode.off,
+                leading: const Icon(Icons.schedule),
+                title: Text(formatMinuteOfDay(context, settings.fridayMinute)),
+                subtitle: Text(l10n.chooseTime),
+                onTap: () async {
+                  final minute = await pickMinuteOfDay(
+                    context,
+                    settings.fridayMinute,
+                  );
+                  if (minute != null) notifier.setFridayMinute(minute);
+                },
+              ),
+            ],
           ),
           SettingsSection(
             title: l10n.alertsMissing,

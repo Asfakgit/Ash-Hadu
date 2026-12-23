@@ -6,10 +6,11 @@ enum AlertMode { adhan, tone, vibrate, silent, off }
 
 const defaultReminderMinutes = 10;
 const maxReminderMinutes = 60;
+const defaultFridayMinute = 7 * 60;
 
 /// Without the exact alarm permission Android may be an hour late, and a late
-/// adhan alert is better than none.
-const lateAdhanLimit = Duration(minutes: 75);
+/// alert is better than none.
+const lateLimit = Duration(minutes: 75);
 
 /// What the user wants to be told about.
 class AlertSettings {
@@ -17,6 +18,8 @@ class AlertSettings {
     this.adhan = const {},
     this.iqamah = const {},
     this.reminderMinutes = defaultReminderMinutes,
+    this.friday = AlertMode.tone,
+    this.fridayMinute = defaultFridayMinute,
   });
 
   /// Only the prayers the user has changed; see [adhanMode].
@@ -26,30 +29,42 @@ class AlertSettings {
   /// How long before the iqamah its reminder comes.
   final int reminderMinutes;
 
+  /// The Friday morning reminder and its clock time.
+  final AlertMode friday;
+  final int fridayMinute;
+
   AlertMode adhanMode(DayTime prayer) => adhan[prayer] ?? AlertMode.adhan;
 
   AlertMode iqamahMode(DayTime prayer) => iqamah[prayer] ?? AlertMode.off;
 
-  bool get anyOn => DayTime.values.any(
-    (t) =>
-        t.isPrayer &&
-        (adhanMode(t) != AlertMode.off || iqamahMode(t) != AlertMode.off),
-  );
+  bool get anyOn =>
+      friday != AlertMode.off ||
+      DayTime.values.any(
+        (t) =>
+            t.isPrayer &&
+            (adhanMode(t) != AlertMode.off || iqamahMode(t) != AlertMode.off),
+      );
 
   AlertSettings copyWith({
     Map<DayTime, AlertMode>? adhan,
     Map<DayTime, AlertMode>? iqamah,
     int? reminderMinutes,
+    AlertMode? friday,
+    int? fridayMinute,
   }) => AlertSettings(
     adhan: adhan ?? this.adhan,
     iqamah: iqamah ?? this.iqamah,
     reminderMinutes: reminderMinutes ?? this.reminderMinutes,
+    friday: friday ?? this.friday,
+    fridayMinute: fridayMinute ?? this.fridayMinute,
   );
 
   Map<String, Object?> toJson() => {
     'adhan': {for (final e in adhan.entries) e.key.name: e.value.name},
     'iqamah': {for (final e in iqamah.entries) e.key.name: e.value.name},
     'reminderMinutes': reminderMinutes,
+    'friday': friday.name,
+    'fridayMinute': fridayMinute,
   };
 
   static AlertSettings fromJson(Map<String, dynamic> json) {
@@ -65,12 +80,17 @@ class AlertSettings {
         final int m when m > 0 && m <= maxReminderMinutes => m,
         _ => defaultReminderMinutes,
       },
+      friday: AlertMode.values.asNameMap()[json['friday']] ?? AlertMode.tone,
+      fridayMinute: switch (json['fridayMinute']) {
+        final int m when m >= 0 && m < 24 * 60 => m,
+        _ => defaultFridayMinute,
+      },
     );
   }
 }
 
 /// [renew] asks the user to open the app so that more alerts can be planned.
-enum AlertKind { adhan, iqamah, khutbah, renew }
+enum AlertKind { adhan, iqamah, khutbah, friday, renew }
 
 class PlannedAlert {
   const PlannedAlert({
@@ -90,7 +110,8 @@ class PlannedAlert {
   final DateTime at;
   final DateTime until;
 
-  /// The time of the adhan, iqamah or khutbah itself.
+  /// The time of the adhan, iqamah or khutbah itself; otherwise the same as
+  /// [at].
   final DateTime about;
   final DayTime? prayer;
   final bool friday;
@@ -123,6 +144,19 @@ List<PlannedAlert> planAlerts({
       place,
       settings,
     );
+    if (day.isFriday) {
+      final at = instantAt(day.date, alerts.fridayMinute, place);
+      add(
+        PlannedAlert(
+          kind: AlertKind.friday,
+          mode: alerts.friday,
+          at: at,
+          until: at.add(lateLimit),
+          about: at,
+          friday: true,
+        ),
+      );
+    }
     for (final prayer in DayTime.values.where((t) => t.isPrayer)) {
       final friday = day.isFriday && prayer == DayTime.dhuhr;
       add(
@@ -132,7 +166,7 @@ List<PlannedAlert> planAlerts({
           prayer: prayer,
           friday: friday,
           at: day[prayer],
-          until: day[prayer].add(lateAdhanLimit),
+          until: day[prayer].add(lateLimit),
           about: day[prayer],
         ),
       );

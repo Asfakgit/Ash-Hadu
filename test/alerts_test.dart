@@ -18,6 +18,7 @@ const allOff = {
   DayTime.isha: AlertMode.off,
 };
 const minute = Duration(minutes: 1);
+const nothing = AlertSettings(adhan: allOff, friday: AlertMode.off);
 
 void main() {
   // Wednesday 23 December 2026, 12:30 am in India: before Fajr.
@@ -93,14 +94,15 @@ void main() {
   });
 
   test('nothing at all when everything is off', () {
-    expect(plan(alerts: const AlertSettings(adhan: allOff)), isEmpty);
-    expect(const AlertSettings(adhan: allOff).anyOn, isFalse);
+    expect(plan(alerts: nothing), isEmpty);
+    expect(nothing.anyOn, isFalse);
     expect(const AlertSettings().anyOn, isTrue);
   });
 
   group('iqamah reminders', () {
     const on = AlertSettings(
       adhan: allOff,
+      friday: AlertMode.off,
       iqamah: {DayTime.dhuhr: AlertMode.vibrate, DayTime.asr: AlertMode.tone},
     );
     const masjid = Masjid(
@@ -156,6 +158,17 @@ void main() {
     });
   });
 
+  test('one reminder on Friday morning, at the chosen time', () {
+    final all = plan(
+      days: 14,
+      alerts: const AlertSettings(adhan: allOff, fridayMinute: 6 * 60 + 15),
+    );
+    expect(of(all, AlertKind.friday).map((a) => a.at), [
+      DateTime.utc(2026, 12, 25, 0, 45), // 6:15 am in India
+      DateTime.utc(2027, 1, 1, 0, 45),
+    ]);
+  });
+
   test('asks to open the app a day before and at the end of the plan', () {
     final all = plan();
     final renew = of(all, AlertKind.renew).toList();
@@ -178,6 +191,8 @@ void main() {
       adhan: {DayTime.fajr: AlertMode.vibrate},
       iqamah: {DayTime.isha: AlertMode.silent},
       reminderMinutes: 15,
+      friday: AlertMode.vibrate,
+      fridayMinute: 400,
     );
     final loaded = AlertSettings.fromJson(saved.toJson());
     expect(loaded.toJson(), saved.toJson());
@@ -185,9 +200,13 @@ void main() {
       'adhan': {'fajr': 'loud', 'nonsense': 'tone'},
       'iqamah': 3,
       'reminderMinutes': 0,
+      'friday': 'x',
+      'fridayMinute': 1440,
     });
     expect(bad.adhanMode(DayTime.fajr), AlertMode.adhan);
     expect(bad.iqamahMode(DayTime.fajr), AlertMode.off);
     expect(bad.reminderMinutes, defaultReminderMinutes);
+    expect(bad.friday, AlertMode.tone);
+    expect(bad.fridayMinute, defaultFridayMinute);
   });
 }

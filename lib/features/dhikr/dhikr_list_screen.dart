@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/app_page.dart';
 import '../../core/arabic_text.dart';
 import '../../core/labels.dart';
+import '../../core/unverified_banner.dart';
 import '../../domain/dhikr.dart';
 import '../../l10n/app_localizations.dart';
 import '../../services/vibration.dart';
@@ -70,30 +71,18 @@ class _DhikrCard extends ConsumerWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            if (!dhikr.verified)
-              Container(
-                padding: const EdgeInsets.all(8),
-                margin: const EdgeInsets.only(bottom: 8),
-                decoration: BoxDecoration(
-                  color: theme.colorScheme.errorContainer,
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                child: Text(
-                  l10n.unverified,
-                  style: TextStyle(color: theme.colorScheme.onErrorContainer),
-                ),
-              ),
-            ArabicText(dhikr.arabic),
+            if (!dhikr.text.verified) const UnverifiedBanner(),
+            ArabicText(dhikr.text.arabic),
             const SizedBox(height: 12),
             Text(
-              dhikr.transliteration,
+              dhikr.text.transliteration,
               style: TextStyle(color: theme.colorScheme.primary),
             ),
             const SizedBox(height: 8),
-            Text(dhikr.meaning),
+            Text(dhikr.text.meaning),
             const SizedBox(height: 8),
             Text(
-              l10n.source(dhikr.reference),
+              l10n.source(dhikr.text.reference),
               style: theme.textTheme.bodySmall,
             ),
             const SizedBox(height: 12),

@@ -1,0 +1,32 @@
+[
+  {
+    "id": "friday_1",
+    "arabic": "[PLACEHOLDER] النص العربي",
+    "transliteration_ml": "[PLACEHOLDER] ഉച്ചാരണം",
+    "meaning_ml": "[PLACEHOLDER] ഹദീസിന്റെ മലയാളം പരിഭാഷ",
+    "source": "[PLACEHOLDER]",
+    "number": "[PLACEHOLDER]",
+    "grading": "[PLACEHOLDER]",
+    "verified": false
+  },
+  {
+    "id": "friday_2",
+    "arabic": "[PLACEHOLDER] النص العربي",
+    "transliteration_ml": "[PLACEHOLDER] ഉച്ചാരണം",
+    "meaning_ml": "[PLACEHOLDER] ഹദീസിന്റെ മലയാളം പരിഭാഷ",
+    "source": "[PLACEHOLDER]",
+    "number": "[PLACEHOLDER]",
+    "grading": "[PLACEHOLDER]",
+    "verified": false
+  },
+  {
+    "id": "friday_3",
+    "arabic": "[PLACEHOLDER] النص العربي",
+    "transliteration_ml": "[PLACEHOLDER] ഉച്ചാരണം",
+    "meaning_ml": "[PLACEHOLDER] ഹദീസിന്റെ മലയാളം പരിഭാഷ",
+    "source": "[PLACEHOLDER]",
+    "number": "[PLACEHOLDER]",
+    "grading": "[PLACEHOLDER]",
+    "verified": false
+  }
+]

@@ -1,6 +1,7 @@
 package com.ashhadu.app
 
 import android.content.Context
+import android.content.Intent
 import android.os.Build
 import android.os.VibrationEffect
 import android.os.Vibrator
@@ -9,15 +10,35 @@ import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
 
 class MainActivity : FlutterActivity() {
+    companion object {
+        const val OPEN = "com.ashhadu.app.OPEN"
+        const val OPEN_FRIDAY = "com.ashhadu.app.OPEN_FRIDAY"
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+    }
+
+    /** Whether the Friday reminder was just tapped; true only once per tap. */
+    private fun takeOpenFriday(): Boolean {
+        val fromRecents = intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY != 0
+        val tapped = intent.action == OPEN_FRIDAY && !fromRecents
+        if (tapped) intent = Intent(Intent.ACTION_MAIN)
+        return tapped
+    }
+
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "ashhadu/alerts")
             .setMethodCallHandler { call, result ->
-                if (call.method == "schedule") {
-                    AlertScheduler.replace(applicationContext, call.arguments as String)
-                    result.success(null)
-                } else {
-                    result.notImplemented()
+                when (call.method) {
+                    "schedule" -> {
+                        AlertScheduler.replace(applicationContext, call.arguments as String)
+                        result.success(null)
+                    }
+                    "takeOpenFriday" -> result.success(takeOpenFriday())
+                    else -> result.notImplemented()
                 }
             }
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "ashhadu/vibration")
