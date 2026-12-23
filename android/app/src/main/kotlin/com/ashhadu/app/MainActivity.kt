@@ -1,5 +1,9 @@
 package com.ashhadu.app
 
+import android.content.Context
+import android.os.Build
+import android.os.VibrationEffect
+import android.os.Vibrator
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
@@ -16,5 +20,26 @@ class MainActivity : FlutterActivity() {
                     result.notImplemented()
                 }
             }
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "ashhadu/vibration")
+            .setMethodCallHandler { call, result ->
+                if (call.method == "vibrate") {
+                    vibrate((call.arguments as Number).toLong())
+                    result.success(null)
+                } else {
+                    result.notImplemented()
+                }
+            }
+    }
+
+    @Suppress("DEPRECATION") // The replacements need newer Android versions.
+    private fun vibrate(milliseconds: Long) {
+        val vibrator = getSystemService(Context.VIBRATOR_SERVICE) as Vibrator
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            vibrator.vibrate(
+                VibrationEffect.createOneShot(milliseconds, VibrationEffect.DEFAULT_AMPLITUDE),
+            )
+        } else {
+            vibrator.vibrate(milliseconds)
+        }
     }
 }

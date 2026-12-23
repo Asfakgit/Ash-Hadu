@@ -904,6 +904,138 @@ abstract class AppLocalizations {
   /// In ml, this message translates to:
   /// **'കുറച്ചുകാലമായി ആപ്പ് തുറന്നിട്ടില്ല.'**
   String get renewAlertBody;
+
+  /// No description provided for @dhikrMorning.
+  ///
+  /// In ml, this message translates to:
+  /// **'രാവിലെ'**
+  String get dhikrMorning;
+
+  /// No description provided for @dhikrEvening.
+  ///
+  /// In ml, this message translates to:
+  /// **'വൈകുന്നേരം'**
+  String get dhikrEvening;
+
+  /// No description provided for @dhikrAfterPrayer.
+  ///
+  /// In ml, this message translates to:
+  /// **'നമസ്കാര ശേഷം'**
+  String get dhikrAfterPrayer;
+
+  /// No description provided for @dhikrBeforeSleep.
+  ///
+  /// In ml, this message translates to:
+  /// **'ഉറങ്ങുന്നതിന് മുമ്പ്'**
+  String get dhikrBeforeSleep;
+
+  /// No description provided for @dhikrDaily.
+  ///
+  /// In ml, this message translates to:
+  /// **'നിത്യജീവിതത്തിലെ ദുആകൾ'**
+  String get dhikrDaily;
+
+  /// No description provided for @favourites.
+  ///
+  /// In ml, this message translates to:
+  /// **'ഇഷ്ടപ്പെട്ടവ'**
+  String get favourites;
+
+  /// No description provided for @noFavourites.
+  ///
+  /// In ml, this message translates to:
+  /// **'നക്ഷത്രത്തിൽ തൊട്ടാൽ ഇവിടെ ചേർക്കാം.'**
+  String get noFavourites;
+
+  /// No description provided for @addFavourite.
+  ///
+  /// In ml, this message translates to:
+  /// **'ഇഷ്ടപ്പെട്ടവയിൽ ചേർക്കുക'**
+  String get addFavourite;
+
+  /// No description provided for @removeFavourite.
+  ///
+  /// In ml, this message translates to:
+  /// **'ഇഷ്ടപ്പെട്ടവയിൽ നിന്ന് നീക്കുക'**
+  String get removeFavourite;
+
+  /// No description provided for @tasbih.
+  ///
+  /// In ml, this message translates to:
+  /// **'തസ്ബീഹ് കൗണ്ടർ'**
+  String get tasbih;
+
+  /// No description provided for @tapToCount.
+  ///
+  /// In ml, this message translates to:
+  /// **'എണ്ണാൻ തൊടുക'**
+  String get tapToCount;
+
+  /// No description provided for @target.
+  ///
+  /// In ml, this message translates to:
+  /// **'ലക്ഷ്യം'**
+  String get target;
+
+  /// No description provided for @noTarget.
+  ///
+  /// In ml, this message translates to:
+  /// **'ഇല്ല'**
+  String get noTarget;
+
+  /// No description provided for @rounds.
+  ///
+  /// In ml, this message translates to:
+  /// **'റൗണ്ട്: {count}'**
+  String rounds(int count);
+
+  /// No description provided for @reset.
+  ///
+  /// In ml, this message translates to:
+  /// **'വീണ്ടും തുടങ്ങുക'**
+  String get reset;
+
+  /// No description provided for @undo.
+  ///
+  /// In ml, this message translates to:
+  /// **'തിരികെ'**
+  String get undo;
+
+  /// No description provided for @counterReset.
+  ///
+  /// In ml, this message translates to:
+  /// **'കൗണ്ടർ പൂജ്യമാക്കി'**
+  String get counterReset;
+
+  /// No description provided for @todayProgress.
+  ///
+  /// In ml, this message translates to:
+  /// **'ഇന്ന്: {done}/{total}'**
+  String todayProgress(int done, int total);
+
+  /// No description provided for @done.
+  ///
+  /// In ml, this message translates to:
+  /// **'പൂർത്തിയായി'**
+  String get done;
+
+  /// No description provided for @source.
+  ///
+  /// In ml, this message translates to:
+  /// **'അവലംബം: {source}'**
+  String source(String source);
+
+  /// No description provided for @unverified.
+  ///
+  /// In ml, this message translates to:
+  /// **'പരിശോധിക്കാത്ത ഉള്ളടക്കം. റിലീസ് പതിപ്പിൽ കാണില്ല.'**
+  String get unverified;
+
+  /// No description provided for @dhikrSoon.
+  ///
+  /// In ml, this message translates to:
+  /// **'പരിശോധിച്ചുറപ്പിച്ച ദിക്റുകൾ ഉടൻ ചേർക്കും.'**
+  String get dhikrSoon;
 }
 
 class _AppLocalizationsDelegate

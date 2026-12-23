@@ -2,6 +2,7 @@ import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../domain/alerts.dart';
+import '../domain/dhikr.dart';
 import '../domain/hijri_date.dart';
 import '../domain/place.dart';
 import '../domain/prayer_calculator.dart';
@@ -42,6 +43,24 @@ extension AlertModeLabel on AlertMode {
     AlertMode.vibrate => Icons.vibration,
     AlertMode.silent => Icons.notifications_paused_outlined,
     AlertMode.off => Icons.notifications_off_outlined,
+  };
+}
+
+extension DhikrCategoryLabel on DhikrCategory {
+  String label(AppLocalizations l10n) => switch (this) {
+    DhikrCategory.morning => l10n.dhikrMorning,
+    DhikrCategory.evening => l10n.dhikrEvening,
+    DhikrCategory.afterPrayer => l10n.dhikrAfterPrayer,
+    DhikrCategory.beforeSleep => l10n.dhikrBeforeSleep,
+    DhikrCategory.daily => l10n.dhikrDaily,
+  };
+
+  IconData get icon => switch (this) {
+    DhikrCategory.morning => Icons.wb_sunny_outlined,
+    DhikrCategory.evening => Icons.wb_twilight,
+    DhikrCategory.afterPrayer => Icons.mosque_outlined,
+    DhikrCategory.beforeSleep => Icons.bedtime_outlined,
+    DhikrCategory.daily => Icons.menu_book_outlined,
   };
 }
 

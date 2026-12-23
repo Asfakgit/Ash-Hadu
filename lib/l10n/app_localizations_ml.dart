@@ -455,4 +455,76 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get renewAlertBody => 'കുറച്ചുകാലമായി ആപ്പ് തുറന്നിട്ടില്ല.';
+
+  @override
+  String get dhikrMorning => 'രാവിലെ';
+
+  @override
+  String get dhikrEvening => 'വൈകുന്നേരം';
+
+  @override
+  String get dhikrAfterPrayer => 'നമസ്കാര ശേഷം';
+
+  @override
+  String get dhikrBeforeSleep => 'ഉറങ്ങുന്നതിന് മുമ്പ്';
+
+  @override
+  String get dhikrDaily => 'നിത്യജീവിതത്തിലെ ദുആകൾ';
+
+  @override
+  String get favourites => 'ഇഷ്ടപ്പെട്ടവ';
+
+  @override
+  String get noFavourites => 'നക്ഷത്രത്തിൽ തൊട്ടാൽ ഇവിടെ ചേർക്കാം.';
+
+  @override
+  String get addFavourite => 'ഇഷ്ടപ്പെട്ടവയിൽ ചേർക്കുക';
+
+  @override
+  String get removeFavourite => 'ഇഷ്ടപ്പെട്ടവയിൽ നിന്ന് നീക്കുക';
+
+  @override
+  String get tasbih => 'തസ്ബീഹ് കൗണ്ടർ';
+
+  @override
+  String get tapToCount => 'എണ്ണാൻ തൊടുക';
+
+  @override
+  String get target => 'ലക്ഷ്യം';
+
+  @override
+  String get noTarget => 'ഇല്ല';
+
+  @override
+  String rounds(int count) {
+    return 'റൗണ്ട്: $count';
+  }
+
+  @override
+  String get reset => 'വീണ്ടും തുടങ്ങുക';
+
+  @override
+  String get undo => 'തിരികെ';
+
+  @override
+  String get counterReset => 'കൗണ്ടർ പൂജ്യമാക്കി';
+
+  @override
+  String todayProgress(int done, int total) {
+    return 'ഇന്ന്: $done/$total';
+  }
+
+  @override
+  String get done => 'പൂർത്തിയായി';
+
+  @override
+  String source(String source) {
+    return 'അവലംബം: $source';
+  }
+
+  @override
+  String get unverified => 'പരിശോധിക്കാത്ത ഉള്ളടക്കം. റിലീസ് പതിപ്പിൽ കാണില്ല.';
+
+  @override
+  String get dhikrSoon => 'പരിശോധിച്ചുറപ്പിച്ച ദിക്റുകൾ ഉടൻ ചേർക്കും.';
 }

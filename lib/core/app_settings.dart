@@ -10,7 +10,7 @@ final sharedPreferencesProvider = Provider<SharedPreferences>(
 );
 
 /// Reads a saved JSON object; null if it is absent or unreadable.
-T? loadJson<T>(Ref ref, String key, T Function(Map<String, dynamic>) parse) {
+T? loadJson<T>(Ref ref, String key, T? Function(Map<String, dynamic>) parse) {
   final saved = ref.watch(sharedPreferencesProvider).getString(key);
   if (saved == null) return null;
   try {

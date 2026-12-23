@@ -3,7 +3,10 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../features/alerts/alerts_screen.dart';
+import '../domain/dhikr.dart';
+import '../features/dhikr/dhikr_list_screen.dart';
 import '../features/dhikr/dhikr_screen.dart';
+import '../features/dhikr/tasbih_screen.dart';
 import '../features/friday/friday_screen.dart';
 import '../features/home/home_screen.dart';
 import '../features/masjid/masjids_screen.dart';
@@ -32,7 +35,12 @@ final routerProvider = Provider<GoRouter>((ref) {
             'settings': PrayerSettingsScreen(),
             'month': MonthScreen(),
           }),
-          _branch('/dhikr', const DhikrScreen()),
+          _branch('/dhikr', const DhikrScreen(), {
+            'tasbih': const TasbihScreen(),
+            'favourites': const DhikrListScreen(),
+            for (final category in DhikrCategory.values)
+              category.name: DhikrListScreen(category: category),
+          }),
           _branch('/friday', const FridayScreen()),
           _branch('/settings', const SettingsScreen(), const {
             'place': PlaceScreen(),

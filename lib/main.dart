@@ -7,6 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'app.dart';
 import 'core/app_settings.dart';
 import 'services/alert_service.dart';
+import 'services/vibration.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -17,6 +18,7 @@ Future<void> main() async {
       overrides: [
         sharedPreferencesProvider.overrideWithValue(prefs),
         alertServiceProvider.overrideWithValue(createAlertService()),
+        vibrateProvider.overrideWithValue(vibratePhone),
       ],
       child: const AshhaduApp(),
     ),

@@ -68,6 +68,7 @@ flutter:
 
   assets:
     - assets/data/kerala_towns.json
+    - assets/data/dhikr.json
     - assets/fonts/OFL-Amiri.txt
     - assets/fonts/OFL-NotoSansMalayalam.txt
 

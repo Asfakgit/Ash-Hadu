@@ -455,4 +455,76 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get renewAlertBody => 'You have not opened the app for a while.';
+
+  @override
+  String get dhikrMorning => 'Morning';
+
+  @override
+  String get dhikrEvening => 'Evening';
+
+  @override
+  String get dhikrAfterPrayer => 'After prayer';
+
+  @override
+  String get dhikrBeforeSleep => 'Before sleep';
+
+  @override
+  String get dhikrDaily => 'Daily duas';
+
+  @override
+  String get favourites => 'Favourites';
+
+  @override
+  String get noFavourites => 'Tap the star on an item to add it here.';
+
+  @override
+  String get addFavourite => 'Add to favourites';
+
+  @override
+  String get removeFavourite => 'Remove from favourites';
+
+  @override
+  String get tasbih => 'Tasbih counter';
+
+  @override
+  String get tapToCount => 'Tap to count';
+
+  @override
+  String get target => 'Target';
+
+  @override
+  String get noTarget => 'None';
+
+  @override
+  String rounds(int count) {
+    return 'Rounds: $count';
+  }
+
+  @override
+  String get reset => 'Start again';
+
+  @override
+  String get undo => 'Undo';
+
+  @override
+  String get counterReset => 'Counter set to zero';
+
+  @override
+  String todayProgress(int done, int total) {
+    return 'Today: $done/$total';
+  }
+
+  @override
+  String get done => 'Done';
+
+  @override
+  String source(String source) {
+    return 'Source: $source';
+  }
+
+  @override
+  String get unverified => 'Unverified content. Hidden in release versions.';
+
+  @override
+  String get dhikrSoon => 'Verified dhikr will be added soon.';
 }

@@ -251,5 +251,51 @@
     }
   },
   "renewAlert": "അറിയിപ്പുകൾ തുടരാൻ ആപ്പ് തുറക്കുക",
-  "renewAlertBody": "കുറച്ചുകാലമായി ആപ്പ് തുറന്നിട്ടില്ല."
+  "renewAlertBody": "കുറച്ചുകാലമായി ആപ്പ് തുറന്നിട്ടില്ല.",
+  "dhikrMorning": "രാവിലെ",
+  "dhikrEvening": "വൈകുന്നേരം",
+  "dhikrAfterPrayer": "നമസ്കാര ശേഷം",
+  "dhikrBeforeSleep": "ഉറങ്ങുന്നതിന് മുമ്പ്",
+  "dhikrDaily": "നിത്യജീവിതത്തിലെ ദുആകൾ",
+  "favourites": "ഇഷ്ടപ്പെട്ടവ",
+  "noFavourites": "നക്ഷത്രത്തിൽ തൊട്ടാൽ ഇവിടെ ചേർക്കാം.",
+  "addFavourite": "ഇഷ്ടപ്പെട്ടവയിൽ ചേർക്കുക",
+  "removeFavourite": "ഇഷ്ടപ്പെട്ടവയിൽ നിന്ന് നീക്കുക",
+  "tasbih": "തസ്ബീഹ് കൗണ്ടർ",
+  "tapToCount": "എണ്ണാൻ തൊടുക",
+  "target": "ലക്ഷ്യം",
+  "noTarget": "ഇല്ല",
+  "rounds": "റൗണ്ട്: {count}",
+  "@rounds": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reset": "വീണ്ടും തുടങ്ങുക",
+  "undo": "തിരികെ",
+  "counterReset": "കൗണ്ടർ പൂജ്യമാക്കി",
+  "todayProgress": "ഇന്ന്: {done}/{total}",
+  "@todayProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "done": "പൂർത്തിയായി",
+  "source": "അവലംബം: {source}",
+  "@source": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "unverified": "പരിശോധിക്കാത്ത ഉള്ളടക്കം. റിലീസ് പതിപ്പിൽ കാണില്ല.",
+  "dhikrSoon": "പരിശോധിച്ചുറപ്പിച്ച ദിക്റുകൾ ഉടൻ ചേർക്കും."
 }
