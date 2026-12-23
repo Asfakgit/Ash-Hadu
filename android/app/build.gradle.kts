@@ -6,7 +6,8 @@ plugins {
 
 android {
     namespace = "com.ashhadu.app"
-    compileSdk = flutter.compileSdkVersion
+    // The notification library needs 37, newer than Flutter's default.
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {

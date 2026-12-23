@@ -7,6 +7,10 @@ enum AlertMode { adhan, tone, vibrate, silent, off }
 const defaultReminderMinutes = 10;
 const maxReminderMinutes = 60;
 
+/// Without the exact alarm permission Android may be an hour late, and a late
+/// adhan alert is better than none.
+const lateAdhanLimit = Duration(minutes: 75);
+
 /// What the user wants to be told about.
 class AlertSettings {
   const AlertSettings({
@@ -128,7 +132,7 @@ List<PlannedAlert> planAlerts({
           prayer: prayer,
           friday: friday,
           at: day[prayer],
-          until: day[prayer].add(const Duration(minutes: 30)),
+          until: day[prayer].add(lateAdhanLimit),
           about: day[prayer],
         ),
       );

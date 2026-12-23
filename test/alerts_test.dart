@@ -55,6 +55,14 @@ void main() {
     expect([for (final a in adhan) a.about], expected);
   });
 
+  test('an adhan alert is still shown when Android is an hour late', () {
+    final fajr = plan().first;
+    expect(
+      fajr.until.isAfter(fajr.at.add(const Duration(minutes: 61))),
+      isTrue,
+    );
+  });
+
   test('sunrise never has an alert', () {
     expect(plan().any((a) => a.prayer == DayTime.sunrise), isFalse);
   });
