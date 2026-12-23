@@ -178,6 +178,14 @@ void main() {
         ]),
       },
     );
+    Color? colorOf(String text) =>
+        tester.widget<Text>(find.text(text)).style?.color;
+    final error = Theme.of(tester.element(find.byType(ListView)))
+        .colorScheme
+        .error;
+    await scrollTo(tester, find.text('3:00 PM'));
+    expect(colorOf('3:00 PM'), error);
+    expect(colorOf('3:43 PM'), isNot(error));
     await tester.drag(find.byType(ListView), const Offset(0, -600));
     await tester.pumpAndSettle();
     expect(find.textContaining('before the adhan'), findsOneWidget);

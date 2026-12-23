@@ -128,6 +128,7 @@ class _Today extends ConsumerWidget {
                       : null,
                   adhan: format(day[time])!,
                   iqamah: format(iqamah[time]),
+                  iqamahTooEarly: iqamah[time]?.isBefore(day[time]) ?? false,
                   showIqamah: masjid != null,
                   isNext: time == next.prayer && day[time] == next.at,
                   isPrayer: time.isPrayer,
@@ -214,6 +215,7 @@ class _TimeRow extends StatelessWidget {
     required this.note,
     required this.adhan,
     required this.iqamah,
+    required this.iqamahTooEarly,
     required this.showIqamah,
     required this.isNext,
     required this.isPrayer,
@@ -223,6 +225,7 @@ class _TimeRow extends StatelessWidget {
   final String? note;
   final String adhan;
   final String? iqamah;
+  final bool iqamahTooEarly;
   final bool showIqamah;
   final bool isNext;
   final bool isPrayer;
@@ -261,7 +264,9 @@ class _TimeRow extends StatelessWidget {
               isPrayer
                   ? Text(
                       iqamah ?? '—',
-                      style: style,
+                      style: iqamahTooEarly
+                          ? style?.copyWith(color: scheme.error)
+                          : style,
                       semanticsLabel: '${l10n.iqamah} ${iqamah ?? l10n.notSet}',
                     )
                   : const SizedBox.shrink(),
