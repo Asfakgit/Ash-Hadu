@@ -345,4 +345,22 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get openFriday => 'വെള്ളിയാഴ്ച പേജ് തുറക്കുക';
+
+  @override
+  String get monthlyTimetable => 'മാസത്തെ സമയപ്പട്ടിക';
+
+  @override
+  String get sunriseShort => 'ഉദയം';
+
+  @override
+  String get dateColumn => 'തീയതി';
+
+  @override
+  String get previousMonth => 'മുൻ മാസം';
+
+  @override
+  String get nextMonth => 'അടുത്ത മാസം';
+
+  @override
+  String get currentMonth => 'ഈ മാസം';
 }

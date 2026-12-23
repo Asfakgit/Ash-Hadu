@@ -2,7 +2,7 @@
 
 Ashhadu is an offline prayer times app for Malayalam-speaking Muslims, built with Flutter. No login, no ads, no tracking.
 
-**In progress.** Working so far: home screen with countdown and Hijri date, prayer times for 139 Kerala towns or GPS, iqamah and Jumu'ah times for several masjids, Malayalam and English, light and dark mode. Still to come: monthly timetable, notifications, dhikr and Friday sections.
+**In progress.** Working so far: home screen with countdown and Hijri date, prayer times for 139 Kerala towns or GPS, monthly timetable, iqamah and Jumu'ah times for several masjids, Malayalam and English, light and dark mode. Still to come: notifications, dhikr and Friday sections.
 
 ## Run
 

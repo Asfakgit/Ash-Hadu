@@ -18,7 +18,8 @@ class AppPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Scaffold(
     appBar: AppBar(
-      title: Text(title),
+      // Long Malayalam titles shrink rather than being cut off.
+      title: FittedBox(fit: BoxFit.scaleDown, child: Text(title)),
       actions: actions,
       flexibleSpace: const GeometricPattern(child: SizedBox.expand()),
     ),

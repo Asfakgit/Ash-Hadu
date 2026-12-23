@@ -345,4 +345,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get openFriday => 'Open the Friday page';
+
+  @override
+  String get monthlyTimetable => 'Monthly timetable';
+
+  @override
+  String get sunriseShort => 'Sunrise';
+
+  @override
+  String get dateColumn => 'Date';
+
+  @override
+  String get previousMonth => 'Previous month';
+
+  @override
+  String get nextMonth => 'Next month';
+
+  @override
+  String get currentMonth => 'This month';
 }

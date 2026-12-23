@@ -53,6 +53,12 @@ extension PlaceLabel on Place {
   /// [instant] as clock time here, in the phone's 12 or 24 hour style.
   String formatTime(BuildContext context, DateTime instant) =>
       _formatClock(context, clock(instant));
+
+  /// Like [formatTime] but without AM or PM, for tables.
+  String formatShortTime(BuildContext context, DateTime instant) => DateFormat(
+    MediaQuery.alwaysUse24HourFormatOf(context) ? 'HH:mm' : 'h:mm',
+    AppLocalizations.of(context).localeName,
+  ).format(clock(instant));
 }
 
 /// A clock time given as minutes after midnight, in the phone's style.

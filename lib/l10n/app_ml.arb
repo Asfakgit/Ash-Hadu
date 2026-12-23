@@ -191,5 +191,11 @@
   },
   "timeLeft": "ബാക്കി സമയം",
   "todayIsFriday": "ഇന്ന് വെള്ളിയാഴ്ച",
-  "openFriday": "വെള്ളിയാഴ്ച പേജ് തുറക്കുക"
+  "openFriday": "വെള്ളിയാഴ്ച പേജ് തുറക്കുക",
+  "monthlyTimetable": "മാസത്തെ സമയപ്പട്ടിക",
+  "sunriseShort": "ഉദയം",
+  "dateColumn": "തീയതി",
+  "previousMonth": "മുൻ മാസം",
+  "nextMonth": "അടുത്ത മാസം",
+  "currentMonth": "ഈ മാസം"
 }

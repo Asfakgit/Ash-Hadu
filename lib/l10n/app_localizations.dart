@@ -706,6 +706,42 @@ abstract class AppLocalizations {
   /// In ml, this message translates to:
   /// **'വെള്ളിയാഴ്ച പേജ് തുറക്കുക'**
   String get openFriday;
+
+  /// No description provided for @monthlyTimetable.
+  ///
+  /// In ml, this message translates to:
+  /// **'മാസത്തെ സമയപ്പട്ടിക'**
+  String get monthlyTimetable;
+
+  /// No description provided for @sunriseShort.
+  ///
+  /// In ml, this message translates to:
+  /// **'ഉദയം'**
+  String get sunriseShort;
+
+  /// No description provided for @dateColumn.
+  ///
+  /// In ml, this message translates to:
+  /// **'തീയതി'**
+  String get dateColumn;
+
+  /// No description provided for @previousMonth.
+  ///
+  /// In ml, this message translates to:
+  /// **'മുൻ മാസം'**
+  String get previousMonth;
+
+  /// No description provided for @nextMonth.
+  ///
+  /// In ml, this message translates to:
+  /// **'അടുത്ത മാസം'**
+  String get nextMonth;
+
+  /// No description provided for @currentMonth.
+  ///
+  /// In ml, this message translates to:
+  /// **'ഈ മാസം'**
+  String get currentMonth;
 }
 
 class _AppLocalizationsDelegate

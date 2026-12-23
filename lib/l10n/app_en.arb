@@ -101,5 +101,11 @@
   "daysValue": "{days} days",
   "timeLeft": "Time left",
   "todayIsFriday": "Today is Friday",
-  "openFriday": "Open the Friday page"
+  "openFriday": "Open the Friday page",
+  "monthlyTimetable": "Monthly timetable",
+  "sunriseShort": "Sunrise",
+  "dateColumn": "Date",
+  "previousMonth": "Previous month",
+  "nextMonth": "Next month",
+  "currentMonth": "This month"
 }

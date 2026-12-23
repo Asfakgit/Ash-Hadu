@@ -6,6 +6,7 @@ import '../features/dhikr/dhikr_screen.dart';
 import '../features/friday/friday_screen.dart';
 import '../features/home/home_screen.dart';
 import '../features/masjid/masjids_screen.dart';
+import '../features/prayer/month_screen.dart';
 import '../features/prayer/place_screen.dart';
 import '../features/prayer/prayer_screen.dart';
 import '../features/prayer/prayer_settings_screen.dart';
@@ -27,6 +28,7 @@ final routerProvider = Provider<GoRouter>((ref) {
             'place': PlaceScreen(),
             'masjids': MasjidsScreen(),
             'settings': PrayerSettingsScreen(),
+            'month': MonthScreen(),
           }),
           _branch('/dhikr', const DhikrScreen()),
           _branch('/friday', const FridayScreen()),

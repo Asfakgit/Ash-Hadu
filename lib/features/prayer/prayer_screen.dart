@@ -60,6 +60,15 @@ class _Today extends ConsumerWidget {
         const MasjidCard(tab: '/prayer'),
         const SizedBox(height: 8),
         TodayTable(place: place),
+        const SizedBox(height: 8),
+        Card(
+          child: ListTile(
+            leading: const Icon(Icons.calendar_month_outlined),
+            title: Text(l10n.monthlyTimetable),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => context.go('/prayer/month'),
+          ),
+        ),
         Padding(
           padding: const EdgeInsets.all(12),
           child: Text(
