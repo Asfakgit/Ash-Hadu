@@ -1,0 +1,310 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for English (`en`).
+class AppLocalizationsEn extends AppLocalizations {
+  AppLocalizationsEn([String locale = 'en']) : super(locale);
+
+  @override
+  String get appName => 'Ashhadu';
+
+  @override
+  String get tabHome => 'Home';
+
+  @override
+  String get tabPrayer => 'Prayer';
+
+  @override
+  String get tabDhikr => 'Dhikr';
+
+  @override
+  String get tabFriday => 'Friday';
+
+  @override
+  String get tabSettings => 'Settings';
+
+  @override
+  String get notBuiltYet => 'This section is coming soon';
+
+  @override
+  String get language => 'Language';
+
+  @override
+  String get theme => 'Theme';
+
+  @override
+  String get themeSystem => 'Phone';
+
+  @override
+  String get themeLight => 'Light';
+
+  @override
+  String get themeDark => 'Dark';
+
+  @override
+  String get textSize => 'Text size';
+
+  @override
+  String get arabicTextSize => 'Arabic';
+
+  @override
+  String get appTextSize => 'Malayalam and English';
+
+  @override
+  String get licences => 'Licences';
+
+  @override
+  String get fajr => 'Fajr';
+
+  @override
+  String get sunrise => 'Sunrise';
+
+  @override
+  String get dhuhr => 'Dhuhr';
+
+  @override
+  String get asr => 'Asr';
+
+  @override
+  String get maghrib => 'Maghrib';
+
+  @override
+  String get isha => 'Isha';
+
+  @override
+  String get nextPrayer => 'Next';
+
+  @override
+  String get location => 'Location';
+
+  @override
+  String get chooseLocation => 'Choose a location';
+
+  @override
+  String get chooseLocationWhy =>
+      'Your location is needed to calculate prayer times. It is kept only on this phone.';
+
+  @override
+  String get useGps => 'Find my location (GPS)';
+
+  @override
+  String get findingLocation => 'Finding your location…';
+
+  @override
+  String get searchTown => 'Search towns';
+
+  @override
+  String get noTownFound => 'No town found';
+
+  @override
+  String nearTown(String town) {
+    return 'Near $town';
+  }
+
+  @override
+  String get myLocation => 'My location';
+
+  @override
+  String get locationServiceOff =>
+      'Location is turned off on this phone. Turn it on, or choose a town.';
+
+  @override
+  String get locationDenied =>
+      'Location permission was not given. You can choose a town instead.';
+
+  @override
+  String get locationNotFound =>
+      'Your location could not be found. Try again, or choose a town.';
+
+  @override
+  String get openPhoneSettings => 'Phone settings';
+
+  @override
+  String get prayerSettings => 'Prayer time settings';
+
+  @override
+  String get method => 'Calculation method';
+
+  @override
+  String get asrMethod => 'Asr time';
+
+  @override
+  String get asrShafi => 'Shafi';
+
+  @override
+  String get asrHanafi => 'Hanafi';
+
+  @override
+  String get adjustments => 'Adjustments (minutes)';
+
+  @override
+  String get adjustmentsWhy =>
+      'Add or remove minutes to match your masjid\'s timetable.';
+
+  @override
+  String minutesValue(String minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String increase(String name) {
+    return '$name: later';
+  }
+
+  @override
+  String decrease(String name) {
+    return '$name: earlier';
+  }
+
+  @override
+  String get methodKarachi => 'University of Islamic Sciences, Karachi';
+
+  @override
+  String get methodMwl => 'Muslim World League';
+
+  @override
+  String get methodEgyptian => 'Egyptian General Authority of Survey';
+
+  @override
+  String get methodGulf => 'Gulf Region';
+
+  @override
+  String get methodDubai => 'Dubai';
+
+  @override
+  String get methodKuwait => 'Kuwait';
+
+  @override
+  String get methodQatar => 'Qatar';
+
+  @override
+  String get methodIsna => 'North America (ISNA)';
+
+  @override
+  String get methodMoonsighting => 'Moonsighting Committee';
+
+  @override
+  String get methodSingapore => 'Singapore';
+
+  @override
+  String get methodTurkiye => 'Türkiye (Diyanet)';
+
+  @override
+  String get adhan => 'Adhan';
+
+  @override
+  String get iqamah => 'Iqamah';
+
+  @override
+  String get jumuah => 'Jumu\'ah';
+
+  @override
+  String get khutbah => 'Khutbah';
+
+  @override
+  String get jumuahPrayer => 'Jumu\'ah prayer';
+
+  @override
+  String get masjids => 'Masjids';
+
+  @override
+  String get addMasjid => 'Add masjid';
+
+  @override
+  String get editMasjid => 'Edit masjid';
+
+  @override
+  String get addMasjidWhy => 'Add your masjid to see iqamah times.';
+
+  @override
+  String get masjidName => 'Masjid name';
+
+  @override
+  String get nameRequired => 'Enter the masjid\'s name';
+
+  @override
+  String get afterAdhan => 'After adhan';
+
+  @override
+  String get fixedTime => 'Fixed time';
+
+  @override
+  String minutesAfter(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String moreMinutes(String name) {
+    return '$name: one minute more';
+  }
+
+  @override
+  String fewerMinutes(String name) {
+    return '$name: one minute less';
+  }
+
+  @override
+  String todayAt(String time) {
+    return 'Today $time';
+  }
+
+  @override
+  String beforeAdhan(String time) {
+    return 'This is before today\'s adhan ($time)';
+  }
+
+  @override
+  String get iqamahBeforeAdhan =>
+      'An iqamah time is before the adhan. Update the masjid\'s times.';
+
+  @override
+  String get khutbahOrder => 'The khutbah must be before the prayer';
+
+  @override
+  String get notSet => 'Not set';
+
+  @override
+  String get clear => 'Clear';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get delete => 'Delete';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get ok => 'OK';
+
+  @override
+  String deleteMasjid(String name) {
+    return 'Delete $name?';
+  }
+
+  @override
+  String get discardChanges => 'Discard your changes?';
+
+  @override
+  String get discard => 'Discard';
+
+  @override
+  String get keepEditing => 'Keep editing';
+
+  @override
+  String get chooseTime => 'Choose a time';
+
+  @override
+  String get hour => 'Hour';
+
+  @override
+  String get minute => 'Minute';
+
+  @override
+  String get invalidTime => 'Enter a valid time';
+}

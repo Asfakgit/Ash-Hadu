@@ -1,0 +1,172 @@
+{
+  "attribution": "Town locations and names © OpenStreetMap contributors, ODbL 1.0, openstreetmap.org/copyright",
+  "districts": [
+    {"en": "Thiruvananthapuram", "ml": "തിരുവനന്തപുരം", "towns": [
+      {"en": "Thiruvananthapuram", "ml": "തിരുവനന്തപുരം", "lat": 8.4882, "lng": 76.9476},
+      {"en": "Attingal", "ml": "ആറ്റിങ്ങൽ", "lat": 8.6986, "lng": 76.8134},
+      {"en": "Varkala", "ml": "വർക്കല", "lat": 8.734, "lng": 76.7253},
+      {"en": "Nedumangad", "ml": "നെടുമങ്ങാട്", "lat": 8.6052, "lng": 77.003},
+      {"en": "Neyyatinkara", "ml": "നെയ്യാറ്റിൻകര", "lat": 8.3995, "lng": 77.0872},
+      {"en": "Kattakada", "ml": "കാട്ടാക്കട", "lat": 8.5072, "lng": 77.083},
+      {"en": "Kallambalam", "ml": "കല്ലമ്പലം", "lat": 8.7632, "lng": 76.7914},
+      {"en": "Venjaramoodu", "ml": "വെഞ്ഞാറമൂട്", "lat": 8.6781, "lng": 76.9095},
+      {"en": "Balaramapuram", "ml": "ബാലരാമപുരം", "lat": 8.4248, "lng": 77.0458},
+      {"en": "Parassala", "ml": "പാറശ്ശാല", "lat": 8.3429, "lng": 77.1548},
+      {"en": "Vithura", "ml": "വിതുര", "lat": 8.67, "lng": 77.085}
+    ]},
+    {"en": "Kollam", "ml": "കൊല്ലം", "towns": [
+      {"en": "Kollam", "ml": "കൊല്ലം", "lat": 8.8871, "lng": 76.5907},
+      {"en": "Karunagappally", "ml": "കരുനാഗപ്പള്ളി", "lat": 9.0551, "lng": 76.5354},
+      {"en": "Kottarakkara", "ml": "കൊട്ടാരക്കര", "lat": 9.0055, "lng": 76.7832},
+      {"en": "Punalur", "ml": "പുനലൂർ", "lat": 9.0175, "lng": 76.9265},
+      {"en": "Paravur", "ml": "പരവൂർ", "lat": 8.8099, "lng": 76.6715},
+      {"en": "Pathanapuram", "ml": "പത്തനാപുരം", "lat": 9.0927, "lng": 76.8563},
+      {"en": "Anchal", "ml": "അഞ്ചൽ", "lat": 8.9293, "lng": 76.9065},
+      {"en": "Kadakkal", "ml": "കടയ്ക്കൽ", "lat": 8.8279, "lng": 76.9165},
+      {"en": "Chathannoor", "ml": "ചാത്തന്നൂർ", "lat": 8.8641, "lng": 76.7142},
+      {"en": "Kundara", "ml": "കുണ്ടറ", "lat": 8.9606, "lng": 76.6802},
+      {"en": "Sasthamkotta", "ml": "ശാസ്താംകോട്ട", "lat": 9.044, "lng": 76.6258},
+      {"en": "Kottiyam", "ml": "കൊട്ടിയം", "lat": 8.8661, "lng": 76.6709}
+    ]},
+    {"en": "Pathanamthitta", "ml": "പത്തനംതിട്ട", "towns": [
+      {"en": "Pathanamthitta", "ml": "പത്തനംതിട്ട", "lat": 9.2655, "lng": 76.7872},
+      {"en": "Adoor", "ml": "അടൂർ", "lat": 9.153, "lng": 76.7356},
+      {"en": "Thiruvalla", "ml": "തിരുവല്ല", "lat": 9.3867, "lng": 76.5763},
+      {"en": "Pandalam", "ml": "പന്തളം", "lat": 9.2251, "lng": 76.6781},
+      {"en": "Ranni", "ml": "റാന്നി", "lat": 9.3853, "lng": 76.7849},
+      {"en": "Konni", "ml": "കോന്നി", "lat": 9.2267, "lng": 76.8499},
+      {"en": "Kozhencherry", "ml": "കോഴഞ്ചേരി", "lat": 9.337, "lng": 76.7064},
+      {"en": "Mallappally", "ml": "മല്ലപ്പള്ളി", "lat": 9.446, "lng": 76.6553}
+    ]},
+    {"en": "Alappuzha", "ml": "ആലപ്പുഴ", "towns": [
+      {"en": "Alappuzha", "ml": "ആലപ്പുഴ", "lat": 9.4923, "lng": 76.3291},
+      {"en": "Cherthala", "ml": "ചേർത്തല", "lat": 9.6862, "lng": 76.3426},
+      {"en": "Kayamkulam", "ml": "കായംകുളം", "lat": 9.1724, "lng": 76.5001},
+      {"en": "Haripad", "ml": "ഹരിപ്പാട്", "lat": 9.2845, "lng": 76.4563},
+      {"en": "Mavelikkara", "ml": "മാവേലിക്കര", "lat": 9.2505, "lng": 76.5402},
+      {"en": "Chengannur", "ml": "ചെങ്ങന്നൂർ", "lat": 9.3179, "lng": 76.6139},
+      {"en": "Ambalappuzha", "ml": "അമ്പലപ്പുഴ", "lat": 9.3833, "lng": 76.3678}
+    ]},
+    {"en": "Kottayam", "ml": "കോട്ടയം", "towns": [
+      {"en": "Kottayam", "ml": "കോട്ടയം", "lat": 9.5916, "lng": 76.5222},
+      {"en": "Changanassery", "ml": "ചങ്ങനാശ്ശേരി", "lat": 9.4465, "lng": 76.5403},
+      {"en": "Pala", "ml": "പാലാ", "lat": 9.7131, "lng": 76.6831},
+      {"en": "Erattupetta", "ml": "ഈരാറ്റുപേട്ട", "lat": 9.688, "lng": 76.7798},
+      {"en": "Kanjirappally", "ml": "കാഞ്ഞിരപ്പള്ളി", "lat": 9.5583, "lng": 76.7914},
+      {"en": "Vaikom", "ml": "വൈക്കം", "lat": 9.7498, "lng": 76.3926},
+      {"en": "Ettumanoor", "ml": "ഏറ്റുമാനൂർ", "lat": 9.6705, "lng": 76.5578},
+      {"en": "Mundakkayam", "ml": "മുണ്ടക്കയം", "lat": 9.5368, "lng": 76.8855},
+      {"en": "Erumely", "ml": "എരുമേലി", "lat": 9.4814, "lng": 76.8449}
+    ]},
+    {"en": "Idukki", "ml": "ഇടുക്കി", "towns": [
+      {"en": "Thodupuzha", "ml": "തൊടുപുഴ", "lat": 9.8977, "lng": 76.7134},
+      {"en": "Kattappana", "ml": "കട്ടപ്പന", "lat": 9.7562, "lng": 77.1141},
+      {"en": "Munnar", "ml": "മൂന്നാർ", "lat": 10.087, "lng": 77.0601},
+      {"en": "Adimali", "ml": "അടിമാലി", "lat": 10.0144, "lng": 76.9555},
+      {"en": "Nedumkandam", "ml": "നെടുങ്കണ്ടം", "lat": 9.8404, "lng": 77.1543},
+      {"en": "Kumily", "ml": "കുമളി", "lat": 9.6068, "lng": 77.1671},
+      {"en": "Cheruthoni", "ml": "ചെറുതോണി", "lat": 9.8582, "lng": 76.9618},
+      {"en": "Vandiperiyar", "ml": "വണ്ടിപ്പെരിയാർ", "lat": 9.5729, "lng": 77.0919},
+      {"en": "Peermade", "ml": "പീരുമേട്", "lat": 9.572, "lng": 76.9959}
+    ]},
+    {"en": "Ernakulam", "ml": "എറണാകുളം", "towns": [
+      {"en": "Kochi", "ml": "കൊച്ചി", "lat": 9.9679, "lng": 76.2444},
+      {"en": "Ernakulam", "ml": "എറണാകുളം", "lat": 9.9837, "lng": 76.274},
+      {"en": "Aluva", "ml": "ആലുവ", "lat": 10.1078, "lng": 76.3569},
+      {"en": "Perumbavoor", "ml": "പെരുമ്പാവൂർ", "lat": 10.1148, "lng": 76.4778},
+      {"en": "Muvattupuzha", "ml": "മൂവാറ്റുപുഴ", "lat": 9.9831, "lng": 76.5782},
+      {"en": "Kothamangalam", "ml": "കോതമംഗലം", "lat": 10.064, "lng": 76.6218},
+      {"en": "Angamaly", "ml": "അങ്കമാലി", "lat": 10.191, "lng": 76.3874},
+      {"en": "North Paravur", "ml": "നോർത്ത് പറവൂർ", "lat": 10.1484, "lng": 76.2249},
+      {"en": "Kalamassery", "ml": "കളമശ്ശേരി", "lat": 10.0522, "lng": 76.3199},
+      {"en": "Thrippunithura", "ml": "തൃപ്പൂണിത്തുറ", "lat": 9.944, "lng": 76.349},
+      {"en": "Piravom", "ml": "പിറവം", "lat": 9.8734, "lng": 76.4923}
+    ]},
+    {"en": "Thrissur", "ml": "തൃശ്ശൂർ", "towns": [
+      {"en": "Thrissur", "ml": "തൃശ്ശൂർ", "lat": 10.5256, "lng": 76.2145},
+      {"en": "Chavakkad", "ml": "ചാവക്കാട്", "lat": 10.581, "lng": 76.0233},
+      {"en": "Guruvayur", "ml": "ഗുരുവായൂർ", "lat": 10.595, "lng": 76.0418},
+      {"en": "Kodungallur", "ml": "കൊടുങ്ങല്ലൂർ", "lat": 10.2277, "lng": 76.1972},
+      {"en": "Chalakudy", "ml": "ചാലക്കുടി", "lat": 10.3042, "lng": 76.3371},
+      {"en": "Irinjalakuda", "ml": "ഇരിഞ്ഞാലക്കുട", "lat": 10.3454, "lng": 76.2158},
+      {"en": "Kunnamkulam", "ml": "കുന്നംകുളം", "lat": 10.6508, "lng": 76.0694},
+      {"en": "Wadakkancherry", "ml": "വടക്കാഞ്ചേരി", "lat": 10.6575, "lng": 76.2481},
+      {"en": "Thriprayar", "ml": "തൃപ്രയാർ", "lat": 10.4141, "lng": 76.1063}
+    ]},
+    {"en": "Palakkad", "ml": "പാലക്കാട്", "towns": [
+      {"en": "Palakkad", "ml": "പാലക്കാട്", "lat": 10.7682, "lng": 76.6521},
+      {"en": "Ottapalam", "ml": "ഒറ്റപ്പാലം", "lat": 10.7732, "lng": 76.3772},
+      {"en": "Shoranur", "ml": "ഷൊർണൂർ", "lat": 10.7637, "lng": 76.2724},
+      {"en": "Pattambi", "ml": "പട്ടാമ്പി", "lat": 10.8049, "lng": 76.178},
+      {"en": "Mannarkkad", "ml": "മണ്ണാർക്കാട്", "lat": 10.9929, "lng": 76.4569},
+      {"en": "Cherpulassery", "ml": "ചെർപ്പുളശ്ശേരി", "lat": 10.8775, "lng": 76.3139},
+      {"en": "Chittur", "ml": "ചിറ്റൂർ", "lat": 10.6855, "lng": 76.7162},
+      {"en": "Vadakkenchery", "ml": "വടക്കഞ്ചേരി", "lat": 10.5922, "lng": 76.4841},
+      {"en": "Kollengode", "ml": "കൊല്ലങ്കോട്", "lat": 10.6125, "lng": 76.6974}
+    ]},
+    {"en": "Malappuram", "ml": "മലപ്പുറം", "towns": [
+      {"en": "Malappuram", "ml": "മലപ്പുറം", "lat": 11.0429, "lng": 76.0808},
+      {"en": "Manjeri", "ml": "മഞ്ചേരി", "lat": 11.1202, "lng": 76.1198},
+      {"en": "Tirur", "ml": "തിരൂർ", "lat": 10.9167, "lng": 75.924},
+      {"en": "Ponnani", "ml": "പൊന്നാനി", "lat": 10.7801, "lng": 75.9189},
+      {"en": "Perinthalmanna", "ml": "പെരിന്തൽമണ്ണ", "lat": 10.9757, "lng": 76.2263},
+      {"en": "Nilambur", "ml": "നിലമ്പൂർ", "lat": 11.2865, "lng": 76.2407},
+      {"en": "Kondotty", "ml": "കൊണ്ടോട്ടി", "lat": 11.1457, "lng": 75.9644},
+      {"en": "Kottakkal", "ml": "കോട്ടക്കൽ", "lat": 11.0005, "lng": 76.0048},
+      {"en": "Tirurangadi", "ml": "തിരൂരങ്ങാടി", "lat": 11.0422, "lng": 75.9279},
+      {"en": "Parappanangadi", "ml": "പരപ്പനങ്ങാടി", "lat": 11.0483, "lng": 75.859},
+      {"en": "Tanur", "ml": "താനൂർ", "lat": 10.9783, "lng": 75.8764},
+      {"en": "Valanchery", "ml": "വളാഞ്ചേരി", "lat": 10.8878, "lng": 76.0732},
+      {"en": "Vengara", "ml": "വേങ്ങര", "lat": 11.0516, "lng": 75.9857},
+      {"en": "Wandoor", "ml": "വണ്ടൂർ", "lat": 11.1955, "lng": 76.236},
+      {"en": "Areekode", "ml": "അരീക്കോട്", "lat": 11.2346, "lng": 76.0492},
+      {"en": "Kuttippuram", "ml": "കുറ്റിപ്പുറം", "lat": 10.8446, "lng": 76.0331}
+    ]},
+    {"en": "Kozhikode", "ml": "കോഴിക്കോട്", "towns": [
+      {"en": "Kozhikode", "ml": "കോഴിക്കോട്", "lat": 11.2451, "lng": 75.7755},
+      {"en": "Vadakara", "ml": "വടകര", "lat": 11.5985, "lng": 75.5897},
+      {"en": "Koyilandy", "ml": "കൊയിലാണ്ടി", "lat": 11.4384, "lng": 75.6969},
+      {"en": "Thamarassery", "ml": "താമരശ്ശേരി", "lat": 11.4178, "lng": 75.9369},
+      {"en": "Koduvally", "ml": "കൊടുവള്ളി", "lat": 11.3595, "lng": 75.912},
+      {"en": "Mukkam", "ml": "മുക്കം", "lat": 11.3225, "lng": 75.9949},
+      {"en": "Feroke", "ml": "ഫറോക്ക്", "lat": 11.1825, "lng": 75.8375},
+      {"en": "Ramanattukara", "ml": "രാമനാട്ടുകര", "lat": 11.1781, "lng": 75.8656},
+      {"en": "Perambra", "ml": "പേരാമ്പ്ര", "lat": 11.5597, "lng": 75.7581},
+      {"en": "Nadapuram", "ml": "നാദാപുരം", "lat": 11.6852, "lng": 75.6544},
+      {"en": "Kuttiadi", "ml": "കുറ്റ്യാടി", "lat": 11.6549, "lng": 75.7544},
+      {"en": "Balussery", "ml": "ബാലുശ്ശേരി", "lat": 11.4471, "lng": 75.8302},
+      {"en": "Beypore", "ml": "ബേപ്പൂർ", "lat": 11.1791, "lng": 75.8102}
+    ]},
+    {"en": "Wayanad", "ml": "വയനാട്", "towns": [
+      {"en": "Kalpetta", "ml": "കൽപ്പറ്റ", "lat": 11.6103, "lng": 76.0828},
+      {"en": "Mananthavady", "ml": "മാനന്തവാടി", "lat": 11.801, "lng": 76.0057},
+      {"en": "Sultan Bathery", "ml": "സുൽത്താൻ ബത്തേരി", "lat": 11.6632, "lng": 76.2596},
+      {"en": "Panamaram", "ml": "പനമരം", "lat": 11.7391, "lng": 76.0731},
+      {"en": "Muttil", "ml": "മുട്ടിൽ", "lat": 11.6418, "lng": 76.1106}
+    ]},
+    {"en": "Kannur", "ml": "കണ്ണൂർ", "towns": [
+      {"en": "Kannur", "ml": "കണ്ണൂർ", "lat": 11.8764, "lng": 75.3738},
+      {"en": "Thalassery", "ml": "തലശ്ശേരി", "lat": 11.7491, "lng": 75.4932},
+      {"en": "Taliparamba", "ml": "തളിപ്പറമ്പ്", "lat": 12.0374, "lng": 75.3603},
+      {"en": "Payyanur", "ml": "പയ്യന്നൂർ", "lat": 12.106, "lng": 75.2073},
+      {"en": "Mattannur", "ml": "മട്ടന്നൂർ", "lat": 11.9308, "lng": 75.5713},
+      {"en": "Iritty", "ml": "ഇരിട്ടി", "lat": 11.9878, "lng": 75.6769},
+      {"en": "Koothuparamba", "ml": "കൂത്തുപറമ്പ്", "lat": 11.8298, "lng": 75.5653},
+      {"en": "Panoor", "ml": "പാനൂർ", "lat": 11.7598, "lng": 75.5778},
+      {"en": "Pazhayangadi", "ml": "പഴയങ്ങാടി", "lat": 12.0268, "lng": 75.2667},
+      {"en": "Sreekandapuram", "ml": "ശ്രീകണ്ഠപുരം", "lat": 12.0472, "lng": 75.5105},
+      {"en": "Peravoor", "ml": "പേരാവൂർ", "lat": 11.9014, "lng": 75.7314}
+    ]},
+    {"en": "Kasaragod", "ml": "കാസർകോട്", "towns": [
+      {"en": "Kasaragod", "ml": "കാസർകോട്", "lat": 12.5036, "lng": 74.9907},
+      {"en": "Kanhangad", "ml": "കാഞ്ഞങ്ങാട്", "lat": 12.3136, "lng": 75.0925},
+      {"en": "Nileshwaram", "ml": "നീലേശ്വരം", "lat": 12.2508, "lng": 75.1282},
+      {"en": "Uppala", "ml": "ഉപ്പള", "lat": 12.6852, "lng": 74.9056},
+      {"en": "Manjeshwar", "ml": "മഞ്ചേശ്വരം", "lat": 12.7194, "lng": 74.8861},
+      {"en": "Kumbala", "ml": "കുമ്പള", "lat": 12.5933, "lng": 74.9435},
+      {"en": "Thrikaripur", "ml": "തൃക്കരിപ്പൂർ", "lat": 12.1438, "lng": 75.1774},
+      {"en": "Cheruvathur", "ml": "ചെറുവത്തൂർ", "lat": 12.2164, "lng": 75.1615},
+      {"en": "Badiadka", "ml": "ബദിയഡ്ക", "lat": 12.5888, "lng": 75.073}
+    ]}
+  ]
+}

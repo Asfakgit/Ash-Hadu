@@ -1,0 +1,58 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../features/dhikr/dhikr_screen.dart';
+import '../features/friday/friday_screen.dart';
+import '../features/home/home_screen.dart';
+import '../features/masjid/masjids_screen.dart';
+import '../features/prayer/place_screen.dart';
+import '../features/prayer/prayer_screen.dart';
+import '../features/prayer/prayer_settings_screen.dart';
+import '../features/settings/settings_screen.dart';
+import '../features/shell/app_shell.dart';
+
+final routerProvider = Provider<GoRouter>((ref) {
+  final router = GoRouter(
+    initialLocation: '/home',
+    routes: [
+      StatefulShellRoute.indexedStack(
+        builder: (context, state, shell) => AppShell(shell: shell),
+        branches: [
+          _branch('/home', const HomeScreen()),
+          _branch('/prayer', const PrayerScreen(), const {
+            'place': PlaceScreen(),
+            'masjids': MasjidsScreen(),
+            'settings': PrayerSettingsScreen(),
+          }),
+          _branch('/dhikr', const DhikrScreen()),
+          _branch('/friday', const FridayScreen()),
+          _branch('/settings', const SettingsScreen(), const {
+            'place': PlaceScreen(),
+            'masjids': MasjidsScreen(),
+            'prayer': PrayerSettingsScreen(),
+          }),
+        ],
+      ),
+    ],
+  );
+  ref.onDispose(router.dispose);
+  return router;
+});
+
+StatefulShellBranch _branch(
+  String path,
+  Widget screen, [
+  Map<String, Widget> children = const {},
+]) => StatefulShellBranch(
+  routes: [
+    GoRoute(
+      path: path,
+      builder: (_, _) => screen,
+      routes: [
+        for (final MapEntry(:key, :value) in children.entries)
+          GoRoute(path: key, builder: (_, _) => value),
+      ],
+    ),
+  ],
+);

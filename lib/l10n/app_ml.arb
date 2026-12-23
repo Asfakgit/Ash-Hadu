@@ -1,0 +1,164 @@
+{
+  "@@locale": "ml",
+  "appName": "Ashhadu",
+  "tabHome": "ഹോം",
+  "tabPrayer": "നമസ്കാരം",
+  "tabDhikr": "ദിക്ർ",
+  "tabFriday": "വെള്ളിയാഴ്ച",
+  "tabSettings": "ക്രമീകരണം",
+  "notBuiltYet": "ഈ ഭാഗം ഉടൻ വരും",
+  "language": "ഭാഷ",
+  "theme": "തീം",
+  "themeSystem": "ഫോൺ",
+  "themeLight": "ലൈറ്റ്",
+  "themeDark": "ഡാർക്ക്",
+  "textSize": "അക്ഷര വലുപ്പം",
+  "arabicTextSize": "അറബി",
+  "appTextSize": "മലയാളം",
+  "licences": "ലൈസൻസുകൾ",
+  "fajr": "സുബ്ഹ്",
+  "sunrise": "സൂര്യോദയം",
+  "dhuhr": "ളുഹ്ർ",
+  "asr": "അസ്ർ",
+  "maghrib": "മഗ്‌രിബ്",
+  "isha": "ഇശാഅ്",
+  "nextPrayer": "അടുത്തത്",
+  "location": "സ്ഥലം",
+  "chooseLocation": "സ്ഥലം തിരഞ്ഞെടുക്കുക",
+  "chooseLocationWhy": "നമസ്കാര സമയം കണക്കാക്കാൻ നിങ്ങളുടെ സ്ഥലം വേണം. ഇത് ഫോണിൽ മാത്രം സൂക്ഷിക്കും.",
+  "useGps": "എന്റെ സ്ഥലം കണ്ടെത്തുക (GPS)",
+  "findingLocation": "സ്ഥലം കണ്ടെത്തുന്നു…",
+  "searchTown": "പട്ടണം തിരയുക",
+  "noTownFound": "പട്ടണം കണ്ടെത്തിയില്ല",
+  "nearTown": "{town} (സമീപം)",
+  "@nearTown": {
+    "placeholders": {
+      "town": {
+        "type": "String"
+      }
+    }
+  },
+  "myLocation": "എന്റെ സ്ഥലം",
+  "locationServiceOff": "ഫോണിലെ ലൊക്കേഷൻ ഓഫാണ്. അത് ഓണാക്കുക, അല്ലെങ്കിൽ പട്ടണം തിരഞ്ഞെടുക്കുക.",
+  "locationDenied": "ലൊക്കേഷൻ അനുമതി ലഭിച്ചില്ല. പട്ടണം തിരഞ്ഞെടുക്കാം.",
+  "locationNotFound": "സ്ഥലം കണ്ടെത്താനായില്ല. വീണ്ടും ശ്രമിക്കുക, അല്ലെങ്കിൽ പട്ടണം തിരഞ്ഞെടുക്കുക.",
+  "openPhoneSettings": "ഫോൺ ക്രമീകരണം",
+  "prayerSettings": "നമസ്കാര സമയ ക്രമീകരണം",
+  "method": "കണക്കാക്കുന്ന രീതി",
+  "asrMethod": "അസ്ർ സമയം",
+  "asrShafi": "ശാഫിഈ",
+  "asrHanafi": "ഹനഫി",
+  "adjustments": "സമയ മാറ്റം (മിനിറ്റ്)",
+  "adjustmentsWhy": "നിങ്ങളുടെ മസ്ജിദിലെ സമയവുമായി ഒത്തുപോകാൻ മിനിറ്റുകൾ കൂട്ടുകയോ കുറയ്ക്കുകയോ ചെയ്യുക.",
+  "minutesValue": "{minutes} മി.",
+  "@minutesValue": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "increase": "{name}: കൂട്ടുക",
+  "@increase": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "decrease": "{name}: കുറയ്ക്കുക",
+  "@decrease": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "methodKarachi": "ഇസ്‌ലാമിക് സയൻസസ് യൂണിവേഴ്സിറ്റി, കറാച്ചി",
+  "methodMwl": "മുസ്‌ലിം വേൾഡ് ലീഗ്",
+  "methodEgyptian": "ഈജിപ്ഷ്യൻ സർവേ അതോറിറ്റി",
+  "methodGulf": "ഗൾഫ് മേഖല",
+  "methodDubai": "ദുബായ്",
+  "methodKuwait": "കുവൈത്ത്",
+  "methodQatar": "ഖത്തർ",
+  "methodIsna": "വടക്കേ അമേരിക്ക (ISNA)",
+  "methodMoonsighting": "മൂൺസൈറ്റിംഗ് കമ്മിറ്റി",
+  "methodSingapore": "സിംഗപ്പൂർ",
+  "methodTurkiye": "തുർക്കി (ദിയാനത്)",
+  "adhan": "ബാങ്ക്",
+  "iqamah": "ഇഖാമത്ത്",
+  "jumuah": "ജുമുഅ",
+  "khutbah": "ഖുതുബ",
+  "jumuahPrayer": "ജുമുഅ നമസ്കാരം",
+  "masjids": "മസ്ജിദുകൾ",
+  "addMasjid": "മസ്ജിദ് ചേർക്കുക",
+  "editMasjid": "മസ്ജിദ് തിരുത്തുക",
+  "addMasjidWhy": "ഇഖാമത്ത് സമയം കാണാൻ നിങ്ങളുടെ മസ്ജിദ് ചേർക്കുക.",
+  "masjidName": "മസ്ജിദിന്റെ പേര്",
+  "nameRequired": "മസ്ജിദിന്റെ പേര് നൽകുക",
+  "afterAdhan": "ബാങ്കിന് ശേഷം",
+  "fixedTime": "നിശ്ചിത സമയം",
+  "minutesAfter": "{minutes} മിനിറ്റ്",
+  "@minutesAfter": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "moreMinutes": "{name}: ഒരു മിനിറ്റ് കൂട്ടുക",
+  "@moreMinutes": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "fewerMinutes": "{name}: ഒരു മിനിറ്റ് കുറയ്ക്കുക",
+  "@fewerMinutes": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "todayAt": "ഇന്ന് {time}",
+  "@todayAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "beforeAdhan": "ഇന്നത്തെ ബാങ്കിന് ({time}) മുമ്പാണ് ഈ സമയം",
+  "@beforeAdhan": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "iqamahBeforeAdhan": "ഇഖാമത്ത് സമയം ബാങ്കിന് മുമ്പാണ്. മസ്ജിദിലെ സമയം പുതുക്കുക.",
+  "khutbahOrder": "ഖുതുബ നമസ്കാരത്തിന് മുമ്പായിരിക്കണം",
+  "notSet": "നൽകിയിട്ടില്ല",
+  "clear": "മായ്ക്കുക",
+  "save": "സേവ് ചെയ്യുക",
+  "delete": "ഇല്ലാതാക്കുക",
+  "cancel": "റദ്ദാക്കുക",
+  "ok": "ശരി",
+  "deleteMasjid": "{name} ഇല്ലാതാക്കണോ?",
+  "@deleteMasjid": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "discardChanges": "മാറ്റങ്ങൾ ഉപേക്ഷിക്കണോ?",
+  "discard": "ഉപേക്ഷിക്കുക",
+  "keepEditing": "തിരുത്തൽ തുടരുക",
+  "chooseTime": "സമയം തിരഞ്ഞെടുക്കുക",
+  "hour": "മണിക്കൂർ",
+  "minute": "മിനിറ്റ്",
+  "invalidTime": "ശരിയായ സമയം നൽകുക"
+}
