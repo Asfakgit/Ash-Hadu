@@ -44,6 +44,8 @@ dependencies:
   adhan_dart: ^2.0.2
   geolocator: ^14.2.0
   hijri: ^3.0.1
+  flutter_local_notifications: ^23.2.0
+  timezone: ^0.11.2
 
 dev_dependencies:
   flutter_test:
