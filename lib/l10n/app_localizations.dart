@@ -640,6 +640,72 @@ abstract class AppLocalizations {
   /// In ml, this message translates to:
   /// **'ശരിയായ സമയം നൽകുക'**
   String get invalidTime;
+
+  /// No description provided for @methodUmmAlQura.
+  ///
+  /// In ml, this message translates to:
+  /// **'ഉമ്മുൽ ഖുറാ യൂണിവേഴ്സിറ്റി, മക്ക'**
+  String get methodUmmAlQura;
+
+  /// No description provided for @hijriMonths.
+  ///
+  /// In ml, this message translates to:
+  /// **'മുഹർറം|സഫർ|റബീഉൽ അവ്വൽ|റബീഉൽ ആഖിർ|ജുമാദുൽ ഊലാ|ജുമാദുൽ ആഖിറ|റജബ്|ശഅ്ബാൻ|റമദാൻ|ശവ്വാൽ|ദുൽഖഅ്ദ്|ദുൽഹിജ്ജ'**
+  String get hijriMonths;
+
+  /// No description provided for @hijriFormat.
+  ///
+  /// In ml, this message translates to:
+  /// **'{day} {month} {year}'**
+  String hijriFormat(int day, String month, int year);
+
+  /// No description provided for @hijriDate.
+  ///
+  /// In ml, this message translates to:
+  /// **'ഹിജ്റ തീയതി'**
+  String get hijriDate;
+
+  /// No description provided for @hijriWhy.
+  ///
+  /// In ml, this message translates to:
+  /// **'നാട്ടിലെ മാസപ്പിറവി അനുസരിച്ച് തീയതി മാറ്റുക.'**
+  String get hijriWhy;
+
+  /// No description provided for @hijriEarlier.
+  ///
+  /// In ml, this message translates to:
+  /// **'ഒരു ദിവസം കുറയ്ക്കുക'**
+  String get hijriEarlier;
+
+  /// No description provided for @hijriLater.
+  ///
+  /// In ml, this message translates to:
+  /// **'ഒരു ദിവസം കൂട്ടുക'**
+  String get hijriLater;
+
+  /// No description provided for @daysValue.
+  ///
+  /// In ml, this message translates to:
+  /// **'{days} ദിവസം'**
+  String daysValue(String days);
+
+  /// No description provided for @timeLeft.
+  ///
+  /// In ml, this message translates to:
+  /// **'ബാക്കി സമയം'**
+  String get timeLeft;
+
+  /// No description provided for @todayIsFriday.
+  ///
+  /// In ml, this message translates to:
+  /// **'ഇന്ന് വെള്ളിയാഴ്ച'**
+  String get todayIsFriday;
+
+  /// No description provided for @openFriday.
+  ///
+  /// In ml, this message translates to:
+  /// **'വെള്ളിയാഴ്ച പേജ് തുറക്കുക'**
+  String get openFriday;
 }
 
 class _AppLocalizationsDelegate

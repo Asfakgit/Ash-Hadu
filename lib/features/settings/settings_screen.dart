@@ -7,6 +7,7 @@ import '../../core/app_settings.dart';
 import '../../core/arabic_text.dart';
 import '../../core/labels.dart';
 import '../../core/settings_widgets.dart';
+import '../../domain/hijri_date.dart';
 import '../../l10n/app_localizations.dart';
 import '../masjid/masjid_providers.dart';
 import '../prayer/prayer_providers.dart';
@@ -20,12 +21,61 @@ class SettingsScreen extends ConsumerWidget {
     final settings = ref.watch(appSettingsProvider);
     final place = ref.watch(placeProvider);
     final masjid = ref.watch(masjidsProvider).selected;
+    final now = ref.watch(minuteProvider);
+    final today = place?.clock(now) ?? now;
+    final hijriDays = ref.watch(prayerSettingsProvider).hijriAdjustment;
+    final prayerNotifier = ref.read(prayerSettingsProvider.notifier);
     final notifier = ref.read(appSettingsProvider.notifier);
     return AppPage(
       title: l10n.tabSettings,
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
+          SettingsSection(
+            title: l10n.hijriDate,
+            children: [
+              Text(l10n.hijriWhy),
+              const SizedBox(height: 8),
+              Row(
+                children: [
+                  IconButton(
+                    icon: const Icon(Icons.remove_circle_outline),
+                    tooltip: l10n.hijriEarlier,
+                    onPressed: hijriDays > -maxHijriAdjustment
+                        ? () => prayerNotifier.adjustHijri(-1)
+                        : null,
+                  ),
+                  Expanded(
+                    child: Column(
+                      children: [
+                        Text(
+                          hijriDate(
+                                today,
+                                adjustment: hijriDays,
+                              )?.label(l10n) ??
+                              '—',
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(fontWeight: FontWeight.bold),
+                        ),
+                        Text(
+                          l10n.daysValue(
+                            hijriDays > 0 ? '+$hijriDays' : '$hijriDays',
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  IconButton(
+                    icon: const Icon(Icons.add_circle_outline),
+                    tooltip: l10n.hijriLater,
+                    onPressed: hijriDays < maxHijriAdjustment
+                        ? () => prayerNotifier.adjustHijri(1)
+                        : null,
+                  ),
+                ],
+              ),
+            ],
+          ),
           SettingsSection(
             title: l10n.language,
             children: [

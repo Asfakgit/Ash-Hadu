@@ -19,7 +19,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       StatefulShellRoute.indexedStack(
         builder: (context, state, shell) => AppShell(shell: shell),
         branches: [
-          _branch('/home', const HomeScreen()),
+          _branch('/home', const HomeScreen(), const {
+            'place': PlaceScreen(),
+            'masjids': MasjidsScreen(),
+          }),
           _branch('/prayer', const PrayerScreen(), const {
             'place': PlaceScreen(),
             'masjids': MasjidsScreen(),

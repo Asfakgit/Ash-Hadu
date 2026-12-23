@@ -2,9 +2,11 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/app_settings.dart';
+import '../../domain/hijri_date.dart';
 import '../../domain/place.dart';
 import '../../domain/prayer_calculator.dart';
 
@@ -48,6 +50,15 @@ class PrayerSettingsNotifier extends Notifier<PrayerSettings> {
 
   void setHanafiAsr(bool value) => _save(state.copyWith(hanafiAsr: value));
 
+  void adjustHijri(int change) => _save(
+    state.copyWith(
+      hijriAdjustment: (state.hijriAdjustment + change).clamp(
+        -maxHijriAdjustment,
+        maxHijriAdjustment,
+      ),
+    ),
+  );
+
   void adjust(DayTime time, int change) => _save(
     state.copyWith(
       adjustments: {
@@ -84,7 +95,12 @@ class MinuteNotifier extends Notifier<DateTime> {
       Duration(milliseconds: 60000 - now.millisecondsSinceEpoch % 60000),
       ref.invalidateSelf,
     );
-    ref.onDispose(timer.cancel);
+    // Timers stand still while the phone sleeps.
+    final lifecycle = AppLifecycleListener(onResume: ref.invalidateSelf);
+    ref.onDispose(() {
+      timer.cancel();
+      lifecycle.dispose();
+    });
     return now;
   }
 }

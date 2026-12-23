@@ -160,5 +160,36 @@
   "chooseTime": "സമയം തിരഞ്ഞെടുക്കുക",
   "hour": "മണിക്കൂർ",
   "minute": "മിനിറ്റ്",
-  "invalidTime": "ശരിയായ സമയം നൽകുക"
+  "invalidTime": "ശരിയായ സമയം നൽകുക",
+  "methodUmmAlQura": "ഉമ്മുൽ ഖുറാ യൂണിവേഴ്സിറ്റി, മക്ക",
+  "hijriMonths": "മുഹർറം|സഫർ|റബീഉൽ അവ്വൽ|റബീഉൽ ആഖിർ|ജുമാദുൽ ഊലാ|ജുമാദുൽ ആഖിറ|റജബ്|ശഅ്ബാൻ|റമദാൻ|ശവ്വാൽ|ദുൽഖഅ്ദ്|ദുൽഹിജ്ജ",
+  "hijriFormat": "{day} {month} {year}",
+  "@hijriFormat": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      },
+      "month": {
+        "type": "String"
+      },
+      "year": {
+        "type": "int"
+      }
+    }
+  },
+  "hijriDate": "ഹിജ്റ തീയതി",
+  "hijriWhy": "നാട്ടിലെ മാസപ്പിറവി അനുസരിച്ച് തീയതി മാറ്റുക.",
+  "hijriEarlier": "ഒരു ദിവസം കുറയ്ക്കുക",
+  "hijriLater": "ഒരു ദിവസം കൂട്ടുക",
+  "daysValue": "{days} ദിവസം",
+  "@daysValue": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "timeLeft": "ബാക്കി സമയം",
+  "todayIsFriday": "ഇന്ന് വെള്ളിയാഴ്ച",
+  "openFriday": "വെള്ളിയാഴ്ച പേജ് തുറക്കുക"
 }

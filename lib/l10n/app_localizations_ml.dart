@@ -307,4 +307,42 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get invalidTime => 'ശരിയായ സമയം നൽകുക';
+
+  @override
+  String get methodUmmAlQura => 'ഉമ്മുൽ ഖുറാ യൂണിവേഴ്സിറ്റി, മക്ക';
+
+  @override
+  String get hijriMonths =>
+      'മുഹർറം|സഫർ|റബീഉൽ അവ്വൽ|റബീഉൽ ആഖിർ|ജുമാദുൽ ഊലാ|ജുമാദുൽ ആഖിറ|റജബ്|ശഅ്ബാൻ|റമദാൻ|ശവ്വാൽ|ദുൽഖഅ്ദ്|ദുൽഹിജ്ജ';
+
+  @override
+  String hijriFormat(int day, String month, int year) {
+    return '$day $month $year';
+  }
+
+  @override
+  String get hijriDate => 'ഹിജ്റ തീയതി';
+
+  @override
+  String get hijriWhy => 'നാട്ടിലെ മാസപ്പിറവി അനുസരിച്ച് തീയതി മാറ്റുക.';
+
+  @override
+  String get hijriEarlier => 'ഒരു ദിവസം കുറയ്ക്കുക';
+
+  @override
+  String get hijriLater => 'ഒരു ദിവസം കൂട്ടുക';
+
+  @override
+  String daysValue(String days) {
+    return '$days ദിവസം';
+  }
+
+  @override
+  String get timeLeft => 'ബാക്കി സമയം';
+
+  @override
+  String get todayIsFriday => 'ഇന്ന് വെള്ളിയാഴ്ച';
+
+  @override
+  String get openFriday => 'വെള്ളിയാഴ്ച പേജ് തുറക്കുക';
 }

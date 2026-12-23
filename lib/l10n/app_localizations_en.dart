@@ -307,4 +307,42 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get invalidTime => 'Enter a valid time';
+
+  @override
+  String get methodUmmAlQura => 'Umm al-Qura University, Makkah';
+
+  @override
+  String get hijriMonths =>
+      'Muharram|Safar|Rabi al-Awwal|Rabi al-Akhir|Jumada al-Ula|Jumada al-Akhirah|Rajab|Sha\'ban|Ramadan|Shawwal|Dhul-Qa\'dah|Dhul-Hijjah';
+
+  @override
+  String hijriFormat(int day, String month, int year) {
+    return '$day $month $year';
+  }
+
+  @override
+  String get hijriDate => 'Hijri date';
+
+  @override
+  String get hijriWhy => 'Change the date to match the local moon sighting.';
+
+  @override
+  String get hijriEarlier => 'One day earlier';
+
+  @override
+  String get hijriLater => 'One day later';
+
+  @override
+  String daysValue(String days) {
+    return '$days days';
+  }
+
+  @override
+  String get timeLeft => 'Time left';
+
+  @override
+  String get todayIsFriday => 'Today is Friday';
+
+  @override
+  String get openFriday => 'Open the Friday page';
 }

@@ -1,5 +1,6 @@
 import 'package:adhan_dart/adhan_dart.dart' as adhan;
 
+import 'hijri_date.dart';
 import 'place.dart';
 
 /// The six daily times, in order. [sunrise] is shown but is not a prayer.
@@ -17,6 +18,7 @@ enum DayTime {
 enum PrayerMethod {
   karachi,
   mwl,
+  ummAlQura,
   egyptian,
   gulf,
   dubai,
@@ -30,6 +32,7 @@ enum PrayerMethod {
   adhan.CalculationParameters get _parameters => switch (this) {
     karachi => adhan.CalculationMethodParameters.karachi(),
     mwl => adhan.CalculationMethodParameters.muslimWorldLeague(),
+    ummAlQura => adhan.CalculationMethodParameters.ummAlQura(),
     egyptian => adhan.CalculationMethodParameters.egyptian(),
     gulf => adhan.CalculationMethodParameters.gulfRegion(),
     dubai => adhan.CalculationMethodParameters.dubai(),
@@ -49,6 +52,7 @@ class PrayerSettings {
     this.method = PrayerMethod.karachi,
     this.hanafiAsr = false,
     this.adjustments = const {},
+    this.hijriAdjustment = 0,
   });
 
   final PrayerMethod method;
@@ -57,22 +61,28 @@ class PrayerSettings {
   /// Minutes added to (or, if negative, taken from) each calculated time.
   final Map<DayTime, int> adjustments;
 
+  /// Days added to the calculated Hijri date, from -2 to 2.
+  final int hijriAdjustment;
+
   int adjustment(DayTime time) => adjustments[time] ?? 0;
 
   PrayerSettings copyWith({
     PrayerMethod? method,
     bool? hanafiAsr,
     Map<DayTime, int>? adjustments,
+    int? hijriAdjustment,
   }) => PrayerSettings(
     method: method ?? this.method,
     hanafiAsr: hanafiAsr ?? this.hanafiAsr,
     adjustments: adjustments ?? this.adjustments,
+    hijriAdjustment: hijriAdjustment ?? this.hijriAdjustment,
   );
 
   Map<String, Object?> toJson() => {
     'method': method.name,
     'hanafiAsr': hanafiAsr,
     'adjustments': {for (final e in adjustments.entries) e.key.name: e.value},
+    'hijriAdjustment': hijriAdjustment,
   };
 
   static PrayerSettings fromJson(Map<String, dynamic> json) {
@@ -82,6 +92,10 @@ class PrayerSettings {
           PrayerMethod.values.asNameMap()[json['method']] ??
           PrayerMethod.karachi,
       hanafiAsr: json['hanafiAsr'] == true,
+      hijriAdjustment: switch (json['hijriAdjustment']) {
+        final int days => days.clamp(-maxHijriAdjustment, maxHijriAdjustment),
+        _ => 0,
+      },
       adjustments: {
         if (saved is Map)
           for (final time in DayTime.values)
@@ -112,6 +126,12 @@ PrayerDay calculatePrayerDay(
   PrayerSettings settings,
 ) {
   final day = DateTime.utc(date.year, date.month, date.day);
+  // Umm al-Qura sets Isha 90 minutes after Maghrib, but 120 in Ramadan.
+  final ramadanIsha =
+      settings.method == PrayerMethod.ummAlQura &&
+          hijriDate(day, adjustment: settings.hijriAdjustment)?.month == ramadan
+      ? 30
+      : 0;
   final parameters = settings.method._parameters
     ..madhab = settings.hanafiAsr ? adhan.Madhab.hanafi : adhan.Madhab.shafi
     ..adjustments = {
@@ -120,7 +140,7 @@ PrayerDay calculatePrayerDay(
       adhan.Prayer.dhuhr: settings.adjustment(DayTime.dhuhr),
       adhan.Prayer.asr: settings.adjustment(DayTime.asr),
       adhan.Prayer.maghrib: settings.adjustment(DayTime.maghrib),
-      adhan.Prayer.isha: settings.adjustment(DayTime.isha),
+      adhan.Prayer.isha: settings.adjustment(DayTime.isha) + ramadanIsha,
     };
   final times = adhan.PrayerTimes(
     date: day,

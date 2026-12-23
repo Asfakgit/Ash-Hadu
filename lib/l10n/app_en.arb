@@ -90,5 +90,16 @@
   "chooseTime": "Choose a time",
   "hour": "Hour",
   "minute": "Minute",
-  "invalidTime": "Enter a valid time"
+  "invalidTime": "Enter a valid time",
+  "methodUmmAlQura": "Umm al-Qura University, Makkah",
+  "hijriMonths": "Muharram|Safar|Rabi al-Awwal|Rabi al-Akhir|Jumada al-Ula|Jumada al-Akhirah|Rajab|Sha'ban|Ramadan|Shawwal|Dhul-Qa'dah|Dhul-Hijjah",
+  "hijriFormat": "{day} {month} {year}",
+  "hijriDate": "Hijri date",
+  "hijriWhy": "Change the date to match the local moon sighting.",
+  "hijriEarlier": "One day earlier",
+  "hijriLater": "One day later",
+  "daysValue": "{days} days",
+  "timeLeft": "Time left",
+  "todayIsFriday": "Today is Friday",
+  "openFriday": "Open the Friday page"
 }

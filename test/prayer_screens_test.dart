@@ -58,7 +58,12 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    await tester.tap(find.byIcon(Icons.mosque_outlined));
+    await tester.tap(
+      find.descendant(
+        of: find.byType(NavigationBar),
+        matching: find.byIcon(Icons.mosque_outlined),
+      ),
+    );
     await tester.pumpAndSettle();
     return prefs;
   }

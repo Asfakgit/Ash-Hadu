@@ -1,11 +1,21 @@
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../domain/hijri_date.dart';
 import '../domain/place.dart';
 import '../domain/prayer_calculator.dart';
 import '../l10n/app_localizations.dart';
 
+extension HijriLabel on HijriDate {
+  String label(AppLocalizations l10n) =>
+      l10n.hijriFormat(day, l10n.hijriMonths.split('|')[month - 1], year);
+}
+
 extension DayTimeLabel on DayTime {
+  /// The name to show on a given day: Dhuhr is Jumu'ah on Fridays.
+  String labelOn(AppLocalizations l10n, {required bool friday}) =>
+      friday && this == DayTime.dhuhr ? l10n.jumuah : label(l10n);
+
   String label(AppLocalizations l10n) => switch (this) {
     DayTime.fajr => l10n.fajr,
     DayTime.sunrise => l10n.sunrise,
@@ -20,6 +30,7 @@ extension MethodLabel on PrayerMethod {
   String label(AppLocalizations l10n) => switch (this) {
     PrayerMethod.karachi => l10n.methodKarachi,
     PrayerMethod.mwl => l10n.methodMwl,
+    PrayerMethod.ummAlQura => l10n.methodUmmAlQura,
     PrayerMethod.egyptian => l10n.methodEgyptian,
     PrayerMethod.gulf => l10n.methodGulf,
     PrayerMethod.dubai => l10n.methodDubai,
