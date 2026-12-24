@@ -13,7 +13,7 @@ flutter run
 
 ## Website
 
-Vercel builds the web version from `vercel.json` on every push to `main`: https://ash-hadu-tau.vercel.app. It has everything except alerts, which need the phone app. When you update Flutter, change its version in `vercel.json` too.
+Vercel builds the web version from `vercel.json` on every push to `main`. It has everything except alerts, which need the phone app. When you update Flutter, change its version in `vercel.json` too.
 
 ## Publish
 
