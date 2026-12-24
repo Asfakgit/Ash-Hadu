@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/app_page.dart';
 import '../../core/app_settings.dart';
+import '../../core/app_widgets.dart';
 import '../../core/arabic_text.dart';
 import '../../core/labels.dart';
 import '../../core/settings_widgets.dart';
@@ -30,53 +31,42 @@ class SettingsScreen extends ConsumerWidget {
     final notifier = ref.read(appSettingsProvider.notifier);
     return AppPage(
       title: l10n.tabSettings,
-      body: ListView(
-        padding: const EdgeInsets.all(16),
+      body: PageList(
         children: [
-          SettingsSection(
-            title: l10n.hijriDate,
-            children: [
-              Text(l10n.hijriWhy),
-              const SizedBox(height: 8),
-              Row(
-                children: [
-                  IconButton(
-                    icon: const Icon(Icons.remove_circle_outline),
-                    tooltip: l10n.hijriEarlier,
-                    onPressed: hijriDays > -maxHijriAdjustment
-                        ? () => prayerNotifier.adjustHijri(-1)
-                        : null,
-                  ),
-                  Expanded(
-                    child: Column(
-                      children: [
-                        Text(
-                          hijriDate(
-                                today,
-                                adjustment: hijriDays,
-                              )?.label(l10n) ??
-                              '—',
-                          textAlign: TextAlign.center,
-                          style: const TextStyle(fontWeight: FontWeight.bold),
-                        ),
-                        Text(
-                          l10n.daysValue(
-                            hijriDays > 0 ? '+$hijriDays' : '$hijriDays',
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  IconButton(
-                    icon: const Icon(Icons.add_circle_outline),
-                    tooltip: l10n.hijriLater,
-                    onPressed: hijriDays < maxHijriAdjustment
-                        ? () => prayerNotifier.adjustHijri(1)
-                        : null,
-                  ),
-                ],
-              ),
-            ],
+          Card(
+            margin: const EdgeInsets.only(bottom: 16),
+            child: Column(
+              children: [
+                LinkTile(
+                  icon: Icons.location_on_outlined,
+                  title: l10n.location,
+                  subtitle: Text(place?.label(l10n) ?? l10n.chooseLocation),
+                  onTap: () => context.go('/settings/place'),
+                ),
+                const Divider(indent: 76),
+                LinkTile(
+                  icon: Icons.mosque_outlined,
+                  title: l10n.masjids,
+                  subtitle: Text(masjid?.name ?? l10n.addMasjid),
+                  onTap: () => context.go('/settings/masjids'),
+                ),
+                const Divider(indent: 76),
+                LinkTile(
+                  icon: Icons.notifications_outlined,
+                  title: l10n.alerts,
+                  subtitle: ref.watch(soundPlayerProvider) == null
+                      ? null
+                      : Text('${l10n.adhanVoice}, ${l10n.iqamahVoice}'),
+                  onTap: () => context.go('/settings/alerts'),
+                ),
+                const Divider(indent: 76),
+                LinkTile(
+                  icon: Icons.tune,
+                  title: l10n.prayerSettings,
+                  onTap: () => context.go('/settings/prayer'),
+                ),
+              ],
+            ),
           ),
           SettingsSection(
             title: l10n.language,
@@ -140,43 +130,56 @@ class SettingsScreen extends ConsumerWidget {
               ),
             ],
           ),
-          Card(
-            margin: const EdgeInsets.only(bottom: 16),
-            child: Column(
-              children: [
-                ListTile(
-                  title: Text(l10n.location),
-                  subtitle: Text(place?.label(l10n) ?? l10n.chooseLocation),
-                  trailing: const Icon(Icons.chevron_right),
-                  onTap: () => context.go('/settings/place'),
-                ),
-                ListTile(
-                  title: Text(l10n.masjids),
-                  subtitle: Text(masjid?.name ?? l10n.addMasjid),
-                  trailing: const Icon(Icons.chevron_right),
-                  onTap: () => context.go('/settings/masjids'),
-                ),
-                ListTile(
-                  title: Text(l10n.alerts),
-                  subtitle: ref.watch(soundPlayerProvider) == null
-                      ? null
-                      : Text('${l10n.adhanVoice}, ${l10n.iqamahVoice}'),
-                  trailing: const Icon(Icons.chevron_right),
-                  onTap: () => context.go('/settings/alerts'),
-                ),
-                ListTile(
-                  title: Text(l10n.prayerSettings),
-                  trailing: const Icon(Icons.chevron_right),
-                  onTap: () => context.go('/settings/prayer'),
-                ),
-              ],
-            ),
+          SettingsSection(
+            title: l10n.hijriDate,
+            children: [
+              Text(l10n.hijriWhy),
+              const SizedBox(height: 8),
+              Row(
+                children: [
+                  IconButton.filledTonal(
+                    icon: const Icon(Icons.remove),
+                    tooltip: l10n.hijriEarlier,
+                    onPressed: hijriDays > -maxHijriAdjustment
+                        ? () => prayerNotifier.adjustHijri(-1)
+                        : null,
+                  ),
+                  Expanded(
+                    child: Column(
+                      children: [
+                        Text(
+                          hijriDate(
+                                today,
+                                adjustment: hijriDays,
+                              )?.label(l10n) ??
+                              '—',
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(fontWeight: FontWeight.bold),
+                        ),
+                        Text(
+                          l10n.daysValue(
+                            hijriDays > 0 ? '+$hijriDays' : '$hijriDays',
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  IconButton.filledTonal(
+                    icon: const Icon(Icons.add),
+                    tooltip: l10n.hijriLater,
+                    onPressed: hijriDays < maxHijriAdjustment
+                        ? () => prayerNotifier.adjustHijri(1)
+                        : null,
+                  ),
+                ],
+              ),
+            ],
           ),
           Card(
             margin: EdgeInsets.zero,
-            child: ListTile(
-              title: Text(l10n.licences),
-              trailing: const Icon(Icons.chevron_right),
+            child: LinkTile(
+              icon: Icons.description_outlined,
+              title: l10n.licences,
               onTap: () => showLicensePage(
                 context: context,
                 applicationName: l10n.appName,

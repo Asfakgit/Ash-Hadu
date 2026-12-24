@@ -776,7 +776,7 @@ abstract class AppLocalizations {
   /// No description provided for @modeIqamah.
   ///
   /// In ml, this message translates to:
-  /// **'ഹയ്യ അലസ്സ്വലാഹ്'**
+  /// **'ഇഖാമത്ത് ശബ്ദം'**
   String get modeIqamah;
 
   /// No description provided for @modeTone.
@@ -814,6 +814,42 @@ abstract class AppLocalizations {
   /// In ml, this message translates to:
   /// **'ഇഖാമത്തിന്റെ ശബ്ദം'**
   String get iqamahVoice;
+
+  /// No description provided for @wordsTakbir.
+  ///
+  /// In ml, this message translates to:
+  /// **'അല്ലാഹു അക്ബർ, അല്ലാഹു അക്ബർ'**
+  String get wordsTakbir;
+
+  /// No description provided for @wordsHayya.
+  ///
+  /// In ml, this message translates to:
+  /// **'ഹയ്യ അലസ്സ്വലാഹ്, ഹയ്യ അലൽ ഫലാഹ്'**
+  String get wordsHayya;
+
+  /// No description provided for @wordsQadQamat.
+  ///
+  /// In ml, this message translates to:
+  /// **'ഖദ് ഖാമതിസ്സ്വലാഹ്'**
+  String get wordsQadQamat;
+
+  /// No description provided for @morningDhikr.
+  ///
+  /// In ml, this message translates to:
+  /// **'രാവിലത്തെ ദിക്ർ'**
+  String get morningDhikr;
+
+  /// No description provided for @eveningDhikr.
+  ///
+  /// In ml, this message translates to:
+  /// **'വൈകുന്നേരത്തെ ദിക്ർ'**
+  String get eveningDhikr;
+
+  /// No description provided for @todayTimes.
+  ///
+  /// In ml, this message translates to:
+  /// **'ഇന്നത്തെ സമയങ്ങൾ'**
+  String get todayTimes;
 
   /// No description provided for @playSound.
   ///

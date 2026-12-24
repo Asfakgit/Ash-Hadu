@@ -1,32 +1,32 @@
 [
   {
-    "id": "friday_1",
-    "arabic": "[PLACEHOLDER] النص العربي",
-    "transliteration_ml": "[PLACEHOLDER] ഉച്ചാരണം",
-    "meaning_ml": "[PLACEHOLDER] ഹദീസിന്റെ മലയാളം പരിഭാഷ",
-    "source": "[PLACEHOLDER]",
-    "number": "[PLACEHOLDER]",
-    "grading": "[PLACEHOLDER]",
+    "id": "friday_best_day",
+    "arabic": "خَيْرُ يَوْمٍ طَلَعَتْ عَلَيْهِ الشَّمْسُ يَوْمُ الْجُمُعَةِ فِيهِ خُلِقَ آدَمُ وَفِيهِ أُدْخِلَ الْجَنَّةَ وَفِيهِ أُخْرِجَ مِنْهَا",
+    "transliteration_ml": "",
+    "meaning_ml": "സൂര്യനുദിച്ച ദിവസങ്ങളിൽ ഏറ്റവും ഉത്തമം വെള്ളിയാഴ്ചയാണ്. അന്നാണ് ആദം (അ) സൃഷ്ടിക്കപ്പെട്ടത്. അന്നാണ് അദ്ദേഹം സ്വർഗത്തിൽ പ്രവേശിപ്പിക്കപ്പെട്ടത്. അന്നാണ് അതിൽ നിന്ന് പുറത്താക്കപ്പെട്ടതും.",
+    "source": "സ്വഹീഹ് മുസ്‌ലിം",
+    "number": "854",
+    "grading": "സ്വഹീഹ്",
     "verified": false
   },
   {
-    "id": "friday_2",
-    "arabic": "[PLACEHOLDER] النص العربي",
-    "transliteration_ml": "[PLACEHOLDER] ഉച്ചാരണം",
-    "meaning_ml": "[PLACEHOLDER] ഹദീസിന്റെ മലയാളം പരിഭാഷ",
-    "source": "[PLACEHOLDER]",
-    "number": "[PLACEHOLDER]",
-    "grading": "[PLACEHOLDER]",
+    "id": "friday_hour",
+    "arabic": "فِيهِ سَاعَةٌ لاَ يُوَافِقُهَا عَبْدٌ مُسْلِمٌ، وَهْوَ قَائِمٌ يُصَلِّي، يَسْأَلُ اللَّهَ تَعَالَى شَيْئًا إِلاَّ أَعْطَاهُ إِيَّاهُ",
+    "transliteration_ml": "",
+    "meaning_ml": "(വെള്ളിയാഴ്ചയെക്കുറിച്ച് നബി (സ) പറഞ്ഞു:) അതിൽ ഒരു സമയമുണ്ട്. ഒരു മുസ്‌ലിം നമസ്കരിച്ചുകൊണ്ട് ആ സമയത്ത് അല്ലാഹുവോട് എന്തെങ്കിലും ചോദിച്ചാൽ അല്ലാഹു അത് അവന് നൽകാതിരിക്കില്ല.",
+    "source": "സ്വഹീഹുൽ ബുഖാരി",
+    "number": "935",
+    "grading": "സ്വഹീഹ്",
     "verified": false
   },
   {
-    "id": "friday_3",
-    "arabic": "[PLACEHOLDER] النص العربي",
-    "transliteration_ml": "[PLACEHOLDER] ഉച്ചാരണം",
-    "meaning_ml": "[PLACEHOLDER] ഹദീസിന്റെ മലയാളം പരിഭാഷ",
-    "source": "[PLACEHOLDER]",
-    "number": "[PLACEHOLDER]",
-    "grading": "[PLACEHOLDER]",
+    "id": "friday_ghusl",
+    "arabic": "إِذَا جَاءَ أَحَدُكُمُ الْجُمُعَةَ فَلْيَغْتَسِلْ",
+    "transliteration_ml": "",
+    "meaning_ml": "നിങ്ങളിലൊരാൾ ജുമുഅയ്ക്ക് വരുമ്പോൾ കുളിക്കട്ടെ.",
+    "source": "സ്വഹീഹുൽ ബുഖാരി",
+    "number": "877",
+    "grading": "സ്വഹീഹ്",
     "verified": false
   }
 ]

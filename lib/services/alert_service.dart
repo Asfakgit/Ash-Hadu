@@ -101,10 +101,9 @@ class AndroidAlertService implements AlertService {
       AlertMode.iqamah => settings.iqamahSound.id,
       _ => mode.name,
     };
-    // Only the chosen recordings are listed in the phone's settings. "adhan" is
-    // from before there were recordings.
+    // Only the chosen recordings are listed in the phone's settings.
     final unused = {
-      'adhan',
+      ...retiredSoundIds,
       for (final sound in <AlertSound>[
         ...AdhanSound.values,
         ...IqamahSound.values,

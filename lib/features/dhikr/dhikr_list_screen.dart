@@ -2,7 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/app_page.dart';
-import '../../core/arabic_text.dart';
+import '../../core/app_widgets.dart';
 import '../../core/labels.dart';
 import '../../core/unverified_banner.dart';
 import '../../domain/dhikr.dart';
@@ -32,17 +32,21 @@ class DhikrListScreen extends ConsumerWidget {
       title: category?.label(l10n) ?? l10n.favourites,
       body: items.isEmpty && category == null
           ? Center(
-              child: Padding(
-                padding: const EdgeInsets.all(32),
-                child: Text(l10n.noFavourites, textAlign: TextAlign.center),
+              child: SingleChildScrollView(
+                child: EmptyMessage(
+                  icon: Icons.star_outline,
+                  text: l10n.noFavourites,
+                ),
               ),
             )
-          : ListView.builder(
-              padding: const EdgeInsets.all(16),
-              itemCount: items.length,
-              itemBuilder: (context, index) => _DhikrCard(
-                key: ValueKey(items[index].id),
-                dhikr: items[index],
+          : LayoutBuilder(
+              builder: (context, box) => ListView.builder(
+                padding: PageList.padding(box.maxWidth),
+                itemCount: items.length,
+                itemBuilder: (context, index) => _DhikrCard(
+                  key: ValueKey(items[index].id),
+                  dhikr: items[index],
+                ),
               ),
             ),
     );
@@ -67,12 +71,29 @@ class _DhikrCard extends ConsumerWidget {
     return Card(
       margin: const EdgeInsets.only(bottom: 16),
       child: Padding(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(18),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             if (!dhikr.text.verified) const UnverifiedBanner(),
-            ArabicText(dhikr.text.arabic),
+            Row(
+              children: [
+                Expanded(
+                  child: SectionHeading(
+                    l10n.localeName == 'ml' ? dhikr.titleMl : dhikr.titleEn,
+                  ),
+                ),
+                IconButton(
+                  icon: Icon(favourite ? Icons.star : Icons.star_outline),
+                  color: theme.colorScheme.secondary,
+                  tooltip: favourite ? l10n.removeFavourite : l10n.addFavourite,
+                  onPressed: () =>
+                      ref.read(favouritesProvider.notifier).toggle(dhikr.id),
+                ),
+              ],
+            ),
+            const SizedBox(height: 8),
+            ArabicPanel(dhikr.text.arabic),
             const SizedBox(height: 12),
             Text(
               dhikr.text.transliteration,
@@ -85,21 +106,19 @@ class _DhikrCard extends ConsumerWidget {
               l10n.source(dhikr.text.reference),
               style: theme.textTheme.bodySmall,
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: 14),
+            if (dhikr.repeat > 1) ...[
+              LinearProgressIndicator(value: count / dhikr.repeat),
+              const SizedBox(height: 12),
+            ],
             Row(
               children: [
-                IconButton(
-                  icon: Icon(favourite ? Icons.star : Icons.star_outline),
-                  tooltip: favourite ? l10n.removeFavourite : l10n.addFavourite,
-                  onPressed: () =>
-                      ref.read(favouritesProvider.notifier).toggle(dhikr.id),
-                ),
-                IconButton(
+                IconButton.filledTonal(
                   icon: const Icon(Icons.replay),
                   tooltip: l10n.reset,
                   onPressed: count == 0 ? null : () => counts.set(dhikr.id, 0),
                 ),
-                const SizedBox(width: 8),
+                const SizedBox(width: 12),
                 Expanded(
                   child: FilledButton(
                     style: FilledButton.styleFrom(

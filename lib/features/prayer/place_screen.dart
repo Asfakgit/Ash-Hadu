@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/app_page.dart';
+import '../../core/app_widgets.dart';
 import '../../domain/place.dart';
 import '../../l10n/app_localizations.dart';
 import '../../services/location_service.dart';
@@ -73,8 +74,7 @@ class _PlaceScreenState extends ConsumerState<PlaceScreen> {
 
     return AppPage(
       title: l10n.chooseLocation,
-      body: ListView(
-        padding: const EdgeInsets.all(16),
+      body: PageList(
         children: [
           FilledButton.icon(
             onPressed: _locating ? null : _locate,
@@ -92,7 +92,6 @@ class _PlaceScreenState extends ConsumerState<PlaceScreen> {
             decoration: InputDecoration(
               prefixIcon: const Icon(Icons.search),
               labelText: l10n.searchTown,
-              border: const OutlineInputBorder(),
             ),
             onChanged: (value) => setState(() => _query = value),
           ),
@@ -103,20 +102,23 @@ class _PlaceScreenState extends ConsumerState<PlaceScreen> {
             ),
           for (final section in sections) ...[
             Padding(
-              padding: const EdgeInsets.fromLTRB(16, 20, 16, 4),
-              child: Text(
-                section.name,
-                style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                  color: Theme.of(context).colorScheme.primary,
-                  fontWeight: FontWeight.bold,
-                ),
+              padding: const EdgeInsets.only(top: 24, bottom: 10),
+              child: SectionHeading(section.name),
+            ),
+            Card(
+              child: Column(
+                children: [
+                  for (final (index, town) in section.towns.indexed) ...[
+                    if (index > 0) const Divider(indent: 16, endIndent: 16),
+                    ListTile(
+                      title: Text(english ? town.townEn! : town.townMl!),
+                      trailing: const Icon(Icons.chevron_right, size: 20),
+                      onTap: () => _choose(town),
+                    ),
+                  ],
+                ],
               ),
             ),
-            for (final town in section.towns)
-              ListTile(
-                title: Text(english ? town.townEn! : town.townMl!),
-                onTap: () => _choose(town),
-              ),
           ],
         ],
       ),

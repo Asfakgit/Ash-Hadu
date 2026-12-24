@@ -113,6 +113,7 @@ void main() {
     await tester.drag(find.byType(ListView), const Offset(0, 900));
     await tester.pumpAndSettle();
     await tester.ensureVisible(find.text('Today is Friday'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Today is Friday'));
     await tester.pumpAndSettle();
     expect(find.text('Friday'), findsNWidgets(2)); // title and tab
@@ -131,6 +132,8 @@ void main() {
   ) async {
     final prefs = await open(tester, DateTime.utc(2026, 12, 23, 7));
     await tester.tap(find.byIcon(Icons.settings_outlined));
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.byTooltip('One day later'), 200);
     await tester.pumpAndSettle();
     for (var i = 0; i < 3; i++) {
       await tester.tap(find.byTooltip('One day later'), warnIfMissed: false);

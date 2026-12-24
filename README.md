@@ -11,7 +11,7 @@ flutter pub get
 flutter run
 ```
 
-`npm start` opens it in your browser. It needs Flutter on your `PATH` or in `~/development/flutter`.
+`npm start` opens it in your browser at http://localhost:3456. It needs Flutter on your `PATH` or in `~/development/flutter`.
 
 ## Website
 
@@ -23,12 +23,13 @@ See [docs/PLAY_STORE.md](docs/PLAY_STORE.md). `python3 tool/make_icons.py` makes
 
 ## Religious content
 
-Dhikr and duas are in `assets/data/dhikr.json`, and hadiths about Friday in `assets/data/friday_hadiths.json`. Every item there is still a placeholder. To add a text, copy it exactly from a trusted source, fill in every field, and set `verified` to `true` only after a knowledgeable person has checked it:
+Dhikr and duas are in `assets/data/dhikr.json`, and hadiths about Friday in `assets/data/friday_hadiths.json`. They are copied from the hadith or verse named in each, but still wait for a knowledgeable person's check. To add a text, copy it exactly from a trusted source, fill in every field, and set `verified` to `true` only after a knowledgeable person has checked it:
 
 | Field | Meaning |
 |---|---|
 | `id` | Unique, and never changed later (favourites use it) |
 | `category` | Dhikr only: `morning`, `evening`, `after_prayer`, `before_sleep` or `daily` |
+| `title_ml`, `title_en` | Dhikr only: a few words on when or why to say it |
 | `arabic`, `transliteration_ml`, `meaning_ml` | The text, its Malayalam transliteration and its meaning |
 | `repeat` | Dhikr only: how many times it is said |
 | `source`, `number`, `grading` | Book, hadith or verse number, and grading. For dhikr the last two may be `""` where they do not apply; a hadith needs both |

@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/app_page.dart';
+import '../../core/app_widgets.dart';
 import '../../core/labels.dart';
 import '../../domain/place.dart';
 import '../../l10n/app_localizations.dart';
@@ -42,13 +43,12 @@ class _Today extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final today = place.clock(ref.watch(minuteProvider));
-    return ListView(
-      padding: const EdgeInsets.all(16),
+    return PageList(
       children: [
         Card(
-          child: ListTile(
-            leading: const Icon(Icons.location_on_outlined),
-            title: Text(place.label(l10n)),
+          child: LinkTile(
+            icon: Icons.location_on_outlined,
+            title: place.label(l10n),
             subtitle: Text(
               DateFormat.yMMMMEEEEd(l10n.localeName).format(today),
             ),
@@ -56,16 +56,17 @@ class _Today extends ConsumerWidget {
             onTap: () => context.go('/prayer/place'),
           ),
         ),
-        const SizedBox(height: 8),
+        const SizedBox(height: 12),
         const MasjidCard(tab: '/prayer'),
-        const SizedBox(height: 8),
+        const SizedBox(height: 20),
+        SectionHeading(l10n.todayTimes),
+        const SizedBox(height: 10),
         TodayTable(place: place),
-        const SizedBox(height: 8),
+        const SizedBox(height: 14),
         Card(
-          child: ListTile(
-            leading: const Icon(Icons.calendar_month_outlined),
-            title: Text(l10n.monthlyTimetable),
-            trailing: const Icon(Icons.chevron_right),
+          child: LinkTile(
+            icon: Icons.calendar_month_outlined,
+            title: l10n.monthlyTimetable,
             onTap: () => context.go('/prayer/month'),
           ),
         ),

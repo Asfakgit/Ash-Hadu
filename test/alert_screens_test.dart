@@ -196,22 +196,23 @@ void main() {
     await tester.tap(find.text('Adhan voice'));
     await settle(tester);
     // A button of its own for screen readers.
+    const play = 'Play Asim Javed, Allahu akbar, Allahu akbar';
     expect(
-      tester.getSemantics(find.byTooltip('Play Asim Javed')),
-      isSemantics(tooltip: 'Play Asim Javed', isButton: true),
+      tester.getSemantics(find.byTooltip(play)),
+      isSemantics(tooltip: play, isButton: true),
     );
-    await tester.tap(find.byTooltip('Play Asim Javed'));
-    expect(alerts.calls, ['play adhan_javed']);
+    await tester.tap(find.byTooltip(play));
+    expect(alerts.calls, ['play adhan_javed2']);
     await tester.tap(find.text('Asim Javed'));
     await settle(tester);
     expect(alerts.calls.last, 'stop');
-    expect(alerts.used?.adhanSound, AdhanSound.javed);
+    expect(alerts.used?.adhanSound, AdhanSound.javed2);
     await tester.tap(find.text('Iqamah voice'));
     await settle(tester);
-    await tester.tap(find.text('KLCC, Kuala Lumpur'));
+    await tester.tap(find.text('Mosque, Ramadan 2026').last);
     await settle(tester);
-    expect(alerts.used?.iqamahSound, IqamahSound.klcc);
-    expect(prefs.getString('alerts'), contains('"adhanSound":"javed"'));
+    expect(alerts.used?.iqamahSound, IqamahSound.qadramadan);
+    expect(prefs.getString('alerts'), contains('"adhanSound":"javed2"'));
   });
 
   testWidgets('the voices are on the home screen, even without a place', (
@@ -220,11 +221,11 @@ void main() {
     await open(tester, saved: {'place': ''});
     await tester.tap(find.text('Iqamah voice'));
     await settle(tester);
-    await tester.tap(find.byTooltip('Play Aaqib Azeez'));
-    expect(alerts.calls, ['play iqamah_azeez']);
-    await tester.tap(find.text('Aaqib Azeez').last);
+    await tester.tap(find.byTooltip(RegExp('^Play Jarih')));
+    expect(alerts.calls, ['play iqamah_jarih']);
+    await tester.tap(find.text('Jarih'));
     await settle(tester);
-    expect(alerts.used?.iqamahSound, IqamahSound.azeez);
+    expect(alerts.used?.iqamahSound, IqamahSound.jarih);
   });
 
   testWidgets('a change made just before leaving is not lost', (tester) async {

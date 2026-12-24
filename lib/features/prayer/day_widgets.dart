@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/app_widgets.dart';
 import '../../core/labels.dart';
 import '../../domain/masjid.dart';
 import '../../domain/place.dart';
@@ -22,21 +23,20 @@ class ChoosePlace extends StatelessWidget {
     return Center(
       child: SingleChildScrollView(
         padding: const EdgeInsets.all(32),
-        child: Column(
-          children: [
-            Icon(
-              Icons.location_on_outlined,
-              size: 56,
-              color: Theme.of(context).colorScheme.primary,
-            ),
-            const SizedBox(height: 16),
-            Text(l10n.chooseLocationWhy, textAlign: TextAlign.center),
-            const SizedBox(height: 24),
-            FilledButton(
-              onPressed: () => context.go('$tab/place'),
-              child: Text(l10n.chooseLocation, textAlign: TextAlign.center),
-            ),
-          ],
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 420),
+          child: Column(
+            children: [
+              const IconBadge(Icons.location_on_outlined, size: 96),
+              const SizedBox(height: 24),
+              Text(l10n.chooseLocationWhy, textAlign: TextAlign.center),
+              const SizedBox(height: 24),
+              FilledButton(
+                onPressed: () => context.go('$tab/place'),
+                child: Text(l10n.chooseLocation, textAlign: TextAlign.center),
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -54,9 +54,9 @@ class MasjidCard extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     final masjid = ref.watch(masjidsProvider).selected;
     return Card(
-      child: ListTile(
-        leading: const Icon(Icons.mosque_outlined),
-        title: Text(masjid?.name ?? l10n.addMasjid),
+      child: LinkTile(
+        icon: Icons.mosque_outlined,
+        title: masjid?.name ?? l10n.addMasjid,
         subtitle: masjid == null ? Text(l10n.addMasjidWhy) : null,
         trailing: Icon(masjid == null ? Icons.add : Icons.swap_horiz),
         onTap: () => context.go('$tab/masjids'),
@@ -94,12 +94,13 @@ class TodayTable extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Card(
-          clipBehavior: Clip.antiAlias,
           child: Column(
             children: [
+              const SizedBox(height: 8),
               if (masjid != null) const _TableHeader(),
               for (final time in DayTime.values)
                 _TimeRow(
+                  icon: time.icon,
                   label: time.labelOn(l10n, friday: day.isFriday),
                   note: time == DayTime.dhuhr && khutbah != null
                       ? '${l10n.khutbah} ${format(khutbah)}'
@@ -111,6 +112,7 @@ class TodayTable extends ConsumerWidget {
                   isNext: time == next.prayer && day[time] == next.at,
                   isPrayer: time.isPrayer,
                 ),
+              const SizedBox(height: 8),
             ],
           ),
         ),
@@ -131,14 +133,21 @@ class TodayTable extends ConsumerWidget {
 /// Lays out a row as name, adhan and (with a masjid) iqamah. Long words and
 /// large text shrink to fit instead of breaking.
 class _Columns extends StatelessWidget {
-  const _Columns({required this.name, required this.times});
+  const _Columns({this.icon, required this.name, required this.times});
 
+  final Widget? icon;
   final Widget name;
   final List<Widget> times;
 
   @override
   Widget build(BuildContext context) => Row(
     children: [
+      // Large text needs the room.
+      if (icon case final icon? when !isLargeText(context))
+        Padding(
+          padding: const EdgeInsetsDirectional.only(end: 12),
+          child: icon,
+        ),
       Expanded(flex: 5, child: name),
       for (final time in times)
         Expanded(
@@ -167,7 +176,7 @@ class _TableHeader extends StatelessWidget {
       fontWeight: FontWeight.bold,
     );
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 14, 16, 4),
+      padding: const EdgeInsets.fromLTRB(20, 8, 20, 4),
       child: _Columns(
         name: const SizedBox.shrink(),
         times: [
@@ -181,6 +190,7 @@ class _TableHeader extends StatelessWidget {
 
 class _TimeRow extends StatelessWidget {
   const _TimeRow({
+    required this.icon,
     required this.label,
     required this.note,
     required this.adhan,
@@ -191,6 +201,7 @@ class _TimeRow extends StatelessWidget {
     required this.isPrayer,
   });
 
+  final IconData icon;
   final String label;
   final String? note;
   final String adhan;
@@ -214,9 +225,19 @@ class _TimeRow extends StatelessWidget {
     final small = TextStyle(fontSize: 12, color: color);
     return MergeSemantics(
       child: Container(
-        color: isNext ? scheme.secondaryContainer : null,
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        margin: const EdgeInsets.symmetric(horizontal: 8),
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+        decoration: BoxDecoration(
+          color: isNext ? scheme.secondaryContainer : null,
+          borderRadius: BorderRadius.circular(18),
+        ),
         child: _Columns(
+          icon: IconBadge(
+            icon,
+            size: 38,
+            filled: isNext,
+            color: isPrayer ? null : scheme.secondary,
+          ),
           name: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -224,7 +245,11 @@ class _TimeRow extends StatelessWidget {
                 fit: BoxFit.scaleDown,
                 child: Text(label, style: style),
               ),
-              if (isNext) Text(l10n.nextPrayer, style: small),
+              if (isNext)
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(l10n.nextPrayer, style: small),
+                ),
               if (note case final note?) Text(note, style: small),
             ],
           ),

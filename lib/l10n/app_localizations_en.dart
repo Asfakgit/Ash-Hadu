@@ -381,7 +381,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get modeAdhan => 'Adhan sound';
 
   @override
-  String get modeIqamah => 'Hayya \'alas-salah';
+  String get modeIqamah => 'Iqamah sound';
 
   @override
   String get modeTone => 'Short tone';
@@ -400,6 +400,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get iqamahVoice => 'Iqamah voice';
+
+  @override
+  String get wordsTakbir => 'Allahu akbar, Allahu akbar';
+
+  @override
+  String get wordsHayya => 'Hayya \'alas-salah, hayya \'alal-falah';
+
+  @override
+  String get wordsQadQamat => 'Qad qamatis-salah';
+
+  @override
+  String get morningDhikr => 'Morning dhikr';
+
+  @override
+  String get eveningDhikr => 'Evening dhikr';
+
+  @override
+  String get todayTimes => 'Today\'s times';
 
   @override
   String playSound(String name) {

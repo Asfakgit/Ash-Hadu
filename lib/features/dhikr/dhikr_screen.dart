@@ -3,7 +3,9 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/app_page.dart';
+import '../../core/app_widgets.dart';
 import '../../core/labels.dart';
+import '../../core/theme.dart';
 import '../../domain/dhikr.dart';
 import '../../l10n/app_localizations.dart';
 import 'dhikr_providers.dart';
@@ -18,19 +20,11 @@ class DhikrScreen extends ConsumerWidget {
     final counts = ref.watch(dhikrCountsProvider);
     return AppPage(
       title: l10n.tabDhikr,
-      body: ListView(
-        padding: const EdgeInsets.all(16),
+      body: PageList(
         children: [
-          _LinkCard(
-            icon: Icons.touch_app_outlined,
-            title: l10n.tasbih,
-            path: 'tasbih',
-          ),
+          const _TasbihCard(),
           if (items != null && items.isEmpty)
-            Padding(
-              padding: const EdgeInsets.all(16),
-              child: Text(l10n.dhikrSoon, textAlign: TextAlign.center),
-            ),
+            EmptyMessage(icon: Icons.menu_book_outlined, text: l10n.dhikrSoon),
           if (items != null && items.isNotEmpty) ...[
             _LinkCard(
               icon: Icons.star_outline,
@@ -42,6 +36,7 @@ class DhikrScreen extends ConsumerWidget {
                   case final inCategory when inCategory.isNotEmpty)
                 _LinkCard(
                   icon: category.icon,
+                  color: category.color(Theme.of(context).brightness),
                   title: category.label(l10n),
                   path: category.name,
                   done: inCategory
@@ -56,16 +51,52 @@ class DhikrScreen extends ConsumerWidget {
   }
 }
 
+/// The counter, apart from the lists below it.
+class _TasbihCard extends StatelessWidget {
+  const _TasbihCard();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return Card(
+      margin: const EdgeInsets.only(bottom: 20),
+      child: GreenPattern(
+        child: Material(
+          type: MaterialType.transparency,
+          child: ListTile(
+            contentPadding: const EdgeInsets.fromLTRB(20, 16, 16, 16),
+            textColor: AppColors.cream,
+            iconColor: AppColors.lightGold,
+            leading: const Icon(Icons.touch_app_outlined, size: 36),
+            title: Text(
+              l10n.tasbih,
+              style: const TextStyle(fontSize: 18, color: AppColors.cream),
+            ),
+            subtitle: Text(
+              l10n.tapToCount,
+              style: const TextStyle(color: AppColors.cream),
+            ),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => context.go('/dhikr/tasbih'),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 class _LinkCard extends StatelessWidget {
   const _LinkCard({
     required this.icon,
     required this.title,
     required this.path,
+    this.color,
     this.done = 0,
     this.total,
   });
 
   final IconData icon;
+  final Color? color;
   final String title;
   final String path;
   final int done;
@@ -78,11 +109,10 @@ class _LinkCard extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     return Card(
       margin: const EdgeInsets.only(bottom: 12),
-      clipBehavior: Clip.antiAlias,
-      child: ListTile(
-        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-        leading: Icon(icon, color: Theme.of(context).colorScheme.primary),
-        title: Text(title),
+      child: LinkTile(
+        icon: icon,
+        color: color,
+        title: title,
         subtitle: switch (total) {
           null => null,
           final total => Column(
@@ -90,7 +120,7 @@ class _LinkCard extends StatelessWidget {
             children: [
               Text(l10n.todayProgress(done, total)),
               const SizedBox(height: 6),
-              LinearProgressIndicator(value: done / total),
+              LinearProgressIndicator(value: done / total, color: color),
             ],
           ),
         },
@@ -98,6 +128,7 @@ class _LinkCard extends StatelessWidget {
           total != null && done == total
               ? Icons.check_circle
               : Icons.chevron_right,
+          color: total != null && done == total ? color : null,
         ),
         onTap: () => context.go('/dhikr/$path'),
       ),

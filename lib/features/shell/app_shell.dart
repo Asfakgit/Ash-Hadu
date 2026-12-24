@@ -3,6 +3,8 @@ import 'dart:math' as math;
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/app_page.dart';
+import '../../core/theme.dart';
 import '../../l10n/app_localizations.dart';
 
 class AppShell extends StatelessWidget {
@@ -20,6 +22,40 @@ class AppShell extends StatelessWidget {
       (Icons.event_outlined, Icons.event, l10n.tabFriday),
       (Icons.settings_outlined, Icons.settings, l10n.tabSettings),
     ];
+    void open(int index) => shell.goBranch(
+      index,
+      // Tapping the current tab returns to its first page.
+      initialLocation: index == shell.currentIndex,
+    );
+    if (MediaQuery.sizeOf(context).width >= _railFrom) {
+      return Scaffold(
+        body: Row(
+          children: [
+            NavigationRail(
+              extended: true,
+              minExtendedWidth: 224,
+              leading: const Padding(
+                padding: EdgeInsets.symmetric(vertical: 20),
+                child: _LogoTile(),
+              ),
+              selectedIndex: shell.currentIndex,
+              onDestinationSelected: open,
+              destinations: [
+                for (final (icon, selected, label) in tabs)
+                  NavigationRailDestination(
+                    icon: Icon(icon),
+                    selectedIcon: Icon(selected),
+                    label: Text(label),
+                    padding: const EdgeInsets.symmetric(vertical: 4),
+                  ),
+              ],
+            ),
+            const VerticalDivider(width: 1),
+            Expanded(child: shell),
+          ],
+        ),
+      );
+    }
     final labelSize = _labelSize(context, [for (final t in tabs) t.$3]);
     return Scaffold(
       body: shell,
@@ -34,11 +70,7 @@ class AppShell extends StatelessWidget {
             ),
           ),
           selectedIndex: shell.currentIndex,
-          onDestinationSelected: (index) => shell.goBranch(
-            index,
-            // Tapping the current tab returns to its first page.
-            initialLocation: index == shell.currentIndex,
-          ),
+          onDestinationSelected: open,
           destinations: [
             for (final (icon, selected, label) in tabs)
               NavigationDestination(
@@ -51,6 +83,9 @@ class AppShell extends StatelessWidget {
       ),
     );
   }
+
+  /// Wide windows, as on a computer, have the tabs at the side.
+  static const _railFrom = 960.0;
 
   static TextStyle _labelStyle(
     BuildContext context,
@@ -85,4 +120,19 @@ class AppShell extends StatelessWidget {
     }
     return widest <= available ? wanted : wanted * available / widest;
   }
+}
+
+/// On its own black, since gold is hard to see on a light page.
+class _LogoTile extends StatelessWidget {
+  const _LogoTile();
+
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsets.all(8),
+    decoration: BoxDecoration(
+      color: AppColors.logoBlack,
+      borderRadius: BorderRadius.circular(20),
+    ),
+    child: const AppLogo(size: 56),
+  );
 }

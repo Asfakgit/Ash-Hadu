@@ -1,6 +1,7 @@
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../domain/alert_sounds.dart';
 import '../domain/alerts.dart';
 import '../domain/dhikr.dart';
 import '../domain/friday.dart';
@@ -26,6 +27,23 @@ extension DayTimeLabel on DayTime {
     DayTime.asr => l10n.asr,
     DayTime.maghrib => l10n.maghrib,
     DayTime.isha => l10n.isha,
+  };
+
+  IconData get icon => switch (this) {
+    DayTime.fajr => Icons.wb_twilight,
+    DayTime.sunrise => Icons.wb_sunny_outlined,
+    DayTime.dhuhr => Icons.sunny,
+    DayTime.asr => Icons.brightness_6_outlined,
+    DayTime.maghrib => Icons.nights_stay_outlined,
+    DayTime.isha => Icons.dark_mode_outlined,
+  };
+}
+
+extension SoundWordsLabel on SoundWords {
+  String label(AppLocalizations l10n) => switch (this) {
+    SoundWords.takbir => l10n.wordsTakbir,
+    SoundWords.hayya => l10n.wordsHayya,
+    SoundWords.qadQamat => l10n.wordsQadQamat,
   };
 }
 
@@ -64,6 +82,17 @@ extension DhikrCategoryLabel on DhikrCategory {
     DhikrCategory.beforeSleep => Icons.bedtime_outlined,
     DhikrCategory.daily => Icons.menu_book_outlined,
   };
+
+  Color color(Brightness brightness) {
+    final (light, dark) = switch (this) {
+      DhikrCategory.morning => (0xFF9A6A00, 0xFFF0C766),
+      DhikrCategory.evening => (0xFFA84B26, 0xFFF0A583),
+      DhikrCategory.afterPrayer => (0xFF14523D, 0xFF8FCDB2),
+      DhikrCategory.beforeSleep => (0xFF46509A, 0xFFB3BCF5),
+      DhikrCategory.daily => (0xFF0F6470, 0xFF86CBD6),
+    };
+    return Color(brightness == Brightness.dark ? dark : light);
+  }
 }
 
 extension FridayTaskLabel on FridayTask {

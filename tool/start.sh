@@ -4,12 +4,14 @@
 # debug connection to the browser drops.
 cd "$(dirname "$0")/.." || exit 1
 PATH="$PATH:$HOME/development/flutter/bin"
-port="${PORT:-3000}"
+# Not 3000: Ash Maal keeps an offline copy of itself in the browser for that
+# address, which would open instead of this app.
+port="${PORT:-3456}"
 url="http://localhost:$port"
 
 if curl -s -o /dev/null "$url"; then
   echo "Port $port is already in use. If the app is already running, open $url"
-  echo "Otherwise use another port: PORT=3001 npm start"
+  echo "Otherwise use another port: PORT=3457 npm start"
   exit 1
 fi
 

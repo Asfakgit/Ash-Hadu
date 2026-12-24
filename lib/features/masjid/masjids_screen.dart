@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/app_page.dart';
+import '../../core/app_widgets.dart';
 import '../../domain/masjid.dart';
 import '../../l10n/app_localizations.dart';
 import 'masjid_editor.dart';
@@ -20,18 +21,13 @@ class MasjidsScreen extends ConsumerWidget {
     );
     return AppPage(
       title: l10n.masjids,
-      body: ListView(
-        padding: const EdgeInsets.all(16),
+      body: PageList(
         children: [
           if (masjids.items.isEmpty)
-            Padding(
-              padding: const EdgeInsets.all(24),
-              child: Text(l10n.addMasjidWhy, textAlign: TextAlign.center),
-            )
+            EmptyMessage(icon: Icons.mosque_outlined, text: l10n.addMasjidWhy)
           else
             Card(
               margin: const EdgeInsets.only(bottom: 16),
-              clipBehavior: Clip.antiAlias,
               child: RadioGroup<String>(
                 groupValue: masjids.selected?.id,
                 onChanged: (id) =>

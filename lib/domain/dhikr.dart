@@ -16,11 +16,17 @@ enum DhikrCategory {
 class Dhikr {
   const Dhikr({
     required this.text,
+    required this.titleMl,
+    required this.titleEn,
     required this.category,
     required this.repeat,
   });
 
   final SourcedText text;
+
+  /// A few words on when or why to say it, in each language of the app.
+  final String titleMl;
+  final String titleEn;
   final DhikrCategory category;
   final int repeat;
 
@@ -46,6 +52,8 @@ List<Dhikr> parseDhikr(List<dynamic> json, {required bool includeUnverified}) {
           case final text when text.verified || includeUnverified)
         Dhikr(
           text: text,
+          titleMl: entry['title_ml'] as String,
+          titleEn: entry['title_en'] as String,
           category: categories[entry['category']]!,
           repeat: entry['repeat'] as int,
         ),

@@ -17,6 +17,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 Map<String, Object?> entry([Map<String, Object?> changes = const {}]) => {
   'id': 'a',
   'category': 'morning',
+  'title_ml': 'തലക്കെട്ട്',
+  'title_en': 'Title',
   'arabic': 'نص',
   'transliteration_ml': 'ഉച്ചാരണം',
   'meaning_ml': 'അർത്ഥം',
@@ -37,6 +39,8 @@ void main() {
       const fields = {
         'id',
         'category',
+        'title_ml',
+        'title_en',
         'arabic',
         'transliteration_ml',
         'meaning_ml',
@@ -49,6 +53,8 @@ void main() {
       for (final item in asset.cast<Map<String, dynamic>>()) {
         expect(item.keys.toSet(), fields);
         expect(item['repeat'], greaterThan(0));
+        expect(item['title_ml'], isNotEmpty);
+        expect(item['title_en'], isNotEmpty);
       }
       final all = parseDhikr(asset, includeUnverified: true);
       expect(all, hasLength(asset.length));
@@ -144,6 +150,7 @@ void main() {
       expect(find.text('Today: 0/1'), findsOneWidget);
       await tester.tap(find.text('Morning'));
       await tester.pumpAndSettle();
+      expect(find.text('Title'), findsOneWidget);
       expect(find.text('Source: Book 12 (Grade)'), findsOneWidget);
       // Faster than the screen updates.
       for (var i = 0; i < 3; i++) {

@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/app_page.dart';
+import '../../core/app_widgets.dart';
 import '../../core/labels.dart';
 import '../../core/settings_widgets.dart';
 import '../../domain/prayer_calculator.dart';
@@ -18,8 +19,7 @@ class PrayerSettingsScreen extends ConsumerWidget {
     final notifier = ref.read(prayerSettingsProvider.notifier);
     return AppPage(
       title: l10n.prayerSettings,
-      body: ListView(
-        padding: const EdgeInsets.all(16),
+      body: PageList(
         children: [
           SettingsSection(
             title: l10n.asrMethod,
@@ -92,21 +92,22 @@ class _AdjustmentRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    return Row(
-      children: [
-        Expanded(child: Text(name)),
-        IconButton(
-          icon: const Icon(Icons.remove_circle_outline),
-          tooltip: l10n.decrease(name),
-          onPressed: minutes > -maxAdjustment ? () => onChange(-1) : null,
-        ),
-        Text(l10n.minutesValue(minutes > 0 ? '+$minutes' : '$minutes')),
-        IconButton(
-          icon: const Icon(Icons.add_circle_outline),
-          tooltip: l10n.increase(name),
-          onPressed: minutes < maxAdjustment ? () => onChange(1) : null,
-        ),
-      ],
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 4),
+      child: Row(
+        children: [
+          Expanded(child: Text(name)),
+          StepButtons(
+            value: Text(
+              l10n.minutesValue(minutes > 0 ? '+$minutes' : '$minutes'),
+            ),
+            lessTooltip: l10n.decrease(name),
+            moreTooltip: l10n.increase(name),
+            onLess: minutes > -maxAdjustment ? () => onChange(-1) : null,
+            onMore: minutes < maxAdjustment ? () => onChange(1) : null,
+          ),
+        ],
+      ),
     );
   }
 }

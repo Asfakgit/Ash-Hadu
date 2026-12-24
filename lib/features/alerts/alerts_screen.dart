@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/app_page.dart';
+import '../../core/app_widgets.dart';
 import '../../core/labels.dart';
 import '../../core/settings_widgets.dart';
 import '../../core/time_picker.dart';
@@ -39,8 +40,7 @@ class AlertsScreen extends ConsumerWidget {
     final prayers = DayTime.values.where((t) => t.isPrayer);
     return AppPage(
       title: l10n.alerts,
-      body: ListView(
-        padding: const EdgeInsets.all(16),
+      body: PageList(
         children: [
           if (service == null)
             Card(
@@ -75,18 +75,16 @@ class AlertsScreen extends ConsumerWidget {
                 Row(
                   children: [
                     Expanded(child: Text(l10n.reminderBefore)),
-                    IconButton(
-                      icon: const Icon(Icons.remove_circle_outline),
-                      tooltip: l10n.fewerMinutes(l10n.reminderBefore),
-                      onPressed: settings.reminderMinutes > 5
+                    StepButtons(
+                      value: Text(
+                        l10n.minutesValue('${settings.reminderMinutes}'),
+                      ),
+                      lessTooltip: l10n.fewerMinutes(l10n.reminderBefore),
+                      moreTooltip: l10n.moreMinutes(l10n.reminderBefore),
+                      onLess: settings.reminderMinutes > 5
                           ? () => notifier.changeReminder(-5)
                           : null,
-                    ),
-                    Text(l10n.minutesValue('${settings.reminderMinutes}')),
-                    IconButton(
-                      icon: const Icon(Icons.add_circle_outline),
-                      tooltip: l10n.moreMinutes(l10n.reminderBefore),
-                      onPressed: settings.reminderMinutes < maxReminderMinutes
+                      onMore: settings.reminderMinutes < maxReminderMinutes
                           ? () => notifier.changeReminder(5)
                           : null,
                     ),
@@ -123,7 +121,7 @@ class AlertsScreen extends ConsumerWidget {
               ListTile(
                 contentPadding: EdgeInsets.zero,
                 enabled: settings.friday != AlertMode.off,
-                leading: const Icon(Icons.schedule),
+                leading: const IconBadge(Icons.schedule, size: 40),
                 title: Text(formatMinuteOfDay(context, settings.fridayMinute)),
                 subtitle: Text(l10n.chooseTime),
                 onTap: () async {
@@ -171,7 +169,7 @@ class _ModeTile extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     return ListTile(
       contentPadding: EdgeInsets.zero,
-      leading: Icon(value.icon),
+      leading: IconBadge(value.icon, size: 40),
       title: Text(name),
       subtitle: Text(value.label(l10n)),
       trailing: const Icon(Icons.arrow_drop_down),
@@ -237,10 +235,10 @@ class VoicesCard extends ConsumerWidget {
       ref.watch(soundPlayerProvider) == null
       ? const SizedBox.shrink()
       : const Padding(
-          padding: EdgeInsets.only(top: 8),
+          padding: EdgeInsets.only(bottom: 14),
           child: Card(
             child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+              padding: EdgeInsets.symmetric(horizontal: 16, vertical: 6),
               child: Column(children: [_AdhanVoice(), _IqamahVoice()]),
             ),
           ),
@@ -266,9 +264,16 @@ class _SoundTile<T extends AlertSound> extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     final player = ref.watch(soundPlayerProvider);
     if (player == null) return const SizedBox.shrink();
-    return ListTile(
+    Widget play(AlertSound sound) => IconButton.filledTonal(
+      icon: const Icon(Icons.play_arrow_rounded),
+      tooltip: l10n.playSound('${sound.title}, ${sound.words.label(l10n)}'),
+      onPressed: () => player.play(sound),
+    );
+    final tile = ListTile(
       contentPadding: EdgeInsets.zero,
-      leading: const Icon(Icons.record_voice_over_outlined),
+      leading: isLargeText(context)
+          ? null
+          : const IconBadge(Icons.record_voice_over_outlined, size: 40),
       title: Text(name),
       subtitle: Text(value.title),
       trailing: const Icon(Icons.arrow_drop_down),
@@ -292,13 +297,10 @@ class _SoundTile<T extends AlertSound> extends ConsumerWidget {
                             child: RadioListTile(
                               value: sound,
                               title: Text(sound.title),
+                              subtitle: Text(sound.words.label(l10n)),
                             ),
                           ),
-                          IconButton(
-                            icon: const Icon(Icons.play_circle_outline),
-                            tooltip: l10n.playSound(sound.title),
-                            onPressed: () => player.play(sound),
-                          ),
+                          play(sound),
                           const SizedBox(width: 16),
                         ],
                       ),
@@ -311,6 +313,13 @@ class _SoundTile<T extends AlertSound> extends ConsumerWidget {
         await player.stop();
         if (chosen != null) onChanged(chosen);
       },
+    );
+    return Row(
+      children: [
+        Expanded(child: tile),
+        const SizedBox(width: 8),
+        play(value),
+      ],
     );
   }
 }
@@ -396,12 +405,11 @@ class AlertsOffCard extends ConsumerWidget {
       return const SizedBox.shrink();
     }
     return Card(
-      margin: const EdgeInsets.only(bottom: 12),
-      child: ListTile(
-        leading: const Icon(Icons.notifications_off_outlined),
-        title: Text(
-          allowed.notifications ? l10n.alertsMayBeLate : l10n.alertsAreOff,
-        ),
+      margin: const EdgeInsets.only(bottom: 14),
+      child: LinkTile(
+        icon: Icons.notifications_off_outlined,
+        color: Theme.of(context).colorScheme.error,
+        title: allowed.notifications ? l10n.alertsMayBeLate : l10n.alertsAreOff,
         subtitle: Text(l10n.tapToTurnOn),
         trailing: IconButton(
           icon: const Icon(Icons.close),

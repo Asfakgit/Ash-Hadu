@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/app_page.dart';
+import '../../core/app_widgets.dart';
 import '../../core/labels.dart';
 import '../../core/time_picker.dart';
 import '../../core/settings_widgets.dart';
@@ -129,8 +130,7 @@ class _MasjidEditorState extends ConsumerState<MasjidEditor> {
       },
       child: AppPage(
         title: widget.masjid == null ? l10n.addMasjid : l10n.editMasjid,
-        body: ListView(
-          padding: const EdgeInsets.all(16),
+        body: PageList(
           children: [
             TextField(
               controller: _name,
@@ -138,7 +138,6 @@ class _MasjidEditorState extends ConsumerState<MasjidEditor> {
               decoration: InputDecoration(
                 labelText: l10n.masjidName,
                 errorText: _nameMissing ? l10n.nameRequired : null,
-                border: const OutlineInputBorder(),
               ),
               onChanged: (_) {
                 if (_nameMissing) setState(() => _nameMissing = false);
@@ -262,25 +261,18 @@ class _RuleSection extends StatelessWidget {
         ),
         const SizedBox(height: 8),
         switch (rule) {
-          AfterAdhan(:final minutes) => Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              IconButton(
-                icon: const Icon(Icons.remove_circle_outline),
-                tooltip: l10n.fewerMinutes(name),
-                onPressed: minutes > 0
-                    ? () => onChanged(AfterAdhan(minutes - 1))
-                    : null,
-              ),
-              Flexible(child: Text(l10n.minutesAfter(minutes))),
-              IconButton(
-                icon: const Icon(Icons.add_circle_outline),
-                tooltip: l10n.moreMinutes(name),
-                onPressed: minutes < maxIqamahDelay
-                    ? () => onChanged(AfterAdhan(minutes + 1))
-                    : null,
-              ),
-            ],
+          AfterAdhan(:final minutes) => Center(
+            child: StepButtons(
+              value: Text(l10n.minutesAfter(minutes)),
+              lessTooltip: l10n.fewerMinutes(name),
+              moreTooltip: l10n.moreMinutes(name),
+              onLess: minutes > 0
+                  ? () => onChanged(AfterAdhan(minutes - 1))
+                  : null,
+              onMore: minutes < maxIqamahDelay
+                  ? () => onChanged(AfterAdhan(minutes + 1))
+                  : null,
+            ),
           ),
           FixedTime(:final minuteOfDay) => TextButton.icon(
             icon: const Icon(Icons.schedule),

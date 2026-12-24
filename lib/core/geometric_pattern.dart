@@ -55,3 +55,21 @@ class _StarPainter extends CustomPainter {
   @override
   bool shouldRepaint(_StarPainter old) => old.color != color;
 }
+
+/// A small eight-pointed star, marking a heading.
+class StarMark extends StatelessWidget {
+  const StarMark({super.key, this.size = 14});
+
+  final double size;
+
+  @override
+  Widget build(BuildContext context) => SizedBox.square(
+    dimension: size,
+    child: const DecoratedBox(
+      decoration: ShapeDecoration(
+        color: AppColors.gold,
+        shape: StarBorder(points: 8, innerRadiusRatio: 0.76),
+      ),
+    ),
+  );
+}

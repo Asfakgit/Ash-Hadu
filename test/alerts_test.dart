@@ -196,8 +196,8 @@ void main() {
       reminderMinutes: 15,
       friday: AlertMode.vibrate,
       fridayMinute: 400,
-      adhanSound: AdhanSound.klcc,
-      iqamahSound: IqamahSound.javed,
+      adhanSound: AdhanSound.klcc2,
+      iqamahSound: IqamahSound.ramadan,
     );
     final loaded = AlertSettings.fromJson(saved.toJson());
     expect(loaded.toJson(), saved.toJson());
@@ -215,7 +215,21 @@ void main() {
     expect(bad.friday, AlertMode.tone);
     expect(bad.fridayMinute, defaultFridayMinute);
     expect(bad.adhanSound, AdhanSound.azeez);
-    expect(bad.iqamahSound, IqamahSound.zacker);
+    expect(bad.iqamahSound, IqamahSound.zacker2);
+  });
+
+  test('no recording reuses the id of a retired one', () {
+    // Android would keep playing the old sound.
+    expect(
+      {
+        for (final s in <AlertSound>[
+          ...AdhanSound.values,
+          ...IqamahSound.values,
+        ])
+          s.id,
+      }.intersection(retiredSoundIds),
+      isEmpty,
+    );
   });
 
   test('every recording has its file', () {

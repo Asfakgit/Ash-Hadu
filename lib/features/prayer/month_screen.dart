@@ -48,25 +48,30 @@ class _MonthScreenState extends ConsumerState<MonthScreen> {
             onPressed: () => setState(() => _offset = 0),
           ),
       ],
-      body: Column(
-        children: [
-          _MonthHeader(
-            month: month,
-            place: place,
-            hijriAdjustment: settings.hijriAdjustment,
-            onMove: (by) => setState(() => _offset += by),
+      body: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 900),
+          child: Column(
+            children: [
+              _MonthHeader(
+                month: month,
+                place: place,
+                hijriAdjustment: settings.hijriAdjustment,
+                onMove: (by) => setState(() => _offset += by),
+              ),
+              Expanded(
+                child: _MonthTable(
+                  // A new month starts from its own scroll position.
+                  key: ValueKey(month),
+                  month: month,
+                  today: today,
+                  place: place,
+                  settings: settings,
+                ),
+              ),
+            ],
           ),
-          Expanded(
-            child: _MonthTable(
-              // A new month starts from its own scroll position.
-              key: ValueKey(month),
-              month: month,
-              today: today,
-              place: place,
-              settings: settings,
-            ),
-          ),
-        ],
+        ),
       ),
     );
   }
@@ -111,10 +116,10 @@ class _MonthHeader extends StatelessWidget {
     final theme = Theme.of(context);
     final hijri = _hijriMonths(l10n);
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 8),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
       child: Row(
         children: [
-          IconButton(
+          IconButton.filledTonal(
             icon: const Icon(Icons.chevron_left),
             tooltip: l10n.previousMonth,
             onPressed: () => onMove(-1),
@@ -139,7 +144,7 @@ class _MonthHeader extends StatelessWidget {
               ],
             ),
           ),
-          IconButton(
+          IconButton.filledTonal(
             icon: const Icon(Icons.chevron_right),
             tooltip: l10n.nextMonth,
             onPressed: () => onMove(1),

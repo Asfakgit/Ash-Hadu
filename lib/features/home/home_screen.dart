@@ -1,4 +1,4 @@
-import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -6,18 +6,20 @@ import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/app_page.dart';
-import '../../core/geometric_pattern.dart';
+import '../../core/app_widgets.dart';
 import '../../core/labels.dart';
-import '../../core/theme.dart';
+import '../../domain/dhikr.dart';
 import '../../domain/hijri_date.dart';
 import '../../domain/masjid.dart';
 import '../../domain/place.dart';
 import '../../domain/prayer_calculator.dart';
 import '../../l10n/app_localizations.dart';
 import '../alerts/alerts_screen.dart';
+import '../dhikr/dhikr_providers.dart';
 import '../masjid/masjid_providers.dart';
 import '../prayer/day_widgets.dart';
 import '../prayer/prayer_providers.dart';
+import 'sky_header.dart';
 
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
@@ -35,7 +37,7 @@ class HomeScreen extends ConsumerWidget {
             Expanded(child: ChoosePlace(tab: '/home')),
             Padding(
               padding: EdgeInsets.fromLTRB(16, 0, 16, 16),
-              child: VoicesCard(),
+              child: SizedBox(width: 640, child: VoicesCard()),
             ),
           ],
         ),
@@ -45,36 +47,90 @@ class HomeScreen extends ConsumerWidget {
     final now = ref.watch(minuteProvider);
     final today = place.clock(now);
     final day = calculatePrayerDay(today, place, settings);
-    return AppPage(
-      title: l10n.appName,
-      showLogo: true,
-      body: ListView(
-        padding: const EdgeInsets.all(16),
-        children: [
-          const AlertsOffCard(),
-          _Dates(
-            today: today,
-            hijri: hijriDate(today, adjustment: settings.hijriAdjustment),
-          ),
-          const SizedBox(height: 12),
-          _NextPrayerCard(place: place, next: nextPrayer(now, place, settings)),
-          if (day.isFriday) ...[
-            const SizedBox(height: 8),
-            _FridayCard(place: place, day: day),
-          ],
-          const VoicesCard(),
-          const SizedBox(height: 8),
-          TodayTable(place: place),
-          const SizedBox(height: 8),
-          const MasjidCard(tab: '/home'),
-        ],
+    final about = [
+      _DateCard(
+        today: today,
+        hijri: hijriDate(today, adjustment: settings.hijriAdjustment),
+      ),
+      if (day.isFriday) ...[
+        const SizedBox(height: 14),
+        _FridayCard(place: place, day: day),
+      ],
+    ];
+    final table = [
+      SectionHeading(l10n.todayTimes),
+      const SizedBox(height: 10),
+      TodayTable(place: place),
+    ];
+    final more = [
+      const VoicesCard(),
+      _Shortcuts(evening: !now.isBefore(day[DayTime.asr])),
+      const SizedBox(height: 14),
+      const MasjidCard(tab: '/home'),
+    ];
+    return Scaffold(
+      body: LayoutBuilder(
+        builder: (context, box) {
+          final wide = box.maxWidth >= 840;
+          final side = math.max(16.0, (box.maxWidth - (wide ? 1040 : 640)) / 2);
+          return ListView(
+            padding: EdgeInsets.zero,
+            children: [
+              SkyHeader(
+                place: place,
+                now: now,
+                day: day,
+                next: nextPrayer(now, place, settings),
+              ),
+              Padding(
+                padding: EdgeInsets.fromLTRB(side, 16, side, 24),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    const AlertsOffCard(),
+                    if (wide)
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: table,
+                            ),
+                          ),
+                          const SizedBox(width: 20),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                ...about,
+                                const SizedBox(height: 14),
+                                ...more,
+                              ],
+                            ),
+                          ),
+                        ],
+                      )
+                    else ...[
+                      ...about,
+                      const SizedBox(height: 18),
+                      ...table,
+                      const SizedBox(height: 14),
+                      ...more,
+                    ],
+                  ],
+                ),
+              ),
+            ],
+          );
+        },
       ),
     );
   }
 }
 
-class _Dates extends StatelessWidget {
-  const _Dates({required this.today, required this.hijri});
+class _DateCard extends StatelessWidget {
+  const _DateCard({required this.today, required this.hijri});
 
   final DateTime today;
   final HijriDate? hijri;
@@ -83,118 +139,126 @@ class _Dates extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
-    return Column(
-      children: [
-        if (hijri case final hijri?)
-          Text(
-            hijri.label(l10n),
-            textAlign: TextAlign.center,
-            style: theme.textTheme.titleLarge?.copyWith(
-              color: theme.colorScheme.primary,
-              fontWeight: FontWeight.bold,
-            ),
-          ),
-        Text(
-          DateFormat.yMMMMEEEEd(l10n.localeName).format(today),
-          textAlign: TextAlign.center,
-        ),
-      ],
-    );
-  }
-}
-
-class _NextPrayerCard extends StatelessWidget {
-  const _NextPrayerCard({required this.place, required this.next});
-
-  final Place place;
-  final ({DayTime prayer, DateTime at}) next;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    final text = Theme.of(context).textTheme;
-    final friday = place.clock(next.at).weekday == DateTime.friday;
     return Card(
-      color: AppColors.green,
-      clipBehavior: Clip.antiAlias,
-      child: GeometricPattern(
-        child: DefaultTextStyle.merge(
-          style: const TextStyle(color: AppColors.cream),
-          textAlign: TextAlign.center,
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Text(place.label(l10n)),
-                const SizedBox(height: 8),
-                Text(
-                  next.prayer.labelOn(l10n, friday: friday),
-                  style: text.headlineMedium?.copyWith(
-                    color: AppColors.cream,
-                    fontWeight: FontWeight.bold,
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Row(
+          children: [
+            const IconBadge(Icons.calendar_today_outlined),
+            const SizedBox(width: 16),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  if (hijri case final hijri?)
+                    Text(
+                      hijri.label(l10n),
+                      style: theme.textTheme.titleLarge?.copyWith(
+                        color: theme.colorScheme.primary,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  Text(
+                    DateFormat.yMMMMEEEEd(l10n.localeName).format(today),
+                    style: TextStyle(color: theme.colorScheme.onSurfaceVariant),
                   ),
-                ),
-                Text(
-                  place.formatTime(context, next.at),
-                  style: text.titleLarge?.copyWith(color: AppColors.cream),
-                ),
-                const SizedBox(height: 12),
-                Text(l10n.timeLeft),
-                FittedBox(
-                  fit: BoxFit.scaleDown,
-                  child: _Countdown(until: next.at),
-                ),
-              ],
+                ],
+              ),
             ),
-          ),
+          ],
         ),
       ),
     );
   }
 }
 
-/// Hours, minutes and seconds until [until], updated every second while its
-/// tab is visible.
-class _Countdown extends ConsumerStatefulWidget {
-  const _Countdown({required this.until});
+/// Side by side, or as a list when large text would not fit.
+class _Shortcuts extends ConsumerWidget {
+  const _Shortcuts({required this.evening});
 
-  final DateTime until;
-
-  @override
-  ConsumerState<_Countdown> createState() => _CountdownState();
-}
-
-class _CountdownState extends ConsumerState<_Countdown> {
-  Timer? _timer;
+  /// From Asr on, the evening dhikr is offered instead of the morning's.
+  final bool evening;
 
   @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    _timer?.cancel();
-    _timer = TickerMode.valuesOf(context).enabled
-        ? Timer.periodic(const Duration(seconds: 1), (_) => setState(() {}))
-        : null;
-  }
-
-  @override
-  void dispose() {
-    _timer?.cancel();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final left = widget.until.difference(ref.watch(clockProvider)());
-    // Round up, so that it reaches zero exactly at the prayer time.
-    final seconds = left.isNegative ? 0 : (left.inMilliseconds / 1000).ceil();
-    String two(int n) => n.toString().padLeft(2, '0');
-    return Text(
-      '${two(seconds ~/ 3600)}:${two(seconds ~/ 60 % 60)}:${two(seconds % 60)}',
-      style: Theme.of(context).textTheme.displaySmall?.copyWith(
-        color: AppColors.gold,
-        fontWeight: FontWeight.bold,
-        fontFeatures: const [FontFeature.tabularFigures()],
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final brightness = Theme.of(context).brightness;
+    final dhikr = evening ? DhikrCategory.evening : DhikrCategory.morning;
+    final daily = DhikrCategory.daily.color(brightness);
+    final hasDhikr =
+        ref.watch(dhikrProvider).value?.any((d) => d.category == dhikr) ??
+        false;
+    final links = [
+      if (hasDhikr)
+        (
+          dhikr.icon,
+          dhikr.color(brightness),
+          evening ? l10n.eveningDhikr : l10n.morningDhikr,
+          '/dhikr/${dhikr.name}',
+        ),
+      (Icons.fingerprint, null, l10n.tasbih, '/dhikr/tasbih'),
+      (
+        Icons.calendar_month_outlined,
+        daily,
+        l10n.monthlyTimetable,
+        '/prayer/month',
+      ),
+    ];
+    if (MediaQuery.textScalerOf(context).scale(16) > 19) {
+      return Card(
+        child: Column(
+          children: [
+            for (final (icon, color, title, path) in links)
+              LinkTile(
+                icon: icon,
+                color: color,
+                title: title,
+                onTap: () => context.go(path),
+              ),
+          ],
+        ),
+      );
+    }
+    return IntrinsicHeight(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: 10,
+        children: [
+          for (final (icon, color, title, path) in links)
+            Expanded(
+              child: Card(
+                child: InkWell(
+                  onTap: () => context.go(path),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 5,
+                      vertical: 16,
+                    ),
+                    child: Column(
+                      children: [
+                        IconBadge(icon, color: color),
+                        const SizedBox(height: 10),
+                        // One word to a line; a long one shrinks instead of
+                        // breaking.
+                        FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Text(
+                            title.replaceFirst(' ', '\n'),
+                            semanticsLabel: title,
+                            textAlign: TextAlign.center,
+                            style: const TextStyle(
+                              fontSize: 13,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ),
+        ],
       ),
     );
   }
@@ -223,16 +287,10 @@ class _FridayCard extends ConsumerWidget {
     final scheme = Theme.of(context).colorScheme;
     return Card(
       color: scheme.secondaryContainer,
-      child: ListTile(
-        textColor: scheme.onSecondaryContainer,
-        iconColor: scheme.onSecondaryContainer,
-        leading: const Icon(Icons.event),
-        title: Text(
-          l10n.todayIsFriday,
-          style: const TextStyle(fontWeight: FontWeight.bold),
-        ),
+      child: LinkTile(
+        icon: Icons.event,
+        title: l10n.todayIsFriday,
         subtitle: Text(times.isEmpty ? l10n.openFriday : times.join('\n')),
-        trailing: const Icon(Icons.chevron_right),
         onTap: () => context.go('/friday'),
       ),
     );

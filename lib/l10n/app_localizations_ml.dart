@@ -381,7 +381,7 @@ class AppLocalizationsMl extends AppLocalizations {
   String get modeAdhan => 'ബാങ്ക് ശബ്ദം';
 
   @override
-  String get modeIqamah => 'ഹയ്യ അലസ്സ്വലാഹ്';
+  String get modeIqamah => 'ഇഖാമത്ത് ശബ്ദം';
 
   @override
   String get modeTone => 'ചെറിയ ശബ്ദം';
@@ -400,6 +400,24 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get iqamahVoice => 'ഇഖാമത്തിന്റെ ശബ്ദം';
+
+  @override
+  String get wordsTakbir => 'അല്ലാഹു അക്ബർ, അല്ലാഹു അക്ബർ';
+
+  @override
+  String get wordsHayya => 'ഹയ്യ അലസ്സ്വലാഹ്, ഹയ്യ അലൽ ഫലാഹ്';
+
+  @override
+  String get wordsQadQamat => 'ഖദ് ഖാമതിസ്സ്വലാഹ്';
+
+  @override
+  String get morningDhikr => 'രാവിലത്തെ ദിക്ർ';
+
+  @override
+  String get eveningDhikr => 'വൈകുന്നേരത്തെ ദിക്ർ';
+
+  @override
+  String get todayTimes => 'ഇന്നത്തെ സമയങ്ങൾ';
 
   @override
   String playSound(String name) {

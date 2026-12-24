@@ -22,7 +22,7 @@ class AlertSettings {
     this.friday = AlertMode.tone,
     this.fridayMinute = defaultFridayMinute,
     this.adhanSound = AdhanSound.azeez,
-    this.iqamahSound = IqamahSound.zacker,
+    this.iqamahSound = IqamahSound.zacker2,
   });
 
   /// Only the prayers the user has changed; see [adhanMode].
@@ -102,7 +102,7 @@ class AlertSettings {
           AdhanSound.values.asNameMap()[json['adhanSound']] ?? AdhanSound.azeez,
       iqamahSound:
           IqamahSound.values.asNameMap()[json['iqamahSound']] ??
-          IqamahSound.zacker,
+          IqamahSound.zacker2,
     );
   }
 }

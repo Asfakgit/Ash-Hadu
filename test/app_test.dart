@@ -116,6 +116,11 @@ void main() {
     await pumpApp(tester, {'textScale': maxTextScale}, 320);
     await tester.tap(find.byIcon(Icons.settings_outlined));
     await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(
+      find.byType(SegmentedButton<ThemeMode>),
+      200,
+    );
+    await tester.pumpAndSettle();
     final button = tester.getRect(find.byType(SegmentedButton<ThemeMode>));
     for (final label in ['ഫോൺ', 'ലൈറ്റ്', 'ഡാർക്ക്']) {
       final text = tester.widget<Text>(find.text(label));

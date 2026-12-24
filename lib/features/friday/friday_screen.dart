@@ -4,7 +4,7 @@ import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/app_page.dart';
-import '../../core/arabic_text.dart';
+import '../../core/app_widgets.dart';
 import '../../core/labels.dart';
 import '../../core/settings_widgets.dart';
 import '../../core/unverified_banner.dart';
@@ -28,18 +28,31 @@ class FridayScreen extends ConsumerWidget {
     final alerts = ref.watch(alertSettingsProvider);
     return AppPage(
       title: l10n.tabFriday,
-      body: ListView(
-        padding: const EdgeInsets.all(16),
+      body: PageList(
         children: [
           SettingsSection(
             title: l10n.fridayChecklist,
             children: [
               Text(DateFormat.yMMMMEEEEd(l10n.localeName).format(friday)),
-              const SizedBox(height: 8),
-              LinearProgressIndicator(
-                value: done.length / FridayTask.values.length,
+              const SizedBox(height: 12),
+              Row(
+                spacing: 12,
+                children: [
+                  Expanded(
+                    child: LinearProgressIndicator(
+                      value: done.length / FridayTask.values.length,
+                    ),
+                  ),
+                  Text(
+                    '${done.length}/${FridayTask.values.length}',
+                    style: TextStyle(
+                      fontWeight: FontWeight.bold,
+                      color: Theme.of(context).colorScheme.primary,
+                    ),
+                  ),
+                ],
               ),
-              const SizedBox(height: 8),
+              const SizedBox(height: 6),
               for (final task in FridayTask.values)
                 CheckboxListTile(
                   contentPadding: EdgeInsets.zero,
@@ -53,23 +66,21 @@ class FridayScreen extends ConsumerWidget {
           ),
           Card(
             margin: const EdgeInsets.only(bottom: 16),
-            clipBehavior: Clip.antiAlias,
-            child: ListTile(
-              leading: Icon(alerts.friday.icon),
-              title: Text(l10n.fridayReminder),
+            child: LinkTile(
+              icon: alerts.friday.icon,
+              title: l10n.fridayReminder,
               subtitle: Text(
                 alerts.friday == AlertMode.off
                     ? alerts.friday.label(l10n)
                     : formatMinuteOfDay(context, alerts.fridayMinute),
               ),
-              trailing: const Icon(Icons.chevron_right),
               onTap: () => context.go('/friday/alerts'),
             ),
           ),
           if (hadiths != null && hadiths.isEmpty)
-            Padding(
-              padding: const EdgeInsets.all(16),
-              child: Text(l10n.hadithsSoon, textAlign: TextAlign.center),
+            EmptyMessage(
+              icon: Icons.menu_book_outlined,
+              text: l10n.hadithsSoon,
             ),
           for (final hadith in hadiths ?? const <SourcedText>[])
             _HadithCard(key: ValueKey(hadith.id), hadith: hadith),
@@ -91,12 +102,12 @@ class _HadithCard extends StatelessWidget {
     return Card(
       margin: const EdgeInsets.only(bottom: 16),
       child: Padding(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(18),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             if (!hadith.verified) const UnverifiedBanner(),
-            ArabicText(hadith.arabic),
+            ArabicPanel(hadith.arabic),
             const SizedBox(height: 12),
             if (hadith.transliteration.isNotEmpty) ...[
               Text(
