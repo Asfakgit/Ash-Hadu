@@ -213,7 +213,9 @@ class IosAlertService implements AlertService {
   }
 }
 
+/// Null in a browser, which cannot show alerts while the page is closed.
 AlertService? createAlertService() => switch (defaultTargetPlatform) {
+  _ when kIsWeb => null,
   TargetPlatform.android => AndroidAlertService(),
   TargetPlatform.iOS => IosAlertService(),
   _ => null,

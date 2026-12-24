@@ -168,5 +168,6 @@
   "hadithsSoon": "Verified hadiths will be added soon.",
   "shareImage": "Share as image",
   "share": "Share",
-  "shareFailed": "Could not share."
+  "shareFailed": "Could not share.",
+  "alertsOnlyOnPhone": "Alerts work only in the phone app, not on this website."
 }

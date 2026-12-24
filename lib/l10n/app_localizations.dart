@@ -1108,6 +1108,12 @@ abstract class AppLocalizations {
   /// In ml, this message translates to:
   /// **'പങ്കിടാൻ കഴിഞ്ഞില്ല.'**
   String get shareFailed;
+
+  /// No description provided for @alertsOnlyOnPhone.
+  ///
+  /// In ml, this message translates to:
+  /// **'അറിയിപ്പുകൾ ഫോണിലെ ആപ്പിൽ മാത്രമേ ലഭിക്കൂ, വെബ്സൈറ്റിൽ ലഭിക്കില്ല.'**
+  String get alertsOnlyOnPhone;
 }
 
 class _AppLocalizationsDelegate

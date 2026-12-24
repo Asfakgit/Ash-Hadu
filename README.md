@@ -11,6 +11,10 @@ flutter pub get
 flutter run
 ```
 
+## Website
+
+Vercel builds the web version from `vercel.json` on every push to `main`: https://ash-hadu-tau.vercel.app. It has everything except alerts, which need the phone app. When you update Flutter, change its version in `vercel.json` too.
+
 ## Publish
 
 See [docs/PLAY_STORE.md](docs/PLAY_STORE.md). `python3 tool/make_icons.py` redraws the app icon and store graphics.

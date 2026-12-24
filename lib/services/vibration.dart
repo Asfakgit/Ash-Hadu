@@ -12,7 +12,7 @@ const _channel = MethodChannel('ashhadu/vibration');
 /// Uses Android's vibrator directly, because Flutter's haptic feedback is
 /// silent when the phone's "touch feedback" setting is off.
 Future<void> vibratePhone({bool long = false}) =>
-    defaultTargetPlatform == TargetPlatform.android
+    !kIsWeb && defaultTargetPlatform == TargetPlatform.android
     ? _channel.invokeMethod<void>('vibrate', long ? 300 : 30)
     : long
     ? HapticFeedback.vibrate()

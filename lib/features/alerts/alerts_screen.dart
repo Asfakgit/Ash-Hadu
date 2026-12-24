@@ -37,6 +37,14 @@ class AlertsScreen extends ConsumerWidget {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
+          if (service == null)
+            Card(
+              margin: const EdgeInsets.only(bottom: 16),
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Text(l10n.alertsOnlyOnPhone),
+              ),
+            ),
           const _PermissionCards(),
           SettingsSection(
             title: l10n.adhanAlerts,

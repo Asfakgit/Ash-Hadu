@@ -17,7 +17,8 @@ class LocationService {
   /// Satellites alone can need a while when the phone is offline.
   static const _timeLimit = Duration(seconds: 45);
 
-  static bool get _android => defaultTargetPlatform == TargetPlatform.android;
+  static bool get _android =>
+      !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
 
   Future<({double latitude, double longitude})> locate() async {
     if (!await Geolocator.isLocationServiceEnabled()) {
@@ -51,6 +52,8 @@ class LocationService {
               ),
       );
     } on Exception {
+      // Browsers do not offer the last known position.
+      if (kIsWeb) throw const LocationException(LocationProblem.notFound);
       // Indoors or offline: a recent fix is accurate enough for prayer times.
       position = await Geolocator.getLastKnownPosition(
         forceAndroidLocationManager: _android,
@@ -62,8 +65,10 @@ class LocationService {
     return (latitude: position.latitude, longitude: position.longitude);
   }
 
-  Future<void> openSettings(LocationProblem problem) =>
-      problem == LocationProblem.serviceOff
-      ? Geolocator.openLocationSettings()
-      : Geolocator.openAppSettings();
+  Future<void> openSettings(LocationProblem problem) async {
+    if (kIsWeb) return; // a page cannot open the browser's settings
+    await (problem == LocationProblem.serviceOff
+        ? Geolocator.openLocationSettings()
+        : Geolocator.openAppSettings());
+  }
 }

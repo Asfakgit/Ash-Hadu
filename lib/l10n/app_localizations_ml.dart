@@ -563,4 +563,8 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get shareFailed => 'പങ്കിടാൻ കഴിഞ്ഞില്ല.';
+
+  @override
+  String get alertsOnlyOnPhone =>
+      'അറിയിപ്പുകൾ ഫോണിലെ ആപ്പിൽ മാത്രമേ ലഭിക്കൂ, വെബ്സൈറ്റിൽ ലഭിക്കില്ല.';
 }

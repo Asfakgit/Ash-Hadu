@@ -563,4 +563,8 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get shareFailed => 'Could not share.';
+
+  @override
+  String get alertsOnlyOnPhone =>
+      'Alerts work only in the phone app, not on this website.';
 }

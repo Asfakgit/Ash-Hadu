@@ -3,7 +3,7 @@
     python3 tool/make_icons.py
 
 Needs Pillow. Change the shape or colours here and run it again to update every
-size for Android, iOS and the Play Store.
+size for Android, iOS, the website and the Play Store.
 """
 
 import json
@@ -130,6 +130,17 @@ def store():
     banner.resize((1024, 500), Image.LANCZOS).save("store/feature-1024x500.png")
 
 
+def web():
+    square(32).save("web/favicon.png")
+    for size in (192, 512):
+        square(size).save(f"web/icons/Icon-{size}.png")
+        # Browsers may cut a maskable icon to a circle, so it is drawn smaller.
+        big = Image.new("RGB", (size * SCALE,) * 2, GREEN)
+        draw_emblem(big, big.width / 2, big.height / 2, big.width / 96)
+        big.resize((size, size), Image.LANCZOS).save(f"web/icons/Icon-maskable-{size}.png")
+
+
 android()
 ios()
 store()
+web()
