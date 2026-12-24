@@ -4,6 +4,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/app_page.dart';
 import '../../core/geometric_pattern.dart';
 import '../../core/theme.dart';
 import '../../core/unverified_banner.dart';
@@ -139,6 +140,7 @@ class ShareCard extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(height: 20),
+                    const Center(child: AppLogo(size: 44)),
                     Text(l10n.appName, style: const TextStyle(fontSize: 13)),
                   ],
                 ),

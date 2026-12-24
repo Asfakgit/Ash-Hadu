@@ -6,7 +6,7 @@ Ready to paste into Play Console. Remove any line about a feature whose text is 
 
 **App name** (30 characters at most)
 
-    Ashhadu: നമസ്കാര സമയം
+    Ash Hadu: നമസ്കാര സമയം
 
 **Short description** (80 at most)
 
@@ -33,7 +33,7 @@ Ready to paste into Play Console. Remove any line about a feature whose text is 
 
 **App name**
 
-    Ashhadu: Prayer Times Kerala
+    Ash Hadu: Prayer Times Kerala
 
 **Short description**
 

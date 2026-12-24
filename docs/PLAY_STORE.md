@@ -1,4 +1,4 @@
-# Publishing Ashhadu on Google Play
+# Publishing Ash Hadu on Google Play
 
 Google's rules below were checked in December 2026. They change, so follow Play Console where it differs.
 

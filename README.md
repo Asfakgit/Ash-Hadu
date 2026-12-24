@@ -1,6 +1,6 @@
-# Ash-Hadu
+# Ash Hadu
 
-Ashhadu is an offline prayer times app for Malayalam-speaking Muslims, built with Flutter. No login, no ads, no tracking.
+Ash Hadu is an offline prayer times app for Malayalam-speaking Muslims, built with Flutter. No login, no ads, no tracking.
 
 **In progress.** Working so far: home screen with countdown and Hijri date, prayer times for 139 Kerala towns or GPS, monthly timetable, iqamah and Jumu'ah times for several masjids, adhan alerts and iqamah reminders, dhikr counters and tasbih, Friday checklist, reminder and shareable hadith cards, Malayalam and English, light and dark mode. Still needed: verified religious texts, an adhan recording and testing on real phones.
 
@@ -17,7 +17,7 @@ Vercel builds the web version from `vercel.json` on every push to `main`. It has
 
 ## Publish
 
-See [docs/PLAY_STORE.md](docs/PLAY_STORE.md). `python3 tool/make_icons.py` redraws the app icon and store graphics.
+See [docs/PLAY_STORE.md](docs/PLAY_STORE.md). `python3 tool/make_icons.py` makes every icon and store graphic from `tool/logo.png`.
 
 ## Religious content
 

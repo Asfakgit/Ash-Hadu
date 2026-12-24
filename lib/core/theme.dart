@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 abstract final class AppColors {
   static const green = Color(0xFF14523D);
+  static const logoBlack = Color(0xFF050506);
   static const cream = Color(0xFFFAF5E9);
   static const gold = Color(0xFFC6A45C);
   static const night = Color(0xFF0D1713);

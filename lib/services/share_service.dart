@@ -12,7 +12,7 @@ final shareImageProvider =
           (png, origin) => SharePlus.instance.share(
             ShareParams(
               files: [XFile.fromData(png, mimeType: 'image/png')],
-              fileNameOverrides: const ['ashhadu-friday.png'],
+              fileNameOverrides: const ['ash-hadu-friday.png'],
               sharePositionOrigin: origin,
             ),
           ),

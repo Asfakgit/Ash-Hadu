@@ -29,6 +29,7 @@ class HomeScreen extends ConsumerWidget {
     if (place == null) {
       return AppPage(
         title: l10n.appName,
+        showLogo: true,
         body: const ChoosePlace(tab: '/home'),
       );
     }
@@ -38,6 +39,7 @@ class HomeScreen extends ConsumerWidget {
     final day = calculatePrayerDay(today, place, settings);
     return AppPage(
       title: l10n.appName,
+      showLogo: true,
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [

@@ -98,7 +98,7 @@ abstract class AppLocalizations {
   /// No description provided for @appName.
   ///
   /// In ml, this message translates to:
-  /// **'Ashhadu'**
+  /// **'Ash Hadu'**
   String get appName;
 
   /// No description provided for @tabHome.

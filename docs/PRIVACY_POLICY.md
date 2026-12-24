@@ -1,10 +1,10 @@
-# Ashhadu – Privacy Policy
+# Ash Hadu – Privacy Policy
 
 *Last updated: [DATE]*
 
-Ashhadu is made by [YOUR NAME OR ORGANISATION]. Contact: [CONTACT EMAIL]
+Ash Hadu is made by [YOUR NAME OR ORGANISATION]. Contact: [CONTACT EMAIL]
 
-**Ashhadu does not collect, send or share any personal data.** It has no accounts, no ads and no tracking, and the phone app does not use the internet.
+**Ash Hadu does not collect, send or share any personal data.** It has no accounts, no ads and no tracking, and the phone app does not use the internet.
 
 - **Location:** used only if you tap "Find my location", to calculate prayer times. It is rounded to about 1 km and stored only on your phone. You can choose a town instead.
 - **Your settings, masjids, favourites and counters:** stored only on your phone.
@@ -19,13 +19,13 @@ If this policy changes, the new version will be published here with a new date.
 
 ---
 
-# Ashhadu – സ്വകാര്യതാ നയം
+# Ash Hadu – സ്വകാര്യതാ നയം
 
 *അവസാനം പുതുക്കിയത്: [DATE]*
 
-Ashhadu നിർമ്മിച്ചത് [YOUR NAME OR ORGANISATION]. ബന്ധപ്പെടാൻ: [CONTACT EMAIL]
+Ash Hadu നിർമ്മിച്ചത് [YOUR NAME OR ORGANISATION]. ബന്ധപ്പെടാൻ: [CONTACT EMAIL]
 
-**Ashhadu വ്യക്തിഗത വിവരങ്ങളൊന്നും ശേഖരിക്കുകയോ അയയ്ക്കുകയോ പങ്കിടുകയോ ചെയ്യുന്നില്ല.** അക്കൗണ്ടോ പരസ്യമോ ട്രാക്കിങ്ങോ ഇല്ല. ഫോണിലെ ആപ്പ് ഇന്റർനെറ്റ് ഉപയോഗിക്കുന്നില്ല.
+**Ash Hadu വ്യക്തിഗത വിവരങ്ങളൊന്നും ശേഖരിക്കുകയോ അയയ്ക്കുകയോ പങ്കിടുകയോ ചെയ്യുന്നില്ല.** അക്കൗണ്ടോ പരസ്യമോ ട്രാക്കിങ്ങോ ഇല്ല. ഫോണിലെ ആപ്പ് ഇന്റർനെറ്റ് ഉപയോഗിക്കുന്നില്ല.
 
 - **ലൊക്കേഷൻ:** "എന്റെ സ്ഥലം കണ്ടെത്തുക" തൊട്ടാൽ മാത്രം, നമസ്കാര സമയം കണക്കാക്കാൻ ഉപയോഗിക്കുന്നു. ഏകദേശം 1 കി.മീ. കൃത്യതയിലാക്കി ഫോണിൽ മാത്രം സൂക്ഷിക്കുന്നു. പകരം പട്ടണം തിരഞ്ഞെടുക്കാം.
 - **ക്രമീകരണം, മസ്ജിദുകൾ, ഇഷ്ടപ്പെട്ടവ, കൗണ്ടറുകൾ:** ഫോണിൽ മാത്രം സൂക്ഷിക്കുന്നു.

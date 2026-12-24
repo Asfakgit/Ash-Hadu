@@ -1,9 +1,9 @@
 {
-    "name": "Ashhadu",
-    "short_name": "Ashhadu",
+    "name": "Ash Hadu",
+    "short_name": "Ash Hadu",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#14523D",
+    "background_color": "#050506",
     "theme_color": "#14523D",
     "description": "Prayer times, iqamah, tasbih and Friday checklist for Malayalam-speaking Muslims.",
     "orientation": "portrait-primary",

@@ -7,6 +7,7 @@ import '../../core/app_settings.dart';
 import '../../core/arabic_text.dart';
 import '../../core/labels.dart';
 import '../../core/settings_widgets.dart';
+import '../../core/theme.dart';
 import '../../domain/hijri_date.dart';
 import '../../l10n/app_localizations.dart';
 import '../masjid/masjid_providers.dart';
@@ -175,6 +176,10 @@ class SettingsScreen extends ConsumerWidget {
               onTap: () => showLicensePage(
                 context: context,
                 applicationName: l10n.appName,
+                applicationIcon: const Padding(
+                  padding: EdgeInsets.all(12),
+                  child: _LogoTile(),
+                ),
               ),
             ),
           ),
@@ -205,5 +210,19 @@ class _ScaleSlider extends StatelessWidget {
     label: '${(value * 100).round()}%',
     semanticFormatterCallback: (v) => '$label ${(v * 100).round()}%',
     onChanged: onChanged,
+  );
+}
+
+/// The logo on its own black, since gold is hard to see on a light page.
+class _LogoTile extends StatelessWidget {
+  const _LogoTile();
+
+  @override
+  Widget build(BuildContext context) => DecoratedBox(
+    decoration: BoxDecoration(
+      color: AppColors.logoBlack,
+      borderRadius: BorderRadius.circular(16),
+    ),
+    child: const Padding(padding: EdgeInsets.all(8), child: AppLogo(size: 64)),
   );
 }
