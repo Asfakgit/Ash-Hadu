@@ -1,0 +1,7 @@
+{
+  "name": "ash-hadu",
+  "private": true,
+  "scripts": {
+    "start": "PATH=\"$PATH:$HOME/development/flutter/bin\" flutter run -d chrome --web-port 3000"
+  }
+}

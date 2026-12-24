@@ -11,6 +11,8 @@ flutter pub get
 flutter run
 ```
 
+`npm start` opens it in Chrome. It needs Flutter on your `PATH` or in `~/development/flutter`.
+
 ## Website
 
 Vercel builds the web version from `vercel.json` on every push to `main`. It has everything except alerts, which need the phone app. When you update Flutter, change its version in `vercel.json` too.
