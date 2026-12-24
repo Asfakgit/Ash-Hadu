@@ -6,12 +6,17 @@ import '../../core/app_page.dart';
 import '../../core/labels.dart';
 import '../../core/settings_widgets.dart';
 import '../../core/time_picker.dart';
+import '../../domain/alert_sounds.dart';
 import '../../domain/alerts.dart';
 import '../../domain/prayer_calculator.dart';
 import '../../l10n/app_localizations.dart';
 import '../../services/alert_service.dart';
+import '../../services/sound_player.dart';
 import '../masjid/masjid_providers.dart';
 import 'alert_providers.dart';
+
+const _adhanModes = [AlertMode.adhan, ..._reminderModes];
+const _iqamahModes = [AlertMode.iqamah, ..._reminderModes];
 
 /// The adhan would be the wrong sound for a reminder.
 const _reminderModes = [
@@ -52,12 +57,11 @@ class AlertsScreen extends ConsumerWidget {
               for (final prayer in prayers)
                 _ModeTile(
                   name: prayer.label(l10n),
-                  modes: AlertMode.values,
+                  modes: _adhanModes,
                   value: settings.adhanMode(prayer),
                   onChanged: (mode) => notifier.setAdhan(prayer, mode),
                 ),
-              const SizedBox(height: 8),
-              Text(l10n.adhanSoundNote),
+              const _AdhanVoice(),
               TextButton(
                 onPressed: service?.openNotificationSettings,
                 child: Text(l10n.changeSounds),
@@ -66,46 +70,46 @@ class AlertsScreen extends ConsumerWidget {
           ),
           SettingsSection(
             title: l10n.iqamahReminders,
-            children: hasMasjid
-                ? [
-                    Row(
-                      children: [
-                        Expanded(child: Text(l10n.reminderBefore)),
-                        IconButton(
-                          icon: const Icon(Icons.remove_circle_outline),
-                          tooltip: l10n.fewerMinutes(l10n.reminderBefore),
-                          onPressed: settings.reminderMinutes > 5
-                              ? () => notifier.changeReminder(-5)
-                              : null,
-                        ),
-                        Text(l10n.minutesValue('${settings.reminderMinutes}')),
-                        IconButton(
-                          icon: const Icon(Icons.add_circle_outline),
-                          tooltip: l10n.moreMinutes(l10n.reminderBefore),
-                          onPressed:
-                              settings.reminderMinutes < maxReminderMinutes
-                              ? () => notifier.changeReminder(5)
-                              : null,
-                        ),
-                      ],
+            children: [
+              if (hasMasjid) ...[
+                Row(
+                  children: [
+                    Expanded(child: Text(l10n.reminderBefore)),
+                    IconButton(
+                      icon: const Icon(Icons.remove_circle_outline),
+                      tooltip: l10n.fewerMinutes(l10n.reminderBefore),
+                      onPressed: settings.reminderMinutes > 5
+                          ? () => notifier.changeReminder(-5)
+                          : null,
                     ),
-                    for (final prayer in prayers)
-                      _ModeTile(
-                        name: prayer.label(l10n),
-                        modes: _reminderModes,
-                        value: settings.iqamahMode(prayer),
-                        onChanged: (mode) => notifier.setIqamah(prayer, mode),
-                      ),
-                    const SizedBox(height: 8),
-                    Text(l10n.khutbahReminderNote),
-                  ]
-                : [
-                    Text(l10n.addMasjidWhy),
-                    TextButton(
-                      onPressed: () => context.go('/settings/masjids'),
-                      child: Text(l10n.addMasjid),
+                    Text(l10n.minutesValue('${settings.reminderMinutes}')),
+                    IconButton(
+                      icon: const Icon(Icons.add_circle_outline),
+                      tooltip: l10n.moreMinutes(l10n.reminderBefore),
+                      onPressed: settings.reminderMinutes < maxReminderMinutes
+                          ? () => notifier.changeReminder(5)
+                          : null,
                     ),
                   ],
+                ),
+                for (final prayer in prayers)
+                  _ModeTile(
+                    name: prayer.label(l10n),
+                    modes: _iqamahModes,
+                    value: settings.iqamahMode(prayer),
+                    onChanged: (mode) => notifier.setIqamah(prayer, mode),
+                  ),
+                const SizedBox(height: 8),
+                Text(l10n.khutbahReminderNote),
+              ] else ...[
+                Text(l10n.addMasjidWhy),
+                TextButton(
+                  onPressed: () => context.go('/settings/masjids'),
+                  child: Text(l10n.addMasjid),
+                ),
+              ],
+              const _IqamahVoice(),
+            ],
           ),
           SettingsSection(
             title: l10n.fridayReminder,
@@ -194,6 +198,117 @@ class _ModeTile extends StatelessWidget {
             ],
           ),
         );
+        if (chosen != null) onChanged(chosen);
+      },
+    );
+  }
+}
+
+class _AdhanVoice extends ConsumerWidget {
+  const _AdhanVoice();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) => _SoundTile(
+    name: AppLocalizations.of(context).adhanVoice,
+    sounds: AdhanSound.values,
+    value: ref.watch(alertSettingsProvider).adhanSound,
+    onChanged: ref.read(alertSettingsProvider.notifier).setAdhanSound,
+  );
+}
+
+class _IqamahVoice extends ConsumerWidget {
+  const _IqamahVoice();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) => _SoundTile(
+    name: AppLocalizations.of(context).iqamahVoice,
+    sounds: IqamahSound.values,
+    value: ref.watch(alertSettingsProvider).iqamahSound,
+    onChanged: ref.read(alertSettingsProvider.notifier).setIqamahSound,
+  );
+}
+
+/// On the home screen: hear and choose the voices.
+class VoicesCard extends ConsumerWidget {
+  const VoicesCard({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) =>
+      ref.watch(soundPlayerProvider) == null
+      ? const SizedBox.shrink()
+      : const Padding(
+          padding: EdgeInsets.only(top: 8),
+          child: Card(
+            child: Padding(
+              padding: EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+              child: Column(children: [_AdhanVoice(), _IqamahVoice()]),
+            ),
+          ),
+        );
+}
+
+/// Chooses a recording; each can be heard first. Hidden where there are none.
+class _SoundTile<T extends AlertSound> extends ConsumerWidget {
+  const _SoundTile({
+    required this.name,
+    required this.sounds,
+    required this.value,
+    required this.onChanged,
+  });
+
+  final String name;
+  final List<T> sounds;
+  final T value;
+  final ValueChanged<T> onChanged;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final player = ref.watch(soundPlayerProvider);
+    if (player == null) return const SizedBox.shrink();
+    return ListTile(
+      contentPadding: EdgeInsets.zero,
+      leading: const Icon(Icons.record_voice_over_outlined),
+      title: Text(name),
+      subtitle: Text(value.title),
+      trailing: const Icon(Icons.arrow_drop_down),
+      onTap: () async {
+        final chosen = await showDialog<T>(
+          context: context,
+          builder: (context) => SimpleDialog(
+            title: Text(name),
+            children: [
+              RadioGroup<T>(
+                groupValue: value,
+                onChanged: (sound) => Navigator.pop(context, sound),
+                child: Column(
+                  children: [
+                    for (final sound in sounds)
+                      // Not inside the tile, which would hide the button from
+                      // screen readers.
+                      Row(
+                        children: [
+                          Expanded(
+                            child: RadioListTile(
+                              value: sound,
+                              title: Text(sound.title),
+                            ),
+                          ),
+                          IconButton(
+                            icon: const Icon(Icons.play_circle_outline),
+                            tooltip: l10n.playSound(sound.title),
+                            onPressed: () => player.play(sound),
+                          ),
+                          const SizedBox(width: 16),
+                        ],
+                      ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        );
+        await player.stop();
         if (chosen != null) onChanged(chosen);
       },
     );

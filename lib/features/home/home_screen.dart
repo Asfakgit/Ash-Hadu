@@ -30,7 +30,15 @@ class HomeScreen extends ConsumerWidget {
       return AppPage(
         title: l10n.appName,
         showLogo: true,
-        body: const ChoosePlace(tab: '/home'),
+        body: const Column(
+          children: [
+            Expanded(child: ChoosePlace(tab: '/home')),
+            Padding(
+              padding: EdgeInsets.fromLTRB(16, 0, 16, 16),
+              child: VoicesCard(),
+            ),
+          ],
+        ),
       );
     }
     final settings = ref.watch(prayerSettingsProvider);
@@ -54,6 +62,7 @@ class HomeScreen extends ConsumerWidget {
             const SizedBox(height: 8),
             _FridayCard(place: place, day: day),
           ],
+          const VoicesCard(),
           const SizedBox(height: 8),
           TodayTable(place: place),
           const SizedBox(height: 8),

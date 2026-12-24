@@ -105,14 +105,18 @@ object AlertScheduler {
     ) {
         if (alert.channel == "silent") return
         builder.priority = NotificationCompat.PRIORITY_HIGH
-        when (alert.channel) {
-            "adhan" -> builder.setDefaults(NotificationCompat.DEFAULT_ALL)
-            "tone" -> builder
-                .setSound(Uri.parse("android.resource://${context.packageName}/${R.raw.tone}"))
-                .setDefaults(NotificationCompat.DEFAULT_VIBRATE)
-            else -> builder.setDefaults(NotificationCompat.DEFAULT_VIBRATE)
+        // A channel with a sound has the name of its file.
+        val sound = soundId(context, alert.channel)
+        if (sound != 0) {
+            builder.setSound(Uri.parse("android.resource://${context.packageName}/$sound"))
         }
+        builder.setDefaults(NotificationCompat.DEFAULT_VIBRATE)
     }
+
+    /** 0 if there is no such sound. */
+    @SuppressLint("DiscouragedApi") // The names come from the Dart side.
+    fun soundId(context: Context, name: String): Int =
+        context.resources.getIdentifier(name, "raw", context.packageName)
 
     private fun setAlarms(context: Context, alerts: List<Alert>) {
         val manager = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager

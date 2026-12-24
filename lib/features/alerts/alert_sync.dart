@@ -71,19 +71,19 @@ class _AlertSyncState extends ConsumerState<AlertSync> {
     if (service == null || !mounted) return;
     final l10n = AppLocalizations.of(context);
     final messages = _messages(l10n, service.limit);
+    final settings = ref.read(alertSettingsProvider);
     final names = {
       for (final mode in AlertMode.values)
         if (mode != AlertMode.off) mode: mode.label(l10n),
     };
     // One at a time, so that an older plan cannot replace a newer one.
-    _last = _last.then((_) => service.schedule(messages, names)).catchError((
-      Object error,
-      StackTrace stack,
-    ) {
-      FlutterError.reportError(
-        FlutterErrorDetails(exception: error, stack: stack),
-      );
-    });
+    _last = _last
+        .then((_) => service.schedule(messages, names, settings))
+        .catchError((Object error, StackTrace stack) {
+          FlutterError.reportError(
+            FlutterErrorDetails(exception: error, stack: stack),
+          );
+        });
   }
 
   List<AlertMessage> _messages(AppLocalizations l10n, int? limit) {

@@ -2,6 +2,9 @@ package com.ashhadu.app
 
 import android.content.Context
 import android.content.Intent
+import android.media.AudioAttributes
+import android.media.AudioManager
+import android.media.MediaPlayer
 import android.os.Build
 import android.os.VibrationEffect
 import android.os.Vibrator
@@ -13,6 +16,28 @@ class MainActivity : FlutterActivity() {
     companion object {
         const val OPEN = "com.ashhadu.app.OPEN"
         const val OPEN_FRIDAY = "com.ashhadu.app.OPEN_FRIDAY"
+    }
+
+    private var player: MediaPlayer? = null
+
+    /** As media, so that it can be heard and adjusted with the volume keys. */
+    private fun play(name: String) {
+        stopPlaying()
+        val id = AlertScheduler.soundId(this, name)
+        if (id == 0) return
+        val media = AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).build()
+        player = MediaPlayer.create(this, id, media, AudioManager.AUDIO_SESSION_ID_GENERATE)
+            ?.apply { start() }
+    }
+
+    private fun stopPlaying() {
+        player?.release()
+        player = null
+    }
+
+    override fun onStop() {
+        stopPlaying()
+        super.onStop()
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -35,6 +60,14 @@ class MainActivity : FlutterActivity() {
                 when (call.method) {
                     "schedule" -> {
                         AlertScheduler.replace(applicationContext, call.arguments as String)
+                        result.success(null)
+                    }
+                    "play" -> {
+                        play(call.arguments as String)
+                        result.success(null)
+                    }
+                    "stopPlaying" -> {
+                        stopPlaying()
                         result.success(null)
                     }
                     "takeOpenFriday" -> result.success(takeOpenFriday())

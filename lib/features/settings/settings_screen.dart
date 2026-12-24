@@ -10,6 +10,7 @@ import '../../core/settings_widgets.dart';
 import '../../core/theme.dart';
 import '../../domain/hijri_date.dart';
 import '../../l10n/app_localizations.dart';
+import '../../services/sound_player.dart';
 import '../masjid/masjid_providers.dart';
 import '../prayer/prayer_providers.dart';
 
@@ -157,6 +158,9 @@ class SettingsScreen extends ConsumerWidget {
                 ),
                 ListTile(
                   title: Text(l10n.alerts),
+                  subtitle: ref.watch(soundPlayerProvider) == null
+                      ? null
+                      : Text('${l10n.adhanVoice}, ${l10n.iqamahVoice}'),
                   trailing: const Icon(Icons.chevron_right),
                   onTap: () => context.go('/settings/alerts'),
                 ),

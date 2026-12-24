@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/app_settings.dart';
+import '../../domain/alert_sounds.dart';
 import '../../domain/alerts.dart';
 import '../../domain/prayer_calculator.dart';
 import '../../services/alert_service.dart';
@@ -30,6 +31,12 @@ class AlertSettingsNotifier extends Notifier<AlertSettings> {
 
   void setFridayMinute(int minute) =>
       _save(state.copyWith(fridayMinute: minute));
+
+  void setAdhanSound(AdhanSound sound) =>
+      _save(state.copyWith(adhanSound: sound));
+
+  void setIqamahSound(IqamahSound sound) =>
+      _save(state.copyWith(iqamahSound: sound));
 
   void changeReminder(int minutes) => _save(
     state.copyWith(

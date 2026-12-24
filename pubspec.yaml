@@ -47,6 +47,7 @@ dependencies:
   flutter_local_notifications: ^23.2.0
   timezone: ^0.11.2
   share_plus: ^13.3.1
+  web: ^1.1.2
 
 dev_dependencies:
   flutter_test:
@@ -72,6 +73,7 @@ flutter:
     - assets/data/kerala_towns.json
     - assets/data/dhikr.json
     - assets/data/friday_hadiths.json
+    - docs/SOUNDS.md
     - assets/fonts/OFL-Amiri.txt
     - assets/fonts/OFL-NotoSansMalayalam.txt
 

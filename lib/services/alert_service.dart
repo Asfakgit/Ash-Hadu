@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:timezone/timezone.dart' as tz;
 
+import '../domain/alert_sounds.dart';
 import '../domain/alerts.dart';
 
 /// Set in `main`; null where there is no phone, as in tests.
@@ -37,10 +38,11 @@ abstract interface class AlertService {
   Future<bool> takeOpenFriday();
 
   /// Replaces all waiting alerts. [channelNames] are shown in the phone's
-  /// notification settings.
+  /// notification settings; [settings] has the chosen recordings.
   Future<void> schedule(
     List<AlertMessage> messages,
     Map<AlertMode, String> channelNames,
+    AlertSettings settings,
   );
 }
 
@@ -92,21 +94,42 @@ class AndroidAlertService implements AlertService {
   Future<void> schedule(
     List<AlertMessage> messages,
     Map<AlertMode, String> channelNames,
+    AlertSettings settings,
   ) async {
+    String channel(AlertMode mode) => switch (mode) {
+      AlertMode.adhan => settings.adhanSound.id,
+      AlertMode.iqamah => settings.iqamahSound.id,
+      _ => mode.name,
+    };
+    // Only the chosen recordings are listed in the phone's settings. "adhan" is
+    // from before there were recordings.
+    final unused = {
+      'adhan',
+      for (final sound in <AlertSound>[
+        ...AdhanSound.values,
+        ...IqamahSound.values,
+      ])
+        sound.id,
+    }.difference({settings.adhanSound.id, settings.iqamahSound.id});
+    for (final id in unused) {
+      await _plugin.deleteNotificationChannel(channelId: id);
+    }
     for (final MapEntry(key: mode, value: name) in channelNames.entries) {
-      // Android never changes the sound of an existing channel: when the adhan
-      // recording is added, its channel needs a new id.
+      final sound = switch (mode) {
+        AlertMode.adhan || AlertMode.iqamah || AlertMode.tone => channel(mode),
+        _ => null,
+      };
       await _plugin.createNotificationChannel(
         AndroidNotificationChannel(
-          mode.name,
+          channel(mode),
           name,
           importance: mode == AlertMode.silent
               ? Importance.low
               : Importance.high,
-          playSound: mode == AlertMode.adhan || mode == AlertMode.tone,
-          sound: mode == AlertMode.tone
-              ? const RawResourceAndroidNotificationSound('tone')
-              : null,
+          playSound: sound != null,
+          sound: sound == null
+              ? null
+              : RawResourceAndroidNotificationSound(sound),
           enableVibration: mode != AlertMode.silent,
         ),
       );
@@ -125,7 +148,7 @@ class AndroidAlertService implements AlertService {
               AlertKind.renew => 3,
               AlertKind.friday => 4,
             },
-            'channel': alert.mode.name,
+            'channel': channel(alert.mode),
             'title': title,
             'body': body,
           },
@@ -190,6 +213,7 @@ class IosAlertService implements AlertService {
   Future<void> schedule(
     List<AlertMessage> messages,
     Map<AlertMode, String> channelNames,
+    AlertSettings settings,
   ) async {
     await _ready;
     await _plugin.cancelAllPendingNotifications();
@@ -204,8 +228,10 @@ class IosAlertService implements AlertService {
         androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
         notificationDetails: NotificationDetails(
           iOS: DarwinNotificationDetails(
-            presentSound:
-                alert.mode == AlertMode.adhan || alert.mode == AlertMode.tone,
+            presentSound: switch (alert.mode) {
+              AlertMode.adhan || AlertMode.iqamah || AlertMode.tone => true,
+              _ => false,
+            },
           ),
         ),
       );

@@ -1,3 +1,6 @@
+import 'dart:io';
+
+import 'package:ashhadu/domain/alert_sounds.dart';
 import 'package:ashhadu/domain/alerts.dart';
 import 'package:ashhadu/domain/masjid.dart';
 import 'package:ashhadu/domain/place.dart';
@@ -193,6 +196,8 @@ void main() {
       reminderMinutes: 15,
       friday: AlertMode.vibrate,
       fridayMinute: 400,
+      adhanSound: AdhanSound.klcc,
+      iqamahSound: IqamahSound.javed,
     );
     final loaded = AlertSettings.fromJson(saved.toJson());
     expect(loaded.toJson(), saved.toJson());
@@ -202,11 +207,28 @@ void main() {
       'reminderMinutes': 0,
       'friday': 'x',
       'fridayMinute': 1440,
+      'adhanSound': 'x',
     });
     expect(bad.adhanMode(DayTime.fajr), AlertMode.adhan);
     expect(bad.iqamahMode(DayTime.fajr), AlertMode.off);
     expect(bad.reminderMinutes, defaultReminderMinutes);
     expect(bad.friday, AlertMode.tone);
     expect(bad.fridayMinute, defaultFridayMinute);
+    expect(bad.adhanSound, AdhanSound.azeez);
+    expect(bad.iqamahSound, IqamahSound.zacker);
+  });
+
+  test('every recording has its file', () {
+    for (final sound in <AlertSound>[
+      ...AdhanSound.values,
+      ...IqamahSound.values,
+    ]) {
+      for (final path in [
+        'android/app/src/main/res/raw/${sound.id}.ogg',
+        'web/sounds/${sound.id}.mp3',
+      ]) {
+        expect(File(path).existsSync(), isTrue, reason: path);
+      }
+    }
   });
 }

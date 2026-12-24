@@ -1,8 +1,9 @@
+import 'alert_sounds.dart';
 import 'masjid.dart';
 import 'place.dart';
 import 'prayer_calculator.dart';
 
-enum AlertMode { adhan, tone, vibrate, silent, off }
+enum AlertMode { adhan, iqamah, tone, vibrate, silent, off }
 
 const defaultReminderMinutes = 10;
 const maxReminderMinutes = 60;
@@ -20,6 +21,8 @@ class AlertSettings {
     this.reminderMinutes = defaultReminderMinutes,
     this.friday = AlertMode.tone,
     this.fridayMinute = defaultFridayMinute,
+    this.adhanSound = AdhanSound.azeez,
+    this.iqamahSound = IqamahSound.zacker,
   });
 
   /// Only the prayers the user has changed; see [adhanMode].
@@ -32,6 +35,10 @@ class AlertSettings {
   /// The Friday morning reminder and its clock time.
   final AlertMode friday;
   final int fridayMinute;
+
+  /// What [AlertMode.adhan] and [AlertMode.iqamah] play.
+  final AdhanSound adhanSound;
+  final IqamahSound iqamahSound;
 
   AlertMode adhanMode(DayTime prayer) => adhan[prayer] ?? AlertMode.adhan;
 
@@ -51,12 +58,16 @@ class AlertSettings {
     int? reminderMinutes,
     AlertMode? friday,
     int? fridayMinute,
+    AdhanSound? adhanSound,
+    IqamahSound? iqamahSound,
   }) => AlertSettings(
     adhan: adhan ?? this.adhan,
     iqamah: iqamah ?? this.iqamah,
     reminderMinutes: reminderMinutes ?? this.reminderMinutes,
     friday: friday ?? this.friday,
     fridayMinute: fridayMinute ?? this.fridayMinute,
+    adhanSound: adhanSound ?? this.adhanSound,
+    iqamahSound: iqamahSound ?? this.iqamahSound,
   );
 
   Map<String, Object?> toJson() => {
@@ -65,6 +76,8 @@ class AlertSettings {
     'reminderMinutes': reminderMinutes,
     'friday': friday.name,
     'fridayMinute': fridayMinute,
+    'adhanSound': adhanSound.name,
+    'iqamahSound': iqamahSound.name,
   };
 
   static AlertSettings fromJson(Map<String, dynamic> json) {
@@ -85,6 +98,11 @@ class AlertSettings {
         final int m when m >= 0 && m < 24 * 60 => m,
         _ => defaultFridayMinute,
       },
+      adhanSound:
+          AdhanSound.values.asNameMap()[json['adhanSound']] ?? AdhanSound.azeez,
+      iqamahSound:
+          IqamahSound.values.asNameMap()[json['iqamahSound']] ??
+          IqamahSound.zacker,
     );
   }
 }

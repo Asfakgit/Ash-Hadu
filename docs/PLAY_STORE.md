@@ -5,17 +5,15 @@ Google's rules below were checked in December 2026. They change, so follow Play 
 ## 1. Before you publish
 
 - [ ] Verified dhikr and hadith texts added (see the README). Without them those parts say "will be added soon".
-- [ ] Adhan recording added, with permission to distribute it (see step 2).
+- [ ] All ten adhan and iqamah recordings listened to, and their sources checked (see step 2).
 - [ ] Malayalam wording read by a fluent speaker.
 - [ ] Prayer times compared with a printed timetable from a few masjids.
 - [ ] Tested on real phones for a few days: alerts with the app closed, after a restart and overnight. Include a Xiaomi, Oppo, Vivo or Samsung phone, since these limit background apps most.
 - [ ] App ID `com.ashhadu.app` is final. **It can never change after the first upload.**
 
-## 2. Add the adhan recording (when you have one)
+## 2. Check the recordings
 
-1. Save it as `android/app/src/main/res/raw/adhan.ogg` (MP3 also works; lower-case name).
-2. In `android/app/src/main/res/raw/keep.xml`, change `@raw/tone` to `@raw/tone,@raw/adhan`.
-3. The app must then use it: `lib/services/alert_service.dart` and `AlertScheduler.kt`. Android never changes the sound of an existing notification channel, so the adhan channel also needs a new id. Remove the text `adhanSoundNote` as well.
+Listen to each one in the app (Settings, Alerts, "Adhan voice" and "Iqamah voice") and read the notes in [SOUNDS.md](SOUNDS.md). To replace one, add the new file to `android/app/src/main/res/raw/`, and an MP3 copy to `web/sounds/`, under a **new** name and change `lib/domain/alert_sounds.dart`: Android never changes the sound of an existing notification channel.
 
 ## 3. Create your signing key (once)
 
@@ -81,7 +79,7 @@ Google requires a link, even for an app that collects nothing. Fill in the name,
 
 ## iPhone, later
 
-The code is ready for iOS, but it has never been built or tested there. You need a Mac with Xcode and an Apple developer account (yearly fee). Known limits: alerts are planned only some days ahead, "vibrate" is silent, and a notification sound can be at most 30 seconds.
+The code is ready for iOS, but it has never been built or tested there. You need a Mac with Xcode and an Apple developer account (yearly fee). Known limits: alerts are planned only some days ahead, "vibrate" is silent, the adhan and iqamah recordings are not included yet (the usual notification sound plays), and a notification sound can be at most 30 seconds.
 
 ## Sources
 

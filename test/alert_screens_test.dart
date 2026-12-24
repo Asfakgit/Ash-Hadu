@@ -2,9 +2,11 @@ import 'dart:convert';
 
 import 'package:ashhadu/app.dart';
 import 'package:ashhadu/core/app_settings.dart';
+import 'package:ashhadu/domain/alert_sounds.dart';
 import 'package:ashhadu/domain/alerts.dart';
 import 'package:ashhadu/features/prayer/prayer_providers.dart';
 import 'package:ashhadu/services/alert_service.dart';
+import 'package:ashhadu/services/sound_player.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -20,7 +22,7 @@ final masjid = jsonEncode({
   'selected': '1',
 });
 
-class FakeAlerts implements AlertService {
+class FakeAlerts implements AlertService, SoundPlayer {
   AlertPermissions allowed = (notifications: true, exactTime: true);
   final plans = <List<AlertMessage>>[];
   final calls = <String>[];
@@ -57,7 +59,17 @@ class FakeAlerts implements AlertService {
   Future<void> schedule(
     List<AlertMessage> messages,
     Map<AlertMode, String> channelNames,
-  ) async => plans.add(messages);
+    AlertSettings settings,
+  ) async {
+    plans.add(messages);
+    used = settings;
+  }
+
+  AlertSettings? used;
+  @override
+  Future<void> play(AlertSound sound) async => calls.add('play ${sound.id}');
+  @override
+  Future<void> stop() async => calls.add('stop');
 }
 
 void main() {
@@ -83,6 +95,7 @@ void main() {
         overrides: [
           sharedPreferencesProvider.overrideWithValue(prefs),
           alertServiceProvider.overrideWithValue(alerts),
+          soundPlayerProvider.overrideWithValue(alerts),
           // Wednesday 1:00 pm in India: Asr is next, at 3:43 pm.
           clockProvider.overrideWithValue(
             () => DateTime.utc(2026, 12, 23, 7, 30),
@@ -173,6 +186,45 @@ void main() {
     await settle(tester);
     expect(alerts.plans.last.first.title, startsWith('Maghrib'));
     expect(prefs.getString('alerts'), contains('"asr":"off"'));
+  });
+
+  testWidgets('a voice can be heard, then chosen, without a masjid', (
+    tester,
+  ) async {
+    final prefs = await open(tester);
+    await openAlerts(tester);
+    await tester.tap(find.text('Adhan voice'));
+    await settle(tester);
+    // A button of its own for screen readers.
+    expect(
+      tester.getSemantics(find.byTooltip('Play Asim Javed')),
+      isSemantics(tooltip: 'Play Asim Javed', isButton: true),
+    );
+    await tester.tap(find.byTooltip('Play Asim Javed'));
+    expect(alerts.calls, ['play adhan_javed']);
+    await tester.tap(find.text('Asim Javed'));
+    await settle(tester);
+    expect(alerts.calls.last, 'stop');
+    expect(alerts.used?.adhanSound, AdhanSound.javed);
+    await tester.tap(find.text('Iqamah voice'));
+    await settle(tester);
+    await tester.tap(find.text('KLCC, Kuala Lumpur'));
+    await settle(tester);
+    expect(alerts.used?.iqamahSound, IqamahSound.klcc);
+    expect(prefs.getString('alerts'), contains('"adhanSound":"javed"'));
+  });
+
+  testWidgets('the voices are on the home screen, even without a place', (
+    tester,
+  ) async {
+    await open(tester, saved: {'place': ''});
+    await tester.tap(find.text('Iqamah voice'));
+    await settle(tester);
+    await tester.tap(find.byTooltip('Play Aaqib Azeez'));
+    expect(alerts.calls, ['play iqamah_azeez']);
+    await tester.tap(find.text('Aaqib Azeez').last);
+    await settle(tester);
+    expect(alerts.used?.iqamahSound, IqamahSound.azeez);
   });
 
   testWidgets('a change made just before leaving is not lost', (tester) async {

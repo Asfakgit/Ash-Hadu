@@ -773,6 +773,12 @@ abstract class AppLocalizations {
   /// **'ബാങ്ക് ശബ്ദം'**
   String get modeAdhan;
 
+  /// No description provided for @modeIqamah.
+  ///
+  /// In ml, this message translates to:
+  /// **'ഹയ്യ അലസ്സ്വലാഹ്'**
+  String get modeIqamah;
+
   /// No description provided for @modeTone.
   ///
   /// In ml, this message translates to:
@@ -797,11 +803,23 @@ abstract class AppLocalizations {
   /// **'വേണ്ട'**
   String get modeOff;
 
-  /// No description provided for @adhanSoundNote.
+  /// No description provided for @adhanVoice.
   ///
   /// In ml, this message translates to:
-  /// **'ബാങ്കിന്റെ റെക്കോർഡിങ് ചേർക്കുന്നതുവരെ \"ബാങ്ക് ശബ്ദം\" ഫോണിന്റെ സാധാരണ അറിയിപ്പ് ശബ്ദമായിരിക്കും.'**
-  String get adhanSoundNote;
+  /// **'ബാങ്കിന്റെ ശബ്ദം'**
+  String get adhanVoice;
+
+  /// No description provided for @iqamahVoice.
+  ///
+  /// In ml, this message translates to:
+  /// **'ഇഖാമത്തിന്റെ ശബ്ദം'**
+  String get iqamahVoice;
+
+  /// No description provided for @playSound.
+  ///
+  /// In ml, this message translates to:
+  /// **'{name} കേൾക്കുക'**
+  String playSound(String name);
 
   /// No description provided for @changeSounds.
   ///

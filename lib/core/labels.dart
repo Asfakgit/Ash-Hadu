@@ -32,6 +32,7 @@ extension DayTimeLabel on DayTime {
 extension AlertModeLabel on AlertMode {
   String label(AppLocalizations l10n) => switch (this) {
     AlertMode.adhan => l10n.modeAdhan,
+    AlertMode.iqamah => l10n.modeIqamah,
     AlertMode.tone => l10n.modeTone,
     AlertMode.vibrate => l10n.modeVibrate,
     AlertMode.silent => l10n.modeSilent,
@@ -39,7 +40,7 @@ extension AlertModeLabel on AlertMode {
   };
 
   IconData get icon => switch (this) {
-    AlertMode.adhan => Icons.volume_up_outlined,
+    AlertMode.adhan || AlertMode.iqamah => Icons.volume_up_outlined,
     AlertMode.tone => Icons.notifications_outlined,
     AlertMode.vibrate => Icons.vibration,
     AlertMode.silent => Icons.notifications_paused_outlined,

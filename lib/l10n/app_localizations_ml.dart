@@ -381,6 +381,9 @@ class AppLocalizationsMl extends AppLocalizations {
   String get modeAdhan => 'ബാങ്ക് ശബ്ദം';
 
   @override
+  String get modeIqamah => 'ഹയ്യ അലസ്സ്വലാഹ്';
+
+  @override
   String get modeTone => 'ചെറിയ ശബ്ദം';
 
   @override
@@ -393,8 +396,15 @@ class AppLocalizationsMl extends AppLocalizations {
   String get modeOff => 'വേണ്ട';
 
   @override
-  String get adhanSoundNote =>
-      'ബാങ്കിന്റെ റെക്കോർഡിങ് ചേർക്കുന്നതുവരെ \"ബാങ്ക് ശബ്ദം\" ഫോണിന്റെ സാധാരണ അറിയിപ്പ് ശബ്ദമായിരിക്കും.';
+  String get adhanVoice => 'ബാങ്കിന്റെ ശബ്ദം';
+
+  @override
+  String get iqamahVoice => 'ഇഖാമത്തിന്റെ ശബ്ദം';
+
+  @override
+  String playSound(String name) {
+    return '$name കേൾക്കുക';
+  }
 
   @override
   String get changeSounds => 'ഫോണിൽ ശബ്ദം മാറ്റുക';

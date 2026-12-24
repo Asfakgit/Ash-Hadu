@@ -381,6 +381,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get modeAdhan => 'Adhan sound';
 
   @override
+  String get modeIqamah => 'Hayya \'alas-salah';
+
+  @override
   String get modeTone => 'Short tone';
 
   @override
@@ -393,8 +396,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get modeOff => 'Off';
 
   @override
-  String get adhanSoundNote =>
-      'Until an adhan recording is added, \"Adhan sound\" plays the phone\'s usual notification sound.';
+  String get adhanVoice => 'Adhan voice';
+
+  @override
+  String get iqamahVoice => 'Iqamah voice';
+
+  @override
+  String playSound(String name) {
+    return 'Play $name';
+  }
 
   @override
   String get changeSounds => 'Change sounds in phone settings';
